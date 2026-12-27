@@ -14,6 +14,9 @@
   <meta property="og:description"
     content="Five focused utilities for Shopee, Tokopedia, Carousell, Reverb, and Shopify: native Excel (.xlsx) and UTF-8 CSV exports, reconciled A4 PDFs, live price comps, and supplier POs." />
   <meta property="og:url" content="https://fleafy.github.io/" />
+  <meta property="og:image" content="https://fleafy.github.io/assets/og-home.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="google-site-verification" content="eIs0Q6v_Jzcjp599bqLocuqaSdT1khDjIsxSors9q-Q" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
@@ -168,16 +171,22 @@
 
   <main>
     <div class="container">
-      <section class="page-intro">
-        <div class="eyebrow-row">
-          <span class="pill">5 Shipped Tools</span>
-          <span class="pill pill-success">Local-First &amp; Read-Only</span>
+      <section class="page-intro hero-split">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="pill">5 Shipped Tools</span>
+            <span class="pill pill-success">Local-First &amp; Read-Only</span>
+          </div>
+          <h1>Compact data utilities for e-commerce operators</h1>
+          <p class="lead">
+            KLeafy Tools builds small, deterministic Chrome extensions and Shopify apps for bookkeeping exports,
+            reconciled PDF receipts, marketplace price comps, and supplier purchase orders.
+          </p>
         </div>
-        <h1>Compact data utilities for e-commerce operators</h1>
-        <p class="lead">
-          KLeafy Tools builds small, deterministic Chrome extensions and Shopify apps for bookkeeping exports,
-          reconciled PDF receipts, marketplace price comps, and supplier purchase orders.
-        </p>
+        <div class="hero-visual">
+          <img src="assets/previews/hero-stack.webp" width="960" height="620" loading="eager" fetchpriority="high"
+            alt="Composite preview of ReorderSheet inventory dashboard, Reverb native Excel (.xlsx) export, and Shopee A4 PDF receipt" />
+        </div>
       </section>
 
       <section class="section" aria-labelledby="products-heading">
@@ -189,6 +198,10 @@
         <div class="grid-2">
           <article class="product-card">
             <div>
+              <div class="product-preview">
+                <img src="assets/previews/shopee.webp" width="960" height="600" loading="lazy"
+                  alt="Order &amp; Receipt Exporter for Shopee extension popup alongside a reconciled A4 PDF order receipt" />
+              </div>
               <div class="product-card-top">
                 <span class="pill">Chrome MV3</span>
                 <span class="tag-mono">8 regions</span>
@@ -220,6 +233,10 @@
 
           <article class="product-card">
             <div>
+              <div class="product-preview">
+                <img src="assets/previews/tokopedia.webp" width="960" height="600" loading="lazy"
+                  alt="Order &amp; Invoice Exporter for Tokopedia extension popup alongside a reconciled A4 PDF invoice summary" />
+              </div>
               <div class="product-card-top">
                 <span class="pill">Chrome MV3</span>
                 <span class="tag-mono">IDR / Rp</span>
@@ -251,6 +268,10 @@
 
           <article class="product-card">
             <div>
+              <div class="product-preview">
+                <img src="assets/previews/carousell.webp" width="960" height="600" loading="lazy"
+                  alt="Listing &amp; Price Exporter for Carousell live median, average, and range price comps popup alongside exported CSV columns" />
+              </div>
               <div class="product-card-top">
                 <span class="pill">Chrome MV3</span>
                 <span class="tag-mono">6 regions</span>
@@ -282,6 +303,10 @@
 
           <article class="product-card">
             <div>
+              <div class="product-preview">
+                <img src="assets/previews/reverb.webp" width="960" height="600" loading="lazy"
+                  alt="Listing &amp; Price Exporter for Reverb Sold Comps popup with shipping toggle alongside native Excel (.xlsx) spreadsheet output" />
+              </div>
               <div class="product-card-top">
                 <span class="pill">Chrome MV3</span>
                 <span class="tag-mono">Active &amp; Sold</span>
@@ -311,33 +336,41 @@
             </div>
           </article>
 
-          <article class="product-card product-card-full">
-            <div>
-              <div class="product-card-top">
-                <span class="pill">Shopify App</span>
-                <span class="tag-mono">Read-Only</span>
+          <article class="product-card product-card-full product-card-featured">
+            <div class="product-card-featured-body">
+              <div>
+                <div class="product-card-top">
+                  <span class="pill">Shopify App</span>
+                  <span class="tag-mono">Read-Only</span>
+                </div>
+                <h3>ReorderSheet for Shopify</h3>
+                <p class="product-card-desc">
+                  Calculate 30-day SKU sales velocity and generate supplier Purchase Orders as CSV and A4 PDF with zero
+                  customer PII.
+                </p>
+                <div class="product-card-meta">
+                  <span class="tag-mono">30-day velocity</span>
+                  <span class="tag-mono">PO CSV &amp; PDF</span>
+                  <span class="tag-mono">Free / $12 mo</span>
+                </div>
               </div>
-              <h3>ReorderSheet for Shopify</h3>
-              <p class="product-card-desc">
-                Calculate 30-day SKU sales velocity and generate supplier Purchase Orders as CSV and A4 PDF with zero
-                customer PII.
-              </p>
-              <div class="product-card-meta">
-                <span class="tag-mono">30-day velocity</span>
-                <span class="tag-mono">PO CSV &amp; PDF</span>
-                <span class="tag-mono">Free / $12 mo</span>
+              <div class="product-card-footer">
+                <a class="card-link" href="reordersheet.html">
+                  <span>View overview &amp; specs</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+                <a href="https://reordersheet.onrender.com" target="_blank" rel="noopener noreferrer">Open App</a>
               </div>
             </div>
-            <div class="product-card-footer">
-              <a class="card-link" href="reordersheet.html">
-                <span>View overview &amp; specs</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </a>
-              <a href="https://reordersheet.onrender.com" target="_blank" rel="noopener noreferrer">Open App</a>
+            <div class="product-card-featured-visual">
+              <div class="product-preview">
+                <img src="assets/previews/reordersheet.webp" width="960" height="600" loading="lazy"
+                  alt="ReorderSheet for Shopify KPI dashboard and supplier reorder sheet table with out-of-stock and low-stock SKU quantities" />
+              </div>
             </div>
           </article>
         </div>
@@ -352,11 +385,24 @@
         <div class="grid-2">
           <article class="product-card">
             <div>
-              <div class="product-card-top">
-                <span class="pill">Shopee / Tokopedia</span>
-                <span class="tag-mono">Free</span>
+              <div class="utility-card-head">
+                <span class="utility-icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="7" y="7" width="26" height="26" rx="3" stroke="#111827" stroke-width="1.4" />
+                    <line x1="12" y1="14" x2="28" y2="14" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
+                    <rect x="12" y="19" width="16" height="3.5" rx="1" fill="#2563EB" />
+                    <rect x="12" y="25" width="10" height="3.5" rx="1" stroke="#111827" stroke-width="1.2" />
+                    <line x1="25" y1="26.75" x2="28" y2="26.75" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="utility-card-head-main">
+                  <div class="product-card-top">
+                    <span class="pill">Shopee / Tokopedia</span>
+                    <span class="tag-mono">Free</span>
+                  </div>
+                  <h3>Shopee &amp; Tokopedia Fee Calculator (2027)</h3>
+                </div>
               </div>
-              <h3>Shopee &amp; Tokopedia Fee Calculator (2027)</h3>
               <p class="product-card-desc">
                 Calculate 2027 admin fees, Gratis Ongkir XTRA caps, dynamic commissions, net payout, and break-even
                 selling price locally.
@@ -376,11 +422,24 @@
 
           <article class="product-card">
             <div>
-              <div class="product-card-top">
-                <span class="pill">Shopify</span>
-                <span class="tag-mono">Free</span>
+              <div class="utility-card-head">
+                <span class="utility-icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="7" y1="31" x2="33" y2="31" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
+                    <line x1="7" y1="9" x2="7" y2="31" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
+                    <line x1="7" y1="23" x2="33" y2="23" stroke="#15803D" stroke-width="1.2" stroke-dasharray="3 2.5" />
+                    <polyline points="10,12 18,17 24,23 31,28" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="24" cy="23" r="3" fill="#15803D" />
+                  </svg>
+                </span>
+                <div class="utility-card-head-main">
+                  <div class="product-card-top">
+                    <span class="pill">Shopify</span>
+                    <span class="tag-mono">Free</span>
+                  </div>
+                  <h3>Shopify Reorder Point Calculator</h3>
+                </div>
               </div>
-              <h3>Shopify Reorder Point Calculator</h3>
               <p class="product-card-desc">
                 Compute 30-day velocity, Days Left, reorder point, suggested order qty, and multi-SKU PO CSVs locally.
               </p>
@@ -399,11 +458,26 @@
 
           <article class="product-card">
             <div>
-              <div class="product-card-top">
-                <span class="pill">Reverb</span>
-                <span class="tag-mono">Free</span>
+              <div class="utility-card-head">
+                <span class="utility-icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="7" y="12" width="18" height="6" rx="1.5" stroke="#111827" stroke-width="1.4" />
+                    <rect x="27" y="12" width="6" height="6" rx="1.5" fill="#2563EB" />
+                    <line x1="12" y1="29" x2="22" y2="21" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
+                    <circle cx="13" cy="22.5" r="1.75" stroke="#111827" stroke-width="1.3" />
+                    <circle cx="21" cy="27.5" r="1.75" stroke="#2563EB" stroke-width="1.3" />
+                    <line x1="26" y1="25" x2="33" y2="25" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
+                    <line x1="26" y1="28.5" x2="31" y2="28.5" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="utility-card-head-main">
+                  <div class="product-card-top">
+                    <span class="pill">Reverb</span>
+                    <span class="tag-mono">Free</span>
+                  </div>
+                  <h3>Reverb Fee &amp; Net Payout Calculator</h3>
+                </div>
               </div>
-              <h3>Reverb Fee &amp; Net Payout Calculator</h3>
               <p class="product-card-desc">
                 Calculate Reverb selling fees, payment processing, net profit margin, and minimum offer floor.
               </p>
@@ -422,11 +496,25 @@
 
           <article class="product-card">
             <div>
-              <div class="product-card-top">
-                <span class="pill">Excel / CSV</span>
-                <span class="tag-mono">Free</span>
+              <div class="utility-card-head">
+                <span class="utility-icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="7" y="8" width="26" height="24" rx="2.5" stroke="#111827" stroke-width="1.4" />
+                    <line x1="7" y1="15" x2="33" y2="15" stroke="#111827" stroke-width="1.3" />
+                    <line x1="7" y1="23" x2="33" y2="23" stroke="#111827" stroke-width="1.2" />
+                    <line x1="17" y1="8" x2="17" y2="32" stroke="#111827" stroke-width="1.2" />
+                    <rect x="17.7" y="15.7" width="14.6" height="6.6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.3" />
+                    <line x1="20.5" y1="19" x2="29.5" y2="19" stroke="#15803D" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="utility-card-head-main">
+                  <div class="product-card-top">
+                    <span class="pill">Excel / CSV</span>
+                    <span class="tag-mono">Free</span>
+                  </div>
+                  <h3>CSV to Excel (.xlsx) Cleaner</h3>
+                </div>
               </div>
-              <h3>CSV to Excel (.xlsx) Cleaner</h3>
               <p class="product-card-desc">
                 Fix broken UTF-8 Asian text and prevent <code>1.23E+17</code> order ID corruption locally in your
                 browser.
@@ -446,11 +534,23 @@
 
           <article class="product-card">
             <div>
-              <div class="product-card-top">
-                <span class="pill">Carousell SG / MY</span>
-                <span class="tag-mono">Free</span>
+              <div class="utility-card-head">
+                <span class="utility-icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 10h11l11 11-9 9-11-11V10Z" stroke="#111827" stroke-width="1.4" stroke-linejoin="round" />
+                    <circle cx="13.5" cy="15.5" r="1.75" fill="#2563EB" />
+                    <line x1="18" y1="31" x2="32" y2="31" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
+                    <line x1="25" y1="28.5" x2="25" y2="33.5" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="utility-card-head-main">
+                  <div class="product-card-top">
+                    <span class="pill">Carousell SG / MY</span>
+                    <span class="tag-mono">Free</span>
+                  </div>
+                  <h3>Carousell Seller Fee Calculator</h3>
+                </div>
               </div>
-              <h3>Carousell Seller Fee Calculator</h3>
               <p class="product-card-desc">
                 Compute Carousell Singapore &amp; Malaysia 2.5% chat fees, caps, CarouBiz offsets, and the SG S$10
                 waiver locally.
@@ -470,11 +570,25 @@
 
           <article class="product-card">
             <div>
-              <div class="product-card-top">
-                <span class="pill pill-warning">Shopify Guide</span>
-                <span class="tag-mono">Checklist</span>
+              <div class="utility-card-head">
+                <span class="utility-icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polyline points="8,13 10.5,15.5 14.5,11" stroke="#15803D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="18" y1="13" x2="32" y2="13" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
+                    <polyline points="8,21 10.5,23.5 14.5,19" stroke="#15803D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="18" y1="21" x2="32" y2="21" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
+                    <circle cx="11" cy="29" r="2.25" stroke="#B45309" stroke-width="1.5" />
+                    <line x1="18" y1="29" x2="29" y2="29" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="utility-card-head-main">
+                  <div class="product-card-top">
+                    <span class="pill pill-warning">Shopify Guide</span>
+                    <span class="tag-mono">Checklist</span>
+                  </div>
+                  <h3>Stocky Migration Guide &amp; Checklist</h3>
+                </div>
               </div>
-              <h3>Stocky Migration Guide &amp; Checklist</h3>
               <p class="product-card-desc">
                 Step-by-step checklist to export Stocky POs, suppliers, and inventory CSVs before shutdown and compare
                 lightweight replacements.

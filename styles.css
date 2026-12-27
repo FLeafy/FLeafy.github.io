@@ -1218,3 +1218,130 @@ details.faq-item[open] summary .chevron {
     width: 100%;
   }
 }
+
+/* =========================================================
+   Homepage Visual Previews & Utility Schematics
+   ========================================================= */
+
+.hero-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-visual {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 960px) {
+  .hero-split {
+    grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+    gap: 28px;
+  }
+}
+
+.product-card:hover {
+  border-color: #CBD5E1;
+}
+
+.product-preview {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+}
+
+.product-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.product-card-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.product-card-featured-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.product-card-featured-visual {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.product-card-featured-visual .product-preview {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.utility-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.utility-card-head-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.utility-card-head .product-card-top {
+  margin-bottom: 6px;
+}
+
+.utility-card-head h3 {
+  margin-bottom: 0;
+}
+
+.utility-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+}
+
+.utility-icon-tile svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .product-card-featured {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
