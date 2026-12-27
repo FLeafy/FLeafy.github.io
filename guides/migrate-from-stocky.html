@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopify Stocky Shutdown Migration Checklist | KLeafy Tools</title>
+  <meta name="description"
+    content="Practical Shopify Stocky shutdown migration checklist: export POs, suppliers, and inventory CSVs before retirement, plus lightweight alternatives." />
+  <link rel="canonical" href="https://fleafy.github.io/guides/migrate-from-stocky.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="KLeafy Tools" />
+  <meta property="og:title" content="Shopify Stocky Shutdown Migration Checklist | KLeafy Tools" />
+  <meta property="og:description"
+    content="Step-by-step Shopify Stocky migration checklist: export purchase orders, suppliers, and stocktakes before shutdown, and compare lightweight alternatives." />
+  <meta property="og:url" content="https://fleafy.github.io/guides/migrate-from-stocky.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": "Shopify Stocky Shutdown Migration Checklist",
+        "description": "Step-by-step checklist for Shopify merchants exporting purchase orders, stocktakes, suppliers, and inventory data from Stocky before retirement.",
+        "url": "https://fleafy.github.io/guides/migrate-from-stocky.html",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Do not uninstall Stocky before exporting",
+            "text": "Stocky was delisted from the Shopify App Store on February 2, 2026 and cannot be reinstalled once removed."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Export purchase orders, stocktakes, and historical cost CSVs",
+            "text": "Download completed and open purchase order reports, stocktake history, and historical unit cost records as CSV."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Manually back up supplier records",
+            "text": "Record supplier names, emails, payment terms, lead times, and MOQs in a spreadsheet because Stocky has no built-in supplier CSV export."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Export current products and on-hand inventory from Shopify Admin",
+            "text": "Export Products and Inventory quantities from Shopify Admin to establish a clean baseline."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 5,
+            "name": "Document real supplier lead times and target cover days",
+            "text": "Record actual lead times and cover-day targets since Stocky CSV exports omit API-only delivery timestamps such as received_at."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 6,
+            "name": "Account for Shopify native PO CSV limitations",
+            "text": "Uploading a CSV into Shopify native Purchase Orders only adds line items to a new draft PO and does not import historical PO statuses, received quantities, or supplier links."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When is Shopify shutting down Stocky?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Stocky was delisted on February 2, 2026, with general shutdown and API cutover on August 31, 2026 (including at least 90 days of read-only export access). Some stores with extended retirement banners show access running as late as March 1, 2027. Check the banner inside your own Stocky app and export immediately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export my supplier list from Stocky as a CSV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Stocky does not include a built-in CSV export for supplier contact details, payment terms, lead times, or MOQs. Copy those fields manually into a backup spreadsheet before your Stocky access ends."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I import historical Stocky purchase orders into Shopify native POs via CSV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Shopify native PO CSV upload only populates line items on a new draft Purchase Order. It does not migrate historical PO statuses, received quantities, or supplier relationships."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </span>
+        <span>KLeafy Tools</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Products</a>
+        <a href="../shopee-order-exporter.html">Shopee</a>
+        <a href="../tokopedia-order-exporter.html">Tokopedia</a>
+        <a href="../carousell-listing-exporter.html">Carousell</a>
+        <a href="../reverb-listing-exporter.html">Reverb</a>
+        <a href="../reordersheet.html">ReorderSheet</a>
+        <a href="../tools/index.html">Free Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">KLeafy Tools</a>
+        <span aria-hidden="true">/</span>
+        <a href="../reordersheet.html">ReorderSheet</a>
+        <span aria-hidden="true">/</span>
+        <span>Stocky Migration Checklist</span>
+      </nav>
+
+      <section class="page-intro">
+        <div class="eyebrow-row">
+          <span class="pill pill-warning">Migration Guide</span>
+          <span class="pill pill-success">Saved Locally in Browser</span>
+        </div>
+        <h1>Shopify Stocky Shutdown Migration Checklist</h1>
+        <p class="lead">
+          A practical checklist to export your Stocky purchase orders, supplier records, and inventory data cleanly
+          before access ends&mdash;and pick a replacement without paying for a heavy ERP.
+        </p>
+      </section>
+
+      <!-- Timeline Notice -->
+      <section class="section" aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading">Stocky Retirement Timeline</h2>
+        <div class="card">
+          <p>
+            Stocky was delisted from the Shopify App Store on <strong>February 2, 2026</strong>. General shutdown and
+            API cutover occurred on <strong>August 31, 2026</strong> (with read-only export access for at least 90
+            days), while some stores with extended banners show retirement dates running as late as
+            <strong>March 1, 2027</strong>.
+          </p>
+          <p>
+            Check the retirement banner inside your own Stocky app and export all historical records immediately rather
+            than waiting for your cutoff date.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive LocalStorage Checklist -->
+      <section class="section" aria-labelledby="checklist-heading">
+        <div class="section-header">
+          <h2 id="checklist-heading">6-Step Stocky Export &amp; Migration Checklist</h2>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span id="chk-progress" class="pill mono">0 / 6 completed</span>
+            <button id="chk-reset" type="button" class="btn btn-sm">Reset checklist</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 14px 16px;">
+          <div class="program-list" style="margin-top: 0; padding-top: 0; border-top: none;">
+            <label class="program-check" style="padding: 10px 12px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius); align-items: flex-start;">
+              <input type="checkbox" data-step="1" style="margin-top: 3px;" />
+              <span>
+                <strong>1. Do not uninstall Stocky before exporting.</strong>
+                <span style="display: block; font-weight: 400; color: var(--text-secondary); margin-top: 2px;">
+                  Stocky is delisted from the Shopify App Store and cannot be reinstalled once removed. Keep it
+                  installed until every CSV and supplier detail is backed up.
+                </span>
+              </span>
+            </label>
+
+            <label class="program-check" style="padding: 10px 12px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius); align-items: flex-start;">
+              <input type="checkbox" data-step="2" style="margin-top: 3px;" />
+              <span>
+                <strong>2. Export completed &amp; open POs, stocktakes, and historical costs as CSV.</strong>
+                <span style="display: block; font-weight: 400; color: var(--text-secondary); margin-top: 2px;">
+                  Download all open and completed Purchase Order reports, stocktake history, and historical unit cost
+                  data for bookkeeping and audit archives.
+                </span>
+              </span>
+            </label>
+
+            <label class="program-check" style="padding: 10px 12px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius); align-items: flex-start;">
+              <input type="checkbox" data-step="3" style="margin-top: 3px;" />
+              <span>
+                <strong>3. Manually back up your Suppliers directory.</strong>
+                <span style="display: block; font-weight: 400; color: var(--text-secondary); margin-top: 2px;">
+                  Stocky has no supplier CSV export. Copy each supplier&rsquo;s name, email, payment terms, lead time,
+                  and minimum order quantity (MOQ) into your own spreadsheet.
+                </span>
+              </span>
+            </label>
+
+            <label class="program-check" style="padding: 10px 12px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius); align-items: flex-start;">
+              <input type="checkbox" data-step="4" style="margin-top: 3px;" />
+              <span>
+                <strong>4. Export current products &amp; on-hand inventory from Shopify Admin.</strong>
+                <span style="display: block; font-weight: 400; color: var(--text-secondary); margin-top: 2px;">
+                  In Shopify Admin, open <code>Products &gt; Inventory</code> and export your current tracked
+                  quantities, SKUs, and variant unit costs as a clean baseline snapshot.
+                </span>
+              </span>
+            </label>
+
+            <label class="program-check" style="padding: 10px 12px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius); align-items: flex-start;">
+              <input type="checkbox" data-step="5" style="margin-top: 3px;" />
+              <span>
+                <strong>5. Document real supplier lead times and target cover days.</strong>
+                <span style="display: block; font-weight: 400; color: var(--text-secondary); margin-top: 2px;">
+                  Stocky CSV exports omit API-only delivery timestamps such as <code>received_at</code>. Record your
+                  actual vendor lead times (e.g., 7&ndash;14 days) and target cover days (e.g., 30&ndash;60 days)
+                  separately.
+                </span>
+              </span>
+            </label>
+
+            <label class="program-check" style="padding: 10px 12px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius); align-items: flex-start;">
+              <input type="checkbox" data-step="6" style="margin-top: 3px;" />
+              <span>
+                <strong>6. Account for Shopify native PO CSV upload behavior.</strong>
+                <span style="display: block; font-weight: 400; color: var(--text-secondary); margin-top: 2px;">
+                  Uploading a CSV in Shopify native Purchase Orders only adds line items to a new draft PO&mdash;it does
+                  not import historical PO statuses, received quantities, or supplier links. Keep your exported Stocky
+                  CSVs archived for historical reference.
+                </span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison Table -->
+      <section class="section" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Comparing Stocky Replacement Paths</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criteria</th>
+                <th>Shopify Native Inventory</th>
+                <th>Heavy ERP / Forecasting Apps</th>
+                <th>ReorderSheet (Lightweight Velocity + PO)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>30-Day Sales Velocity &amp; Days Left</strong></td>
+                <td class="muted">Manual spreadsheets</td>
+                <td>Automated (complex setup)</td>
+                <td>Automatic from trailing 30d orders</td>
+              </tr>
+              <tr>
+                <td><strong>Supplier PO PDF &amp; CSV Export</strong></td>
+                <td class="muted">Draft POs in Admin</td>
+                <td>Full multi-warehouse PO suite</td>
+                <td>1-click monochrome A4 PDF &amp; CSV</td>
+              </tr>
+              <tr>
+                <td><strong>Inline Qty Edits &amp; Cover Days</strong></td>
+                <td class="muted">No velocity formula</td>
+                <td>Yes (steep onboarding)</td>
+                <td>Instant cover-day &amp; lead-time tuning</td>
+              </tr>
+              <tr>
+                <td><strong>Shopify Permissions &amp; PII</strong></td>
+                <td>Built-in</td>
+                <td class="muted">Broad read/write + customer data</td>
+                <td>3 read-only scopes, zero customer PII</td>
+              </tr>
+              <tr>
+                <td><strong>Typical Cost</strong></td>
+                <td>Included with Shopify</td>
+                <td class="muted">$99&ndash;$250+ / month</td>
+                <td>Free (10 SKUs/PO) / $12 mo Pro</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Funnel CTA Card -->
+      <aside class="funnel-card" aria-label="ReorderSheet for Shopify">
+        <div class="funnel-card-body">
+          <h3>Need fast low-stock velocity and supplier POs without a $250/mo ERP?</h3>
+          <p>
+            <strong>ReorderSheet</strong> reads your Shopify inventory and 30-day order velocity with read-only scopes
+            and generates clean supplier Purchase Order CSVs and A4 PDFs in one click.
+          </p>
+        </div>
+        <div class="funnel-card-actions">
+          <a class="btn btn-primary" href="../reordersheet.html">Explore ReorderSheet</a>
+          <a class="btn" href="../tools/shopify-reorder-calculator.html">Try Free Reorder Calculator</a>
+        </div>
+      </aside>
+
+      <!-- FAQ -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>When is Shopify shutting down Stocky?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Stocky was delisted on February 2, 2026, with general shutdown and API cutover on August 31, 2026 (plus at
+              least 90 days of read-only export access). Some stores with extended banners show retirements running as
+              late as March 1, 2027. Always verify the exact date shown inside your own Stocky app banner.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Can I export my supplier list from Stocky as a CSV?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              No. Stocky does not provide a CSV export for supplier contact details, payment terms, lead times, or MOQs.
+              Record those details manually in a spreadsheet before your Stocky access ends.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Can I import historical Stocky purchase orders into Shopify native POs via CSV?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              No. Shopify native PO CSV uploads only add line items to a new draft Purchase Order and do not import
+              historical PO statuses, received quantities, or supplier links. Keep your exported Stocky CSVs archived
+              separately.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>KLeafy Tools &middot; fleafy.github.io</span>
+      <div class="footer-links">
+        <a href="../index.html">Products</a>
+        <a href="../reordersheet.html">ReorderSheet</a>
+        <a href="../tools/shopify-reorder-calculator.html">Reorder Calculator</a>
+        <a href="../tools/index.html">Free Tools</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "kleafy_stocky_migration_checklist_v1";
+      const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-step]'));
+      const progressEl = document.getElementById("chk-progress");
+      const resetBtn = document.getElementById("chk-reset");
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // Ignore storage quota / private mode restrictions
+        }
+      }
+
+      function updateProgress() {
+        const done = checkboxes.filter((cb) => cb.checked).length;
+        progressEl.textContent = `${done} / ${checkboxes.length} completed`;
+        progressEl.className = done === checkboxes.length ? "pill pill-success mono" : "pill mono";
+      }
+
+      const initialState = loadState();
+      checkboxes.forEach((cb) => {
+        const key = cb.getAttribute("data-step");
+        if (key && initialState[key] === true) {
+          cb.checked = true;
+        }
+        cb.addEventListener("change", () => {
+          const next = loadState();
+          next[key] = cb.checked;
+          saveState(next);
+          updateProgress();
+        });
+      });
+
+      resetBtn.addEventListener("click", () => {
+        checkboxes.forEach((cb) => {
+          cb.checked = false;
+        });
+        saveState({});
+        updateProgress();
+      });
+
+      updateProgress();
+    })();
+  </script>
+</body>
+
+</html>

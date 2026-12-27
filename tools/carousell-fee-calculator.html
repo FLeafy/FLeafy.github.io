@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carousell Seller Fee Calculator (SG &amp; MY) | KLeafy Tools</title>
+  <meta name="description"
+    content="Free browser-local Carousell Singapore &amp; Malaysia Professional fee calculator. Compute 2.5% chat fees, caps, CarouBiz offsets, and SG S$10 waiver." />
+  <link rel="canonical" href="https://fleafy.github.io/tools/carousell-fee-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KLeafy Tools" />
+  <meta property="og:title" content="Carousell Seller Fee Calculator (SG &amp; MY) | KLeafy Tools" />
+  <meta property="og:description"
+    content="Calculate Carousell Singapore and Malaysia Professional account service fees, per-deal caps, CarouBiz/Coins offsets, and SG S$10 minimum fee waivers locally." />
+  <meta property="og:url" content="https://fleafy.github.io/tools/carousell-fee-calculator.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Carousell Seller Fee Calculator (SG & MY)",
+        "url": "https://fleafy.github.io/tools/carousell-fee-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "KLeafy Tools",
+          "url": "https://fleafy.github.io/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who pays the Carousell seller service fee in Singapore and Malaysia?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard Personal accounts pay S$0 / RM0 seller service fees. Professional accounts in Singapore and Malaysia incur a 2.5% service fee on completed chat deals once monthly combined revenue meets the threshold (S$500 in SG, RM1,500 in MY) or outbound chats exceed 10 per month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do Buy-button orders count toward the monthly fee threshold?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Standard Buy-button orders do not carry the 2.5% seller chat service fee (Buyer Protection fees are paid by buyers), but Buy-button revenue still counts toward the monthly S$500 (SG) or RM1,500 (MY) threshold."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do CarouBiz spend offsets, plan discounts, and the Singapore S$10 waiver work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Same-month spend on CarouBiz subscriptions, Coins, and Bumps offsets your gross monthly service fee first. Your CarouBiz plan discount (20% Growing or 30% Super) applies to any remaining balance. In Singapore, if the final monthly service fee is under S$10, the entire monthly fee is waived."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </span>
+        <span>KLeafy Tools</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Products</a>
+        <a href="../shopee-order-exporter.html">Shopee</a>
+        <a href="../tokopedia-order-exporter.html">Tokopedia</a>
+        <a href="../carousell-listing-exporter.html">Carousell</a>
+        <a href="../reverb-listing-exporter.html">Reverb</a>
+        <a href="../reordersheet.html">ReorderSheet</a>
+        <a href="index.html" aria-current="page">Free Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">KLeafy Tools</a>
+        <span aria-hidden="true">/</span>
+        <a href="index.html">Free Tools</a>
+        <span aria-hidden="true">/</span>
+        <span>Carousell Fee Calculator</span>
+      </nav>
+
+      <section class="page-intro">
+        <div class="eyebrow-row">
+          <span class="pill">Free Browser Utility</span>
+          <span class="pill pill-success">100% Local &middot; SG &amp; MY</span>
+        </div>
+        <h1>Carousell Seller Fee Calculator (Singapore &amp; Malaysia)</h1>
+        <p class="lead">
+          Estimate Carousell Professional account service fees, monthly threshold status, per-deal caps, CarouBiz /
+          Coins offsets, plan discounts, and the Singapore S$10 minimum fee waiver locally in your browser.
+        </p>
+      </section>
+
+      <section class="tool-layout" aria-label="Carousell Seller Fee Calculator">
+        <div class="tool-panel">
+          <div class="tool-panel-header">
+            <h2>Monthly Sales &amp; Policy Inputs</h2>
+            <span id="car-currency-meta" class="section-meta">SGD (S$)</span>
+          </div>
+
+          <div class="mode-tabs" role="tablist" aria-label="Carousell Region">
+            <button id="tab-sg" type="button" class="mode-tab" role="tab" aria-selected="true">
+              Singapore (S$ / SGD)
+            </button>
+            <button id="tab-my" type="button" class="mode-tab" role="tab" aria-selected="false">
+              Malaysia (RM / MYR)
+            </button>
+          </div>
+
+          <div class="preset-row" role="group" aria-label="Account Mode">
+            <button id="mode-pro" type="button" class="preset-btn" aria-pressed="true">
+              Professional Account
+            </button>
+            <button id="mode-personal" type="button" class="preset-btn" aria-pressed="false">
+              Personal Account ($0 fee)
+            </button>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="car-chat-rev">Monthly Chat Deal Revenue (<span class="js-cur">S$</span>)</label>
+              <input id="car-chat-rev" type="number" min="0" step="10" value="1000" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="car-buy-rev">Monthly Buy-Button Revenue (<span class="js-cur">S$</span>)</label>
+              <input id="car-buy-rev" type="number" min="0" step="10" value="400" class="tool-input mono" />
+              <span class="form-hint">Counts toward threshold; $0 seller service fee on Buy-button orders.</span>
+            </div>
+            <div class="form-field">
+              <label for="car-outbound">Outbound Chats Count</label>
+              <input id="car-outbound" type="number" min="0" step="1" value="0" class="tool-input mono" />
+              <span class="form-hint">&gt;10 outbound chats triggers threshold; off-app chats may incur 1%&ndash;2.5% lead fees.</span>
+            </div>
+            <div class="form-field">
+              <label for="car-largest-deal">Single Largest Deal Value (<span class="js-cur">S$</span>, optional)</label>
+              <input id="car-largest-deal" type="number" min="0" step="10" value="0" class="tool-input mono" />
+              <span id="car-cap-helper" class="form-hint">Preview 2.5% per-deal cap (S$30 in SG / RM50 in MY).</span>
+            </div>
+            <div class="form-field">
+              <label for="car-spend-offset">Same-Month CarouBiz / Coins / Bumps Spend (<span class="js-cur">S$</span>)</label>
+              <input id="car-spend-offset" type="number" min="0" step="1" value="0" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="car-discount-tier">CarouBiz Discount Tier</label>
+              <select id="car-discount-tier" class="tool-select">
+                <option value="0" selected>None (0%)</option>
+                <option value="20">Growing (20%)</option>
+                <option value="30">Super (30%)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="car-fee-pct">Service Fee (%)</label>
+              <input id="car-fee-pct" type="number" min="0" max="25" step="0.1" value="2.5" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="car-deal-cap">Per-Deal Cap (<span class="js-cur">S$</span>)</label>
+              <input id="car-deal-cap" type="number" min="0" step="1" value="30" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="car-threshold">Revenue Threshold (<span class="js-cur">S$</span>)</label>
+              <input id="car-threshold" type="number" min="0" step="50" value="500" class="tool-input mono" />
+            </div>
+            <div id="car-waiver-field" class="form-field">
+              <label for="car-sg-waiver">SG Minimum Fee Waiver (<span class="js-cur">S$</span>)</label>
+              <input id="car-sg-waiver" type="number" min="0" step="1" value="10" class="tool-input mono" />
+            </div>
+          </div>
+
+          <div class="note-box" style="margin-top: 14px; margin-bottom: 0;">
+            Rates reflect documented 2026 Carousell Singapore &amp; Malaysia Professional account policies; all
+            percentages, caps, and thresholds are editable for your account terms. Buyer Protection fees on Buy-button
+            orders are paid separately by buyers.
+          </div>
+        </div>
+
+        <div class="tool-panel" aria-live="polite">
+          <div class="tool-panel-header">
+            <h2>Monthly Service Fee Estimate</h2>
+            <span id="car-status-pill" class="pill pill-warning">Threshold Met</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-card-emphasis">
+              <span class="kpi-label">Estimated Monthly Service Fee</span>
+              <span id="out-final-fee" class="kpi-value">S$25.00</span>
+              <span id="out-final-sub" class="kpi-sub">After offsets, discounts &amp; waivers</span>
+            </div>
+            <div class="kpi-card kpi-card-emphasis">
+              <span class="kpi-label">Effective Fee % of Total Revenue</span>
+              <span id="out-eff-pct" class="kpi-value">1.79%</span>
+              <span id="out-rev-sub" class="kpi-sub">On S$1,400.00 combined revenue</span>
+            </div>
+          </div>
+
+          <div class="breakdown-list">
+            <div class="breakdown-row">
+              <span>Combined Monthly Revenue (Chat + Buy-Button)</span>
+              <span id="out-total-rev" class="mono">S$1,400.00</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Gross Chat Service Fee</span>
+              <span id="out-gross-fee" class="mono">S$25.00</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Less: Coins / CarouBiz Spend Offset</span>
+              <span id="out-offset" class="mono">-S$0.00</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Less: CarouBiz Plan Discount</span>
+              <span id="out-discount" class="mono">-S$0.00</span>
+            </div>
+            <div id="row-waiver" class="breakdown-row hidden">
+              <span>SG Minimum Fee Waiver (&lt; <span id="out-waiver-limit">S$10.00</span>)</span>
+              <span id="out-waiver-amt" class="mono">-S$0.00</span>
+            </div>
+            <div class="breakdown-row breakdown-total">
+              <strong>Estimated Monthly Service Fee</strong>
+              <span id="out-total-fee-line" class="mono">S$25.00</span>
+            </div>
+          </div>
+
+          <div id="out-cap-banner" class="status-banner hidden"></div>
+          <div id="out-personal-banner" class="status-banner is-success hidden">
+            Personal accounts pay 0% seller service fee on standard chat deals. Switch to Professional Account above to
+            model Carousell Pro fees.
+          </div>
+        </div>
+      </section>
+
+      <!-- Funnel CTA Card -->
+      <aside class="funnel-card" aria-label="Listing and Price Exporter for Carousell">
+        <div class="funnel-card-body">
+          <h3>Researching resale margins before you list?</h3>
+          <p>
+            <strong>Listing &amp; Price Exporter for Carousell</strong> captures search listings across 6 regions,
+            calculates live Median/Average/Range price comps, and exports native <code>.xlsx</code> and 14-column CSVs
+            locally in Chrome.
+          </p>
+        </div>
+        <div class="funnel-card-actions">
+          <a class="btn btn-primary" href="../carousell-listing-exporter.html">Explore Carousell Exporter</a>
+        </div>
+      </aside>
+
+      <!-- Formula & Worked Example (SEO) -->
+      <section class="section" aria-labelledby="formula-heading">
+        <h2 id="formula-heading">Carousell Professional Service Fee Formula</h2>
+        <div class="card">
+          <p>
+            Carousell Professional accounts in Singapore and Malaysia evaluate a monthly threshold before assessing
+            service fees on completed chat deals:
+          </p>
+          <div class="code-block">Threshold Met   = (Chat Deal Revenue + Buy-Button Revenue &gt;= Threshold) OR (Outbound Chats &gt; 10)
+Gross Chat Fee  = Chat Deal Revenue * (Service Fee % / 100)   [per deal capped at S$30 SG / RM50 MY]
+After Offset    = max(0, Gross Chat Fee - Same-Month CarouBiz/Coins/Bumps Spend)
+After Discount  = After Offset * (1 - CarouBiz Plan Discount %)
+Monthly Fee     = (SG AND After Discount &lt; S$10) ? S$0.00 : After Discount</div>
+          <p style="margin-top: 12px;">
+            <strong>Worked Singapore example:</strong> A Professional seller closing <code>S$1,000</code> in chat deals
+            and <code>S$400</code> via Buy-button orders reaches <code>S$1,400</code> combined revenue (above the
+            <code>S$500</code> threshold). At <code>2.5%</code> on chat deals, the gross service fee is
+            <code>S$25.00</code> (<code>1.79%</code> of total revenue). If the same seller instead closed
+            <code>S$300</code> in chat deals and <code>S$400</code> in Buy-button orders (<code>S$700</code> total), the
+            <code>S$7.50</code> fee falls under Singapore&rsquo;s <code>S$10</code> minimum waiver and becomes
+            <code>S$0.00</code>.
+          </p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Who pays the Carousell seller service fee in Singapore and Malaysia?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Standard Personal accounts pay S$0 / RM0 seller service fees. Professional accounts in Singapore and
+              Malaysia incur a 2.5% service fee on completed chat deals once monthly combined revenue meets the
+              threshold (S$500 in SG, RM1,500 in MY) or outbound chats exceed 10 per month.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Do Buy-button orders count toward the monthly fee threshold?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. Standard Buy-button orders do not incur the 2.5% seller chat service fee (Buyer Protection fees are
+              paid separately by buyers), but Buy-button revenue still counts toward the monthly S$500 (SG) or RM1,500
+              (MY) threshold.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How do CarouBiz spend offsets, plan discounts, and the Singapore S$10 waiver work?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Same-month spend on CarouBiz plans, Coins, and Bumps offsets the gross monthly chat service fee first.
+              Your CarouBiz plan discount (20% Growing or 30% Super) applies to any remaining balance. In Singapore, if
+              the resulting monthly service fee is under S$10, the fee is waived completely.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>KLeafy Tools &middot; fleafy.github.io</span>
+      <div class="footer-links">
+        <a href="../index.html">Products</a>
+        <a href="index.html">Free Tools</a>
+        <a href="../carousell-listing-exporter.html">Carousell Exporter</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const REGIONS = {
+        sg: {
+          prefix: "S$",
+          meta: "SGD (S$)",
+          chatRev: "1000",
+          buyRev: "400",
+          feePct: "2.5",
+          cap: "30",
+          threshold: "500",
+          waiver: "10"
+        },
+        my: {
+          prefix: "RM",
+          meta: "MYR (RM)",
+          chatRev: "3000",
+          buyRev: "1000",
+          feePct: "2.5",
+          cap: "50",
+          threshold: "1500",
+          waiver: "0"
+        }
+      };
+
+      let region = "sg";
+      let accountMode = "pro";
+
+      const els = {
+        tabSg: document.getElementById("tab-sg"),
+        tabMy: document.getElementById("tab-my"),
+        modePro: document.getElementById("mode-pro"),
+        modePersonal: document.getElementById("mode-personal"),
+        currencyMeta: document.getElementById("car-currency-meta"),
+        curSpans: document.querySelectorAll(".js-cur"),
+        chatRev: document.getElementById("car-chat-rev"),
+        buyRev: document.getElementById("car-buy-rev"),
+        outbound: document.getElementById("car-outbound"),
+        largestDeal: document.getElementById("car-largest-deal"),
+        capHelper: document.getElementById("car-cap-helper"),
+        spendOffset: document.getElementById("car-spend-offset"),
+        discountTier: document.getElementById("car-discount-tier"),
+        feePct: document.getElementById("car-fee-pct"),
+        dealCap: document.getElementById("car-deal-cap"),
+        threshold: document.getElementById("car-threshold"),
+        waiverField: document.getElementById("car-waiver-field"),
+        sgWaiver: document.getElementById("car-sg-waiver"),
+        statusPill: document.getElementById("car-status-pill"),
+        outFinalFee: document.getElementById("out-final-fee"),
+        outFinalSub: document.getElementById("out-final-sub"),
+        outEffPct: document.getElementById("out-eff-pct"),
+        outRevSub: document.getElementById("out-rev-sub"),
+        outTotalRev: document.getElementById("out-total-rev"),
+        outGrossFee: document.getElementById("out-gross-fee"),
+        outOffset: document.getElementById("out-offset"),
+        outDiscount: document.getElementById("out-discount"),
+        rowWaiver: document.getElementById("row-waiver"),
+        outWaiverLimit: document.getElementById("out-waiver-limit"),
+        outWaiverAmt: document.getElementById("out-waiver-amt"),
+        outTotalFeeLine: document.getElementById("out-total-fee-line"),
+        outCapBanner: document.getElementById("out-cap-banner"),
+        outPersonalBanner: document.getElementById("out-personal-banner")
+      };
+
+      function n(el) {
+        const v = Number(el.value);
+        return Number.isFinite(v) && v >= 0 ? v : 0;
+      }
+
+      function fmt(val) {
+        const prefix = REGIONS[region].prefix;
+        return `${prefix}${Math.abs(val).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}`;
+      }
+
+      function setRegion(nextRegion) {
+        region = nextRegion;
+        const cfg = REGIONS[region];
+        els.tabSg.setAttribute("aria-selected", String(region === "sg"));
+        els.tabMy.setAttribute("aria-selected", String(region === "my"));
+        els.currencyMeta.textContent = cfg.meta;
+        els.curSpans.forEach((span) => {
+          span.textContent = cfg.prefix;
+        });
+
+        els.chatRev.value = cfg.chatRev;
+        els.buyRev.value = cfg.buyRev;
+        els.feePct.value = cfg.feePct;
+        els.dealCap.value = cfg.cap;
+        els.threshold.value = cfg.threshold;
+        els.sgWaiver.value = cfg.waiver;
+        els.waiverField.classList.toggle("hidden", region !== "sg");
+        calculate();
+      }
+
+      function setAccountMode(nextMode) {
+        accountMode = nextMode;
+        els.modePro.setAttribute("aria-pressed", String(accountMode === "pro"));
+        els.modePersonal.setAttribute("aria-pressed", String(accountMode === "personal"));
+        calculate();
+      }
+
+      function calculate() {
+        const chatRev = n(els.chatRev);
+        const buyRev = n(els.buyRev);
+        const outbound = n(els.outbound);
+        const largestDeal = n(els.largestDeal);
+        const spendOffset = n(els.spendOffset);
+        const discountPct = n(els.discountTier);
+        const feePct = n(els.feePct);
+        const dealCap = n(els.dealCap);
+        const threshold = n(els.threshold);
+        const sgWaiver = region === "sg" ? n(els.sgWaiver) : 0;
+
+        const totalRev = chatRev + buyRev;
+        const prefix = REGIONS[region].prefix;
+
+        // Single-deal cap helper preview
+        if (largestDeal > 0) {
+          const uncappedDealFee = largestDeal * (feePct / 100);
+          const cappedDealFee = dealCap > 0 ? Math.min(uncappedDealFee, dealCap) : uncappedDealFee;
+          const isCapped = dealCap > 0 && uncappedDealFee > dealCap;
+          els.outCapBanner.classList.remove("hidden");
+          els.outCapBanner.textContent = isCapped
+            ? `Single deal cap active: ${fmt(largestDeal)} at ${feePct}% = ${fmt(uncappedDealFee)}, capped at ${fmt(cappedDealFee)}.`
+            : `Single deal preview: ${fmt(largestDeal)} at ${feePct}% = ${fmt(cappedDealFee)} (under ${fmt(dealCap)} cap).`;
+        } else {
+          els.outCapBanner.classList.add("hidden");
+        }
+
+        if (accountMode === "personal") {
+          els.outPersonalBanner.classList.remove("hidden");
+          els.rowWaiver.classList.add("hidden");
+          els.statusPill.className = "pill pill-success";
+          els.statusPill.textContent = `Personal Account (${prefix}0 fee)`;
+          els.outTotalRev.textContent = fmt(totalRev);
+          els.outGrossFee.textContent = fmt(0);
+          els.outOffset.textContent = `-${fmt(0)}`;
+          els.outDiscount.textContent = `-${fmt(0)}`;
+          els.outFinalFee.textContent = fmt(0);
+          els.outTotalFeeLine.textContent = fmt(0);
+          els.outFinalSub.textContent = "Standard Personal account";
+          els.outEffPct.textContent = "0.00%";
+          els.outRevSub.textContent = `On ${fmt(totalRev)} combined revenue`;
+          return;
+        }
+
+        els.outPersonalBanner.classList.add("hidden");
+
+        const thresholdMet = totalRev >= threshold || outbound > 10;
+
+        if (!thresholdMet) {
+          els.rowWaiver.classList.add("hidden");
+          els.statusPill.className = "pill pill-success";
+          els.statusPill.textContent = `Below Threshold (${prefix}0 fee)`;
+          els.outTotalRev.textContent = fmt(totalRev);
+          els.outGrossFee.textContent = fmt(0);
+          els.outOffset.textContent = `-${fmt(0)}`;
+          els.outDiscount.textContent = `-${fmt(0)}`;
+          els.outFinalFee.textContent = fmt(0);
+          els.outTotalFeeLine.textContent = fmt(0);
+          els.outFinalSub.textContent = `Under ${fmt(threshold)} threshold & <=10 outbound chats`;
+          els.outEffPct.textContent = "0.00%";
+          els.outRevSub.textContent = `On ${fmt(totalRev)} combined revenue`;
+          return;
+        }
+
+        const grossFee = chatRev * (feePct / 100);
+        const offsetApplied = Math.min(grossFee, spendOffset);
+        const afterOffset = Math.max(0, grossFee - offsetApplied);
+        const discountApplied = afterOffset * (discountPct / 100);
+        const afterDiscount = Math.max(0, afterOffset - discountApplied);
+
+        const isWaived = region === "sg" && sgWaiver > 0 && afterDiscount > 0 && afterDiscount < sgWaiver;
+        const finalFee = isWaived ? 0 : afterDiscount;
+        const effPct = totalRev > 0 ? (finalFee / totalRev) * 100 : 0;
+
+        els.outTotalRev.textContent = fmt(totalRev);
+        els.outGrossFee.textContent = fmt(grossFee);
+        els.outOffset.textContent = `-${fmt(offsetApplied)}`;
+        els.outDiscount.textContent = `-${fmt(discountApplied)}`;
+
+        if (isWaived) {
+          els.rowWaiver.classList.remove("hidden");
+          els.outWaiverLimit.textContent = fmt(sgWaiver);
+          els.outWaiverAmt.textContent = `-${fmt(afterDiscount)}`;
+          els.statusPill.className = "pill pill-success";
+          els.statusPill.textContent = `Waived (< ${fmt(sgWaiver)} min)`;
+          els.outFinalSub.textContent = `SG minimum fee waiver applied (< ${fmt(sgWaiver)})`;
+        } else {
+          els.rowWaiver.classList.add("hidden");
+          els.statusPill.className = "pill pill-warning";
+          els.statusPill.textContent = "Threshold Met";
+          els.outFinalSub.textContent = "After offsets, discounts & waivers";
+        }
+
+        els.outFinalFee.textContent = fmt(finalFee);
+        els.outTotalFeeLine.textContent = fmt(finalFee);
+        els.outEffPct.textContent = `${effPct.toFixed(2)}%`;
+        els.outRevSub.textContent = `On ${fmt(totalRev)} combined revenue`;
+      }
+
+      els.tabSg.addEventListener("click", () => setRegion("sg"));
+      els.tabMy.addEventListener("click", () => setRegion("my"));
+      els.modePro.addEventListener("click", () => setAccountMode("pro"));
+      els.modePersonal.addEventListener("click", () => setAccountMode("personal"));
+
+      [
+        els.chatRev, els.buyRev, els.outbound, els.largestDeal,
+        els.spendOffset, els.discountTier, els.feePct, els.dealCap,
+        els.threshold, els.sgWaiver
+      ].forEach((el) => el.addEventListener("input", calculate));
+
+      els.discountTier.addEventListener("change", calculate);
+      calculate();
+    })();
+  </script>
+</body>
+
+</html>
