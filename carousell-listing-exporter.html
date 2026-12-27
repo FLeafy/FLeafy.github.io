@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>How to Export Carousell Listings &amp; Live Median Price Comps to CSV — KLeafy Tools</title>
-  <meta name="description" content="Capture Carousell search listings, inspect live median and average price comps, filter sellers and $0 items, and export a 14-column CSV locally in Chrome across 6 regions." />
+  <meta name="description" content="Capture Carousell search listings, inspect live median and average price comps, filter sellers and $0 items, and export native Excel (.xlsx) and 14-column UTF-8 BOM CSV locally in Chrome across 6 regions." />
   <link rel="canonical" href="https://fleafy.github.io/carousell-listing-exporter.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="KLeafy Tools" />
-  <meta property="og:title" content="How to Export Carousell Listings &amp; Live Median Price Comps to CSV" />
-  <meta property="og:description" content="Guide and 14-column CSV schema for capturing Carousell search results and live median/average market price comps in Chrome." />
+  <meta property="og:title" content="How to Export Carousell Listings &amp; Live Median Price Comps to Excel &amp; CSV" />
+  <meta property="og:description" content="Guide and 14-column schema for capturing Carousell search results, viewing live median/average market price comps, and exporting native .xlsx and CSV in Chrome." />
   <meta property="og:url" content="https://fleafy.github.io/carousell-listing-exporter.html" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
@@ -37,7 +37,7 @@
       {
         "@type": "Offer",
         "name": "Pro Lifetime License",
-        "price": "12",
+        "price": "9",
         "priceCurrency": "USD",
         "url": "https://leafys.gumroad.com/l/carousell-listing-exporter"
       }
@@ -64,6 +64,7 @@
         <a href="shopee-order-exporter.html">Shopee</a>
         <a href="tokopedia-order-exporter.html">Tokopedia</a>
         <a href="carousell-listing-exporter.html" aria-current="page">Carousell</a>
+        <a href="reverb-listing-exporter.html">Reverb</a>
         <a href="reordersheet.html">ReorderSheet</a>
       </nav>
     </div>
@@ -84,7 +85,7 @@
         </div>
         <h1>How to Export Carousell Listings &amp; Live Median Price Comps to CSV</h1>
         <p class="lead">
-          Inspect live market median, average, and min-max price comps directly on Carousell search and category pages, filter out <code>$0</code> / Free listings or seller types, and export clean 14-column CSVs across 6 Carousell regions.
+          Inspect live market median, average, and min-max price comps directly on Carousell search and category pages, filter out <code>$0</code> / Free listings or seller types, and export native Excel (<code>.xlsx</code>) and 14-column UTF-8 BOM CSVs across 6 Carousell regions.
         </p>
 
         <div class="action-row">
@@ -97,7 +98,7 @@
             <span>Install on Chrome Web Store</span>
           </a>
           <a class="btn" href="https://leafys.gumroad.com/l/carousell-listing-exporter" target="_blank" rel="noopener noreferrer">
-            <span>Get Pro License ($12 one-time)</span>
+            <span>Get Pro License ($9 one-time)</span>
           </a>
           <a class="btn btn-ghost" href="https://fleafy.github.io/privacy/carousell.html" target="_blank" rel="noopener noreferrer">
             <span>Privacy Policy</span>
@@ -106,8 +107,8 @@
 
         <div class="spec-grid">
           <div class="spec-item">
-            <span class="spec-label">CSV Columns</span>
-            <span class="spec-value tabular">14 columns (UTF-8 BOM)</span>
+            <span class="spec-label">Spreadsheet Output</span>
+            <span class="spec-value tabular">Native .xlsx &amp; 14-col CSV</span>
           </div>
           <div class="spec-item">
             <span class="spec-label">Live Price Comps</span>
@@ -151,18 +152,18 @@
           <li class="step-item">
             <span class="step-num">4</span>
             <div class="step-body">
-              <h3>Export a 14-column Excel-ready CSV</h3>
-              <p>Download <code>carousell_{query}_{date}.csv</code> locally in your browser with numeric prices, condition, seller metadata, likes, bumped status, and direct listing URLs.</p>
+              <h3>Export native Excel (.xlsx) or 14-column CSV</h3>
+              <p>Download <code>carousell_{query}_{date}.xlsx</code> or <code>.csv</code> locally in your browser with numeric prices, condition, seller metadata, likes, bumped status, and direct listing URLs.</p>
             </div>
           </li>
         </ol>
       </section>
 
       <section class="section" aria-labelledby="schema-heading">
-        <h2 id="schema-heading">14-Column CSV Schema</h2>
+        <h2 id="schema-heading">Native Excel (.xlsx) &amp; 14-Column CSV Schema</h2>
         <div class="card">
           <p>
-            Each CSV includes a UTF-8 BOM (<code>\uFEFF</code>), strips stray line breaks inside descriptions, and outputs clean numeric values for <code>price</code>, <code>original_price</code>, and <code>likes</code>.
+            Native Excel (<code>.xlsx</code>) exports include a frozen bold header row, AutoFilter, plain-text <code>@</code> formatting on <code>listing_id</code>, and numeric <code>t="n"</code> cells for <code>price</code>, <code>original_price</code>, and <code>likes</code>. CSV exports include a UTF-8 BOM (<code>\uFEFF</code>) and strip stray line breaks inside descriptions.
           </p>
           <ul class="schema-list" aria-label="CSV columns">
             <li>listing_id</li>
@@ -180,7 +181,8 @@
             <li>description</li>
             <li>listing_url</li>
           </ul>
-          <div class="code-block">carousell_iphone_15_pro_2026-12-27.csv</div>
+          <div class="code-block">carousell_iphone_15_pro_2026-12-27.xlsx
+carousell_iphone_15_pro_2026-12-27.csv</div>
         </div>
       </section>
 
@@ -262,11 +264,11 @@
           <div class="tier-card tier-card-pro">
             <div>
               <h3>Pro License</h3>
-              <div class="tier-price tabular">$12 <span>one-time via Gumroad</span></div>
+              <div class="tier-price tabular">$9 <span>one-time via Gumroad</span></div>
               <ul class="check-list">
                 <li>
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Unlimited listing rows per CSV export</span>
+                  <span>Unlimited listing rows per .xlsx &amp; CSV export</span>
                 </li>
                 <li>
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>

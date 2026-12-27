@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KLeafy Tools — Local-First E-Commerce Utilities</title>
   <meta name="description"
-    content="KLeafy Tools builds local-first Chrome extensions and Shopify utilities for exporting orders, PDF receipts, marketplace price comps, and supplier purchase orders." />
+    content="KLeafy Tools builds local-first Chrome extensions and Shopify utilities for exporting orders, PDF receipts, marketplace price comps, native Excel (.xlsx) spreadsheets, and supplier purchase orders." />
   <link rel="canonical" href="https://fleafy.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="KLeafy Tools" />
   <meta property="og:title" content="KLeafy Tools — Local-First E-Commerce Utilities" />
   <meta property="og:description"
-    content="Four focused utilities for Shopee, Tokopedia, Carousell, and Shopify: Excel-ready CSVs, reconciled A4 PDFs, live price comps, and supplier POs." />
+    content="Five focused utilities for Shopee, Tokopedia, Carousell, Reverb, and Shopify: native Excel (.xlsx) and UTF-8 CSV exports, reconciled A4 PDFs, live price comps, and supplier POs." />
   <meta property="og:url" content="https://fleafy.github.io/" />
   <meta name="google-site-verification" content="eIs0Q6v_Jzcjp599bqLocuqaSdT1khDjIsxSors9q-Q" />
   <link rel="stylesheet" href="styles.css" />
@@ -85,9 +85,31 @@
           {
             "@type": "Offer",
             "name": "Pro Lifetime License",
-            "price": "12",
+            "price": "9",
             "priceCurrency": "USD",
             "url": "https://leafys.gumroad.com/l/carousell-listing-exporter"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Listing & Price Exporter for Reverb",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Chrome",
+        "url": "https://fleafy.github.io/reverb-listing-exporter.html",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Tier",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Lifetime License",
+            "price": "9",
+            "priceCurrency": "USD",
+            "url": "https://leafys.gumroad.com/l/reverb-listing-exporter"
           }
         ]
       },
@@ -137,6 +159,7 @@
         <a href="shopee-order-exporter.html">Shopee</a>
         <a href="tokopedia-order-exporter.html">Tokopedia</a>
         <a href="carousell-listing-exporter.html">Carousell</a>
+        <a href="reverb-listing-exporter.html">Reverb</a>
         <a href="reordersheet.html">ReorderSheet</a>
       </nav>
     </div>
@@ -146,7 +169,7 @@
     <div class="container">
       <section class="page-intro">
         <div class="eyebrow-row">
-          <span class="pill">4 Shipped Tools</span>
+          <span class="pill">5 Shipped Tools</span>
           <span class="pill pill-success">Local-First &amp; Read-Only</span>
         </div>
         <h1>Compact data utilities for e-commerce operators</h1>
@@ -159,7 +182,7 @@
       <section class="section" aria-labelledby="products-heading">
         <div class="section-header">
           <h2 id="products-heading">Shipped Products</h2>
-          <span class="section-meta tabular">4 active tools</span>
+          <span class="section-meta tabular">4 live, 1 in review</span>
         </div>
 
         <div class="grid-2">
@@ -171,10 +194,11 @@
               </div>
               <h3>Order &amp; Receipt Exporter for Shopee</h3>
               <p class="product-card-desc">
-                Export Shopee order history to 12-column UTF-8 CSV and reconciled A4 PDF receipts across 8 regions.
+                Export Shopee order history to native Excel (.xlsx), 12-column UTF-8 BOM CSV, and reconciled A4 PDF
+                receipts in ZIP across 8 regions.
               </p>
               <div class="product-card-meta">
-                <span class="tag-mono">summary.csv</span>
+                <span class="tag-mono">.xlsx &amp; CSV</span>
                 <span class="tag-mono">A4 PDF + ZIP</span>
                 <span class="tag-mono">Free / $9 Pro</span>
               </div>
@@ -201,10 +225,11 @@
               </div>
               <h3>Order &amp; Invoice Exporter for Tokopedia</h3>
               <p class="product-card-desc">
-                Export Tokopedia and ShopTokopedia orders to 13-column Excel CSV and reconciled A4 PDF invoices.
+                Export Tokopedia and ShopTokopedia orders to native Excel (.xlsx), 13-column UTF-8 BOM CSV
+                (<code>category</code>, official <code>invoice_url</code>), and reconciled A4 PDF invoices.
               </p>
               <div class="product-card-meta">
-                <span class="tag-mono">invoice_url</span>
+                <span class="tag-mono">.xlsx &amp; CSV</span>
                 <span class="tag-mono">A4 PDF + ZIP</span>
                 <span class="tag-mono">Free / $9 Pro</span>
               </div>
@@ -231,12 +256,13 @@
               </div>
               <h3>Listing &amp; Price Exporter for Carousell</h3>
               <p class="product-card-desc">
-                Capture Carousell search listings, view live median and average price comps, and export 14-column CSVs.
+                Capture Carousell search listings, view live Market Price Comps (Median, Average, Range), and export
+                native Excel (.xlsx) and 14-column UTF-8 BOM CSVs.
               </p>
               <div class="product-card-meta">
                 <span class="tag-mono">Median Comps</span>
-                <span class="tag-mono">14-col CSV</span>
-                <span class="tag-mono">Free / $12 Pro</span>
+                <span class="tag-mono">.xlsx &amp; CSV</span>
+                <span class="tag-mono">Free / $9 Pro</span>
               </div>
             </div>
             <div class="product-card-footer">
@@ -254,6 +280,37 @@
           </article>
 
           <article class="product-card">
+            <div>
+              <div class="product-card-top">
+                <span class="pill">Chrome MV3</span>
+                <span class="tag-mono">Active &amp; Sold</span>
+              </div>
+              <h3>Listing &amp; Price Exporter for Reverb</h3>
+              <p class="product-card-desc">
+                Capture Reverb search, brand, and sold listings, view live median/average price comps, and export
+                native .xlsx and 16-column CSVs.
+              </p>
+              <div class="product-card-meta">
+                <span class="tag-mono">Sold Comps</span>
+                <span class="tag-mono">.xlsx &amp; CSV</span>
+                <span class="tag-mono">Free / $9 Pro</span>
+              </div>
+            </div>
+            <div class="product-card-footer">
+              <a class="card-link" href="reverb-listing-exporter.html">
+                <span>View guide &amp; specs</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <!-- TODO: replace with live Reverb CWS URL once approved -->
+              <span class="status-muted">CWS in review</span>
+            </div>
+          </article>
+
+          <article class="product-card product-card-full">
             <div>
               <div class="product-card-top">
                 <span class="pill">Shopify App</span>
@@ -291,22 +348,23 @@
           <div class="card">
             <h3>100% Local Extension Processing</h3>
             <p>
-              All three Chrome extensions parse data and generate CSV, PDF, and ZIP files locally in browser memory. No
-              order or listing data is sent to external servers.
+              All four Chrome extensions process data locally in the browser and generate <code>.xlsx</code>, CSV, and
+              (for order exporters) PDF/ZIP files with zero backend servers.
             </p>
           </div>
           <div class="card">
             <h3>Excel-Safe Output Schemas</h3>
             <p>
-              Every CSV export includes a UTF-8 BOM (<code>\uFEFF</code>) for Asian characters and formats long numeric
-              IDs as text so Excel never converts them into scientific notation.
+              Native Excel (<code>.xlsx</code>) exports use OOXML with bold frozen headers, AutoFilter, plain-text
+              <code>@</code> formatting for IDs, numeric <code>t="n"</code> cells for prices and quantities, and XML
+              1.0 control-char stripping, alongside UTF-8 BOM CSV (<code>\uFEFF</code>) for Asian characters.
             </p>
           </div>
           <div class="card">
             <h3>Minimal Permissions</h3>
             <p>
-              Chrome extensions read only the active marketplace tab you open. ReorderSheet requests read-only Shopify
-              scopes with zero access to customer PII.
+              All four Chrome extensions read only the active marketplace tab you open. ReorderSheet requests read-only
+              Shopify scopes (Level 1 Protected Customer Data only) with zero customer PII.
             </p>
           </div>
         </div>
@@ -339,9 +397,9 @@
               </svg>
             </summary>
             <div class="faq-answer">
-              All three Chrome extensions offer a free tier plus an optional one-time lifetime Pro license via Gumroad
-              (Shopee $9, Tokopedia $9, Carousell $12). ReorderSheet for Shopify has a Free tier and a $12/month Pro
-              plan with a 7-day free trial billed through Shopify App Pricing.
+              All four Chrome extensions offer a free tier plus an optional one-time lifetime Pro license via Gumroad
+              (Shopee $9, Tokopedia $9, Carousell $9, Reverb $9). ReorderSheet for Shopify has a Free tier and a
+              $12/month Pro plan with a 7-day free trial billed through Shopify App Pricing.
             </div>
           </details>
 
@@ -357,7 +415,8 @@
               Each product maintains a dedicated privacy policy linked in its page header and footer:
               <a href="https://fleafy.github.io/shopee-exporter-privacy/">Shopee</a>,
               <a href="https://fleafy.github.io/privacy/tokopedia.html">Tokopedia</a>,
-              <a href="https://fleafy.github.io/privacy/carousell.html">Carousell</a>, and
+              <a href="https://fleafy.github.io/privacy/carousell.html">Carousell</a>,
+              <a href="https://fleafy.github.io/privacy/reverb.html">Reverb</a>, and
               <a href="https://fleafy.github.io/privacy/reordersheet.html">ReorderSheet</a>.
             </div>
           </details>
@@ -373,6 +432,7 @@
         <a href="https://fleafy.github.io/shopee-exporter-privacy/">Shopee Privacy</a>
         <a href="https://fleafy.github.io/privacy/tokopedia.html">Tokopedia Privacy</a>
         <a href="https://fleafy.github.io/privacy/carousell.html">Carousell Privacy</a>
+        <a href="https://fleafy.github.io/privacy/reverb.html">Reverb Privacy</a>
         <a href="https://fleafy.github.io/privacy/reordersheet.html">ReorderSheet Privacy</a>
       </div>
     </div>

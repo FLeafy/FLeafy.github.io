@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Export Reverb Listings &amp; Sold Price Comps to Excel (.xlsx) &amp; CSV — KLeafy Tools</title>
+  <meta name="description" content="Capture Reverb search, brand, category, and Sold Listings locally in Chrome, inspect live median and average price comps with shipping toggle, and export native Excel (.xlsx) or 16-column UTF-8 BOM CSV." />
+  <link rel="canonical" href="https://fleafy.github.io/reverb-listing-exporter.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="KLeafy Tools" />
+  <meta property="og:title" content="How to Export Reverb Listings &amp; Sold Price Comps to Excel (.xlsx) &amp; CSV" />
+  <meta property="og:description" content="Guide and 16-column schema for capturing Reverb active and sold listings, viewing live median/average comps, and exporting native .xlsx and CSV locally in Chrome." />
+  <meta property="og:url" content="https://fleafy.github.io/reverb-listing-exporter.html" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Listing & Price Exporter for Reverb",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Chrome",
+    "description": "Local-first Chrome extension to capture public Reverb search, brand, category, and sold listings, calculate live median and average price comps, and export native Excel (.xlsx) and 16-column UTF-8 BOM CSV spreadsheets.",
+    "url": "https://fleafy.github.io/reverb-listing-exporter.html",
+    "publisher": {
+      "@type": "Organization",
+      "name": "KLeafy Tools",
+      "url": "https://fleafy.github.io/"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free Tier",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Lifetime License",
+        "price": "9",
+        "priceCurrency": "USD",
+        "url": "https://leafys.gumroad.com/l/reverb-listing-exporter"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </span>
+        <span>KLeafy Tools</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Products</a>
+        <a href="shopee-order-exporter.html">Shopee</a>
+        <a href="tokopedia-order-exporter.html">Tokopedia</a>
+        <a href="carousell-listing-exporter.html">Carousell</a>
+        <a href="reverb-listing-exporter.html" aria-current="page">Reverb</a>
+        <a href="reordersheet.html">ReorderSheet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">KLeafy Tools</a>
+        <span aria-hidden="true">/</span>
+        <span>Listing &amp; Price Exporter for Reverb</span>
+      </nav>
+
+      <section class="page-intro">
+        <div class="eyebrow-row">
+          <span class="pill">Chrome Extension (MV3)</span>
+          <span class="pill">Chrome Web Store: Pending review</span>
+          <span class="pill pill-success">Live &amp; Sold Comps Always Free</span>
+        </div>
+        <h1>How to Export Reverb Listings &amp; Sold Price Comps to Excel (.xlsx) &amp; CSV</h1>
+        <p class="lead">
+          Capture public <code>reverb.com</code> search, brand, category, and Sold Listings (<code>show_only_sold=true</code>) locally in Chrome, inspect live median, average, and range price comps with an optional shipping toggle, and export native Excel (<code>.xlsx</code>) or 16-column UTF-8 BOM CSVs.
+        </p>
+
+        <div class="action-row">
+          <!-- TODO: replace with live Reverb CWS URL once approved -->
+          <span class="btn" aria-disabled="true">Chrome Web Store (Pending review)</span>
+          <a class="btn btn-primary" href="https://leafys.gumroad.com/l/reverb-listing-exporter" target="_blank" rel="noopener noreferrer">
+            <span>Get Pro License ($9 one-time)</span>
+          </a>
+          <a class="btn btn-ghost" href="https://fleafy.github.io/privacy/reverb.html" target="_blank" rel="noopener noreferrer">
+            <span>Privacy Policy</span>
+          </a>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-item">
+            <span class="spec-label">Spreadsheet Output</span>
+            <span class="spec-value tabular">Native .xlsx &amp; 16-col CSV</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Price Comps</span>
+            <span class="spec-value">Active &amp; Sold (USD)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Localization</span>
+            <span class="spec-value tabular">6 locales</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Free Tier</span>
+            <span class="spec-value tabular">Comps + 10 rows / export</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="how-to-heading">
+        <h2 id="how-to-heading">Step-by-Step Research &amp; Export Workflow</h2>
+        <ol class="steps">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <h3>Open any public Reverb search, brand, category, or Sold Listings page</h3>
+              <p>Browse <code>reverb.com</code> normally—including Sold Listings (<code>show_only_sold=true</code>), where the popup displays a <code>Sold Comps &middot; USD</code> indicator automatically.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <h3>Passive capture with zero fetch/XHR monkey-patching</h3>
+              <p>Listings are captured passively from <code>marketplaceListingsSearch</code> GraphQL responses and Next.js App Router payloads, with a DOM fallback that upgrades automatically when API data arrives—without monkey-patching <code>window.fetch</code> or <code>XMLHttpRequest</code>.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <h3>Inspect live comps and apply gear filters</h3>
+              <p>View live Median, Average, and Price Range directly in the popup. Toggle <code>Include shipping in comps</code> to compare item price vs. total landed cost, and filter by Condition, Offer Type (Make an Offer vs. Buy It Now), or Min/Max price.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-body">
+              <h3>Export native Excel (.xlsx) or 16-column CSV</h3>
+              <p>Download <code>reverb_{query}_{date}.xlsx</code> or <code>.csv</code> locally in your browser with numeric prices, shipping costs, and total landed costs ready for <code>MEDIAN()</code> and <code>AVERAGE()</code> formulas.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="schema-heading">
+        <h2 id="schema-heading">Native Excel (.xlsx) &amp; 16-Column CSV Schema</h2>
+        <div class="card">
+          <p>
+            Native Excel (<code>.xlsx</code>) exports generate OOXML workbooks with a frozen bold header row, AutoFilter, plain-text <code>@</code> formatting on <code>listing_id</code>, numeric <code>t="n"</code> cells for <code>price</code>, <code>shipping_cost</code>, <code>total_price</code>, and <code>original_price</code>, and XML 1.0 control-character stripping. CSV exports include a UTF-8 BOM (<code>\uFEFF</code>).
+          </p>
+          <ul class="schema-list" aria-label="16 spreadsheet columns">
+            <li>listing_id</li>
+            <li>title</li>
+            <li>make</li>
+            <li>model</li>
+            <li>condition</li>
+            <li>price</li>
+            <li>shipping_cost</li>
+            <li>total_price</li>
+            <li>original_price</li>
+            <li>currency</li>
+            <li>listing_type</li>
+            <li>state</li>
+            <li>shop_name</li>
+            <li>location</li>
+            <li>published_date</li>
+            <li>listing_url</li>
+          </ul>
+          <div class="code-block">reverb_fender_stratocaster_2026-12-27.xlsx
+reverb_fender_stratocaster_2026-12-27.csv</div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="locales-heading">
+        <div class="section-header">
+          <h2 id="locales-heading">Supported Interface Locales</h2>
+          <span class="section-meta tabular">6 locales</span>
+        </div>
+        <div class="card">
+          <p>
+            The extension popup and controls are localized into 6 languages using Chrome's native <code>_locales</code> system:
+          </p>
+          <ul class="schema-list" aria-label="Supported locales">
+            <li>en (English)</li>
+            <li>de (Deutsch)</li>
+            <li>fr (Français)</li>
+            <li>es (Español)</li>
+            <li>ja (日本語)</li>
+            <li>nl (Nederlands)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="pricing-heading">
+        <h2 id="pricing-heading">Free vs. Pro</h2>
+        <div class="grid-2">
+          <div class="tier-card">
+            <div>
+              <h3>Free</h3>
+              <div class="tier-price tabular">$0 <span>forever</span></div>
+              <ul class="check-list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Live Median, Average, and Range comps for Active &amp; Sold listings</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Include shipping toggle, Condition, Offer Type, and Min/Max price filters</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Export up to 10 listings per .xlsx or CSV file</span>
+                </li>
+              </ul>
+            </div>
+            <span class="btn" aria-disabled="true">Chrome Web Store (Pending review)</span>
+          </div>
+
+          <div class="tier-card tier-card-pro">
+            <div>
+              <h3>Pro License</h3>
+              <div class="tier-price tabular">$9 <span>one-time via Gumroad</span></div>
+              <ul class="check-list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Unlimited listing rows per native .xlsx &amp; 16-column CSV export</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Multi-page capture across search, brand, category, and Sold Listings</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>One-time lifetime key verified locally; zero monthly fees</span>
+                </li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://leafys.gumroad.com/l/reverb-listing-exporter" target="_blank" rel="noopener noreferrer">Get Pro License Key</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>How does Sold Listings mode work?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              When you filter any Reverb search to Sold Listings (<code>show_only_sold=true</code>), the extension detects the mode automatically, displays <code>Sold Comps &middot; USD</code> in the popup, and calculates live median, average, and range statistics from the captured sold listings.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Does the extension monkey-patch window.fetch or XMLHttpRequest?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              No. It uses passive response interception for <code>marketplaceListingsSearch</code> GraphQL responses plus Next.js App Router payload parsing and a DOM fallback with automatic API upgrade, leaving Reverb's runtime untouched.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Is Listing &amp; Price Exporter for Reverb affiliated with Reverb.com?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              No. Listing &amp; Price Exporter for Reverb is an independent local browser utility built by KLeafy Tools and is not affiliated with, endorsed by, or sponsored by Reverb.com. Read the full <a href="https://fleafy.github.io/privacy/reverb.html" target="_blank" rel="noopener noreferrer">Reverb Exporter Privacy Policy</a>.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>KLeafy Tools &middot; Listing &amp; Price Exporter for Reverb</span>
+      <div class="footer-links">
+        <a href="index.html">All Products</a>
+        <a href="https://leafys.gumroad.com/l/reverb-listing-exporter" target="_blank" rel="noopener noreferrer">Gumroad</a>
+        <a href="https://fleafy.github.io/privacy/reverb.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

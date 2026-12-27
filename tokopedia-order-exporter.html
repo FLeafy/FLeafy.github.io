@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>How to Export Tokopedia &amp; ShopTokopedia Orders &amp; PDF Invoices to Excel — KLeafy Tools</title>
-  <meta name="description" content="Export Tokopedia and ShopTokopedia order history to a 13-column Excel-ready CSV and reconciled A4 PDF invoices locally in Chrome. Includes invoice numbers and invoice URLs." />
+  <meta name="description" content="Export Tokopedia and ShopTokopedia order history to native Excel (.xlsx), 13-column UTF-8 BOM CSV, and reconciled A4 PDF invoices locally in Chrome. Includes category, invoice numbers, and official invoice URLs." />
   <link rel="canonical" href="https://fleafy.github.io/tokopedia-order-exporter.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="KLeafy Tools" />
   <meta property="og:title" content="How to Export Tokopedia &amp; ShopTokopedia Orders &amp; PDF Invoices to Excel" />
-  <meta property="og:description" content="Step-by-step guide to exporting Tokopedia and ShopTokopedia orders to 13-column UTF-8 CSV and reconciled A4 PDF invoices in Chrome." />
+  <meta property="og:description" content="Step-by-step guide to exporting Tokopedia and ShopTokopedia orders to native Excel (.xlsx), 13-column UTF-8 BOM CSV, and reconciled A4 PDF invoices in Chrome." />
   <meta property="og:url" content="https://fleafy.github.io/tokopedia-order-exporter.html" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
@@ -64,6 +64,7 @@
         <a href="shopee-order-exporter.html">Shopee</a>
         <a href="tokopedia-order-exporter.html" aria-current="page">Tokopedia</a>
         <a href="carousell-listing-exporter.html">Carousell</a>
+        <a href="reverb-listing-exporter.html">Reverb</a>
         <a href="reordersheet.html">ReorderSheet</a>
       </nav>
     </div>
@@ -84,7 +85,7 @@
         </div>
         <h1>How to Export Tokopedia &amp; ShopTokopedia Orders &amp; PDF Invoices to Excel</h1>
         <p class="lead">
-          Export your Tokopedia and ShopTokopedia transaction history into a 13-column UTF-8 CSV and reconciled A4 PDF invoices—complete with invoice numbers, categories, and direct <code>invoice_url</code> links.
+          Export your Tokopedia and ShopTokopedia transaction history into native Excel (<code>.xlsx</code>) spreadsheets, a 13-column UTF-8 BOM CSV, and reconciled A4 PDF invoices—complete with invoice numbers, <code>category</code>, and official <code>invoice_url</code> links.
         </p>
 
         <div class="action-row">
@@ -106,8 +107,8 @@
 
         <div class="spec-grid">
           <div class="spec-item">
-            <span class="spec-label">CSV Columns</span>
-            <span class="spec-value tabular">13 columns (UTF-8 BOM)</span>
+            <span class="spec-label">Spreadsheet Output</span>
+            <span class="spec-value tabular">Native .xlsx &amp; 13-col CSV</span>
           </div>
           <div class="spec-item">
             <span class="spec-label">Invoice Output</span>
@@ -151,18 +152,18 @@
           <li class="step-item">
             <span class="step-num">4</span>
             <div class="step-body">
-              <h3>Download CSV and A4 PDF invoices</h3>
-              <p>Generate an Excel-ready CSV plus reconciled A4 PDF invoices—individually or bundled inside a single <code>.zip</code> archive—processed locally in Chrome.</p>
+              <h3>Download .xlsx, CSV, and A4 PDF invoices</h3>
+              <p>Generate a native Excel (<code>.xlsx</code>) workbook, a UTF-8 BOM CSV, and reconciled A4 PDF invoices—individually or bundled inside a single <code>.zip</code> archive—processed locally in Chrome.</p>
             </div>
           </li>
         </ol>
       </section>
 
       <section class="section" aria-labelledby="schema-heading">
-        <h2 id="schema-heading">13-Column CSV Schema &amp; PDF Invoice Filenames</h2>
+        <h2 id="schema-heading">Native Excel (.xlsx), 13-Column CSV &amp; PDF Invoice Filenames</h2>
         <div class="card">
           <p>
-            Both <code>order_id</code> and <code>invoice</code> (e.g., <code>INV/20261215/MPL/...</code>) are formatted as Excel-safe text strings, and the file includes a UTF-8 BOM (<code>\uFEFF</code>). Each row also retains the original <code>invoice_url</code> for quick audit verification.
+            Native Excel (<code>.xlsx</code>) workbooks include a frozen bold header row, AutoFilter, plain-text <code>@</code> formatting for <code>order_id</code> and <code>invoice</code> (e.g., <code>INV/20261215/MPL/...</code>), and numeric <code>t="n"</code> cells for prices and quantities. UTF-8 BOM CSV (<code>\uFEFF</code>) exports preserve the same 13 columns plus each order's official <code>invoice_url</code>.
           </p>
           <ul class="schema-list" aria-label="CSV columns">
             <li>order_id</li>
