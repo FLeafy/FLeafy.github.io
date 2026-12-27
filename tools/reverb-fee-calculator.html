@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reverb Seller Fee &amp; Net Payout Calculator | KLeafy Tools</title>
+  <meta name="description"
+    content="Free browser-local Reverb fee and net payout calculator. Calculate selling fees, payment processing, bump ads, net profit, and minimum offer floor." />
+  <link rel="canonical" href="https://fleafy.github.io/tools/reverb-fee-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KLeafy Tools" />
+  <meta property="og:title" content="Reverb Seller Fee &amp; Net Payout Calculator | KLeafy Tools" />
+  <meta property="og:description"
+    content="Estimate Reverb selling fees, payment processing, bump fees, net payout, resell profit margin, and minimum counter-offer floor locally." />
+  <meta property="og:url" content="https://fleafy.github.io/tools/reverb-fee-calculator.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Reverb Seller Fee & Net Payout Calculator",
+        "url": "https://fleafy.github.io/tools/reverb-fee-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "KLeafy Tools",
+          "url": "https://fleafy.github.io/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How are Reverb seller fees calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reverb applies the selling fee (default 5.0%), payment processing percentage (default 3.19% standard or 2.99% Preferred Seller), and optional Bump ad rate to the total buyer payment (item sale price plus shipping charged to the buyer), plus a fixed payment fee (default $0.49)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the Minimum Offer Floor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Minimum Offer Floor is the lowest item sale price you can accept on a Make an Offer negotiation while still hitting your Target Net Margin % after Reverb fees, payment processing, COGS, and actual shipping costs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I edit the fee rates for international or Preferred Seller tiers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every percentage and fixed fee field is editable, and you can switch between Standard (3.19% + $0.49) and Preferred Seller (2.99% + $0.49) presets with one click."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </span>
+        <span>KLeafy Tools</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Products</a>
+        <a href="../shopee-order-exporter.html">Shopee</a>
+        <a href="../tokopedia-order-exporter.html">Tokopedia</a>
+        <a href="../carousell-listing-exporter.html">Carousell</a>
+        <a href="../reverb-listing-exporter.html">Reverb</a>
+        <a href="../reordersheet.html">ReorderSheet</a>
+        <a href="index.html" aria-current="page">Free Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">KLeafy Tools</a>
+        <span aria-hidden="true">/</span>
+        <a href="index.html">Free Tools</a>
+        <span aria-hidden="true">/</span>
+        <span>Reverb Fee Calculator</span>
+      </nav>
+
+      <section class="page-intro">
+        <div class="eyebrow-row">
+          <span class="pill">Free Browser Utility</span>
+          <span class="pill pill-success">100% Local &middot; Editable Fee Rates</span>
+        </div>
+        <h1>Reverb Seller Fee &amp; Net Payout Calculator</h1>
+        <p class="lead">
+          Calculate Reverb selling fees, payment processing, optional Bump ad fees, net payout, resell profit margin,
+          and your minimum counter-offer floor before listing music gear.
+        </p>
+      </section>
+
+      <section class="tool-layout" aria-label="Reverb Fee Calculator">
+        <div class="tool-panel">
+          <div class="tool-panel-header">
+            <h2>Sale &amp; Fee Inputs</h2>
+            <span class="section-meta">USD ($)</span>
+          </div>
+
+          <div class="preset-row" role="group" aria-label="Seller rate presets">
+            <button id="preset-standard" type="button" class="preset-btn" aria-pressed="true">
+              Standard (3.19% + $0.49)
+            </button>
+            <button id="preset-preferred" type="button" class="preset-btn" aria-pressed="false">
+              Preferred Seller (2.99% + $0.49)
+            </button>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="rev-price">Sale Price ($)</label>
+              <input id="rev-price" type="number" min="0" step="0.01" value="650.00" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="rev-buyer-ship">Shipping Charged to Buyer ($)</label>
+              <input id="rev-buyer-ship" type="number" min="0" step="0.01" value="45.00" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="rev-actual-ship">Actual Shipping &amp; Packing ($)</label>
+              <input id="rev-actual-ship" type="number" min="0" step="0.01" value="38.00" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="rev-cogs">Item Cost / COGS ($)</label>
+              <input id="rev-cogs" type="number" min="0" step="0.01" value="420.00" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="rev-sell-pct">Reverb Selling Fee (%)</label>
+              <input id="rev-sell-pct" type="number" min="0" max="50" step="0.01" value="5.0" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="rev-pay-pct">Payment Processing (%)</label>
+              <input id="rev-pay-pct" type="number" min="0" max="50" step="0.01" value="3.19" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="rev-fixed">Fixed Payment Fee ($)</label>
+              <input id="rev-fixed" type="number" min="0" step="0.01" value="0.49" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="rev-bump-pct">Bump / Ad Rate (%)</label>
+              <input id="rev-bump-pct" type="number" min="0" max="50" step="0.1" value="0.0" class="tool-input mono" />
+            </div>
+            <div class="form-field form-field-full">
+              <label for="rev-target-margin">Target Net Margin (%)</label>
+              <input id="rev-target-margin" type="number" min="0" max="90" step="0.5" value="20" class="tool-input mono" />
+              <span class="form-hint">Rates are editable to match any Reverb seller tier, payment method, or region.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-panel" aria-live="polite">
+          <div class="tool-panel-header">
+            <h2>Payout &amp; Margin Summary</h2>
+            <span id="rev-margin-pill" class="pill pill-success">25.8% Margin</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-card-emphasis">
+              <span class="kpi-label">Net Payout from Reverb</span>
+              <span id="out-payout" class="kpi-value">$637.59</span>
+              <span class="kpi-sub">After selling, payment &amp; bump fees</span>
+            </div>
+            <div class="kpi-card kpi-card-emphasis">
+              <span class="kpi-label">Net Profit</span>
+              <span id="out-profit" class="kpi-value">$179.59</span>
+              <span id="out-margin-sub" class="kpi-sub">25.84% of gross buyer payment</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Total Reverb Fees</span>
+              <span id="out-total-fees" class="kpi-value">$57.41</span>
+              <span id="out-eff-fee" class="kpi-sub">8.26% effective fee rate</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Minimum Offer Floor</span>
+              <span id="out-offer-floor" class="kpi-value">$593.48</span>
+              <span id="out-offer-sub" class="kpi-sub">Lowest price for 20% net margin</span>
+            </div>
+          </div>
+
+          <div class="breakdown-list">
+            <div class="breakdown-row">
+              <span>Gross Buyer Payment (Sale + Buyer Shipping)</span>
+              <span id="out-gross" class="mono">$695.00</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Reverb Selling Fee</span>
+              <span id="out-sell-fee" class="mono">-$34.75</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Payment Processing Fee</span>
+              <span id="out-pay-fee" class="mono">-$22.66</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Bump / Ad Fee</span>
+              <span id="out-bump-fee" class="mono">-$0.00</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Item Cost (COGS) + Actual Shipping</span>
+              <span id="out-costs" class="mono">-$458.00</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Funnel CTA Card -->
+      <aside class="funnel-card" aria-label="Listing and Price Exporter for Reverb">
+        <div class="funnel-card-body">
+          <h3>Researching sold prices before you list?</h3>
+          <p>
+            <strong>Listing &amp; Price Exporter for Reverb</strong> captures live &amp; sold Reverb comps (Median,
+            Average, Range) and exports native <code>.xlsx</code> and 16-column CSVs locally in Chrome.
+          </p>
+        </div>
+        <div class="funnel-card-actions">
+          <a class="btn btn-primary" href="../reverb-listing-exporter.html">Explore Reverb Exporter</a>
+        </div>
+      </aside>
+
+      <!-- Static Formula Explanation (SEO) -->
+      <section class="section" aria-labelledby="formula-heading">
+        <h2 id="formula-heading">Reverb Fee &amp; Minimum Offer Floor Formulas</h2>
+        <div class="card">
+          <p>
+            Reverb calculates selling, payment processing, and optional Bump fees on the combined buyer payment
+            (item sale price plus shipping charged to the buyer):
+          </p>
+          <div class="code-block">Gross Buyer Payment = Sale Price + Buyer Shipping
+Total Reverb Fees   = Gross * (Selling % + Processing % + Bump %) + Fixed Fee
+Net Payout          = Gross Buyer Payment - Total Reverb Fees
+Net Profit          = Net Payout - Item Cost (COGS) - Actual Shipping
+Minimum Offer Floor = ((COGS + Actual Shipping + Fixed Fee) / (1 - Total Fee Rate - Target Margin Rate)) - Buyer Shipping</div>
+          <p style="margin-top: 12px;">
+            <strong>Worked example:</strong> Selling a guitar pedal or amp for <code>$650.00</code> plus
+            <code>$45.00</code> buyer shipping (<code>$695.00</code> gross) at standard rates (<code>5.0%</code> selling
+            + <code>3.19% + $0.49</code> processing) yields <code>$57.41</code> in fees (<code>8.26%</code> effective),
+            <code>$637.59</code> net payout, and <code>$179.59</code> net profit after <code>$420.00</code> COGS and
+            <code>$38.00</code> actual shipping. To maintain at least a <code>20%</code> net margin, your lowest
+            counter-offer price is <code>$593.48</code>.
+          </p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Does Reverb charge fees on shipping?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. Reverb selling fees, payment processing percentages, and Bump fees are assessed on the total amount
+              the buyer pays, which includes both the item sale price and the shipping amount charged to the buyer.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How does the Preferred Seller preset change my payout?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Preferred Sellers typically receive a lower payment processing percentage (2.99% + $0.49 vs. 3.19% + $0.49
+              standard). You can toggle between both presets or enter any custom rate for your country or payout tier.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Are my pricing or COGS numbers stored anywhere?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              No. All math runs locally in your browser with zero external requests and zero analytics scripts.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>KLeafy Tools &middot; fleafy.github.io</span>
+      <div class="footer-links">
+        <a href="../index.html">Products</a>
+        <a href="index.html">Free Tools</a>
+        <a href="../reverb-listing-exporter.html">Reverb Exporter</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const els = {
+        price: document.getElementById("rev-price"),
+        buyerShip: document.getElementById("rev-buyer-ship"),
+        actualShip: document.getElementById("rev-actual-ship"),
+        cogs: document.getElementById("rev-cogs"),
+        sellPct: document.getElementById("rev-sell-pct"),
+        payPct: document.getElementById("rev-pay-pct"),
+        fixed: document.getElementById("rev-fixed"),
+        bumpPct: document.getElementById("rev-bump-pct"),
+        targetMargin: document.getElementById("rev-target-margin"),
+        presetStandard: document.getElementById("preset-standard"),
+        presetPreferred: document.getElementById("preset-preferred"),
+        marginPill: document.getElementById("rev-margin-pill"),
+        outPayout: document.getElementById("out-payout"),
+        outProfit: document.getElementById("out-profit"),
+        outMarginSub: document.getElementById("out-margin-sub"),
+        outTotalFees: document.getElementById("out-total-fees"),
+        outEffFee: document.getElementById("out-eff-fee"),
+        outOfferFloor: document.getElementById("out-offer-floor"),
+        outOfferSub: document.getElementById("out-offer-sub"),
+        outGross: document.getElementById("out-gross"),
+        outSellFee: document.getElementById("out-sell-fee"),
+        outPayFee: document.getElementById("out-pay-fee"),
+        outBumpFee: document.getElementById("out-bump-fee"),
+        outCosts: document.getElementById("out-costs")
+      };
+
+      function n(el) {
+        const v = Number(el.value);
+        return Number.isFinite(v) && v >= 0 ? v : 0;
+      }
+
+      function fmt(val) {
+        const sign = val < 0 ? "-" : "";
+        return `${sign}$${Math.abs(val).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}`;
+      }
+
+      function syncPresetButtons() {
+        const p = Number(els.payPct.value);
+        const f = Number(els.fixed.value);
+        els.presetStandard.setAttribute("aria-pressed", String(Math.abs(p - 3.19) < 0.001 && Math.abs(f - 0.49) < 0.001));
+        els.presetPreferred.setAttribute("aria-pressed", String(Math.abs(p - 2.99) < 0.001 && Math.abs(f - 0.49) < 0.001));
+      }
+
+      function calculate() {
+        const salePrice = n(els.price);
+        const buyerShip = n(els.buyerShip);
+        const actualShip = n(els.actualShip);
+        const cogs = n(els.cogs);
+        const sellPct = n(els.sellPct);
+        const payPct = n(els.payPct);
+        const fixedFee = n(els.fixed);
+        const bumpPct = n(els.bumpPct);
+        const targetMarginPct = n(els.targetMargin);
+
+        const gross = salePrice + buyerShip;
+        const sellFee = gross * (sellPct / 100);
+        const payFee = gross > 0 ? gross * (payPct / 100) + fixedFee : 0;
+        const bumpFee = gross * (bumpPct / 100);
+        const totalFees = sellFee + payFee + bumpFee;
+        const effFeePct = gross > 0 ? (totalFees / gross) * 100 : 0;
+        const netPayout = gross - totalFees;
+        const totalCosts = cogs + actualShip;
+        const netProfit = netPayout - totalCosts;
+        const profitMarginPct = gross > 0 ? (netProfit / gross) * 100 : 0;
+
+        const feeRate = (sellPct + payPct + bumpPct) / 100;
+        const targetRate = targetMarginPct / 100;
+        const denom = 1 - feeRate - targetRate;
+        let offerFloorText = "Unreachable";
+        if (denom > 0) {
+          const minGross = (cogs + actualShip + fixedFee) / denom;
+          const minOffer = Math.max(0, minGross - buyerShip);
+          offerFloorText = fmt(minOffer);
+        }
+
+        els.outGross.textContent = fmt(gross);
+        els.outSellFee.textContent = `-${fmt(sellFee)}`;
+        els.outPayFee.textContent = `-${fmt(payFee)}`;
+        els.outBumpFee.textContent = `-${fmt(bumpFee)}`;
+        els.outCosts.textContent = `-${fmt(totalCosts)}`;
+
+        els.outTotalFees.textContent = fmt(totalFees);
+        els.outEffFee.textContent = `${effFeePct.toFixed(2)}% effective fee rate`;
+        els.outPayout.textContent = fmt(netPayout);
+        els.outProfit.textContent = fmt(netProfit);
+        els.outMarginSub.textContent = `${profitMarginPct.toFixed(2)}% of gross buyer payment`;
+        els.outOfferFloor.textContent = offerFloorText;
+        els.outOfferSub.textContent = `Lowest price for ${targetMarginPct}% net margin`;
+
+        els.marginPill.textContent = `${profitMarginPct.toFixed(1)}% Margin`;
+        if (netProfit < 0) {
+          els.marginPill.className = "pill pill-danger";
+        } else if (profitMarginPct < targetMarginPct) {
+          els.marginPill.className = "pill pill-warning";
+        } else {
+          els.marginPill.className = "pill pill-success";
+        }
+
+        syncPresetButtons();
+      }
+
+      els.presetStandard.addEventListener("click", () => {
+        els.payPct.value = "3.19";
+        els.fixed.value = "0.49";
+        calculate();
+      });
+
+      els.presetPreferred.addEventListener("click", () => {
+        els.payPct.value = "2.99";
+        els.fixed.value = "0.49";
+        calculate();
+      });
+
+      [
+        els.price, els.buyerShip, els.actualShip, els.cogs,
+        els.sellPct, els.payPct, els.fixed, els.bumpPct, els.targetMargin
+      ].forEach((el) => el.addEventListener("input", calculate));
+
+      calculate();
+    })();
+  </script>
+</body>
+
+</html>

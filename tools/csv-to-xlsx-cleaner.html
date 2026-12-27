@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce CSV to Excel (.xlsx) Cleaner | KLeafy Tools</title>
+  <meta name="description"
+    content="Fix broken UTF-8 Asian text and 1.23E+17 scientific-notation order IDs in Excel. 100% browser-local CSV/TSV to clean .xlsx &amp; UTF-8 BOM CSV converter." />
+  <link rel="canonical" href="https://fleafy.github.io/tools/csv-to-xlsx-cleaner.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KLeafy Tools" />
+  <meta property="og:title" content="E-Commerce CSV to Excel (.xlsx) Cleaner | KLeafy Tools" />
+  <meta property="og:description"
+    content="Convert marketplace CSV/TSV files to clean native Excel (.xlsx) with plain-text @ order IDs and UTF-8 BOM CSVs locally in your browser." />
+  <meta property="og:url" content="https://fleafy.github.io/tools/csv-to-xlsx-cleaner.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "E-Commerce CSV to Excel (.xlsx) Cleaner",
+        "url": "https://fleafy.github.io/tools/csv-to-xlsx-cleaner.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "KLeafy Tools",
+          "url": "https://fleafy.github.io/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does this tool prevent 1.23E+17 scientific notation in Excel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When generating the native .xlsx file, columns containing long numeric IDs (12 or more digits), leading-zero SKUs, or ID/barcode headers are written as inlineStr cells with Excel plain-text format (@ / numFmtId=49), so Excel preserves every digit verbatim."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do Thai, Chinese, or Indonesian characters look garbled when opening a CSV in Excel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Excel defaults to legacy ANSI encoding when a CSV lacks a UTF-8 Byte Order Mark (BOM). Downloading either our native .xlsx output or our UTF-8 BOM CSV fixes garbled Asian and accented characters immediately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my order CSV files uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. File parsing, ID column detection, control-character stripping, and OOXML .xlsx packaging via JSZip run 100% locally inside your browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </span>
+        <span>KLeafy Tools</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Products</a>
+        <a href="../shopee-order-exporter.html">Shopee</a>
+        <a href="../tokopedia-order-exporter.html">Tokopedia</a>
+        <a href="../carousell-listing-exporter.html">Carousell</a>
+        <a href="../reverb-listing-exporter.html">Reverb</a>
+        <a href="../reordersheet.html">ReorderSheet</a>
+        <a href="index.html" aria-current="page">Free Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">KLeafy Tools</a>
+        <span aria-hidden="true">/</span>
+        <a href="index.html">Free Tools</a>
+        <span aria-hidden="true">/</span>
+        <span>CSV to Excel Cleaner</span>
+      </nav>
+
+      <section class="page-intro">
+        <div class="eyebrow-row">
+          <span class="pill">Free Browser Utility</span>
+          <span class="pill pill-success">100% Local &middot; Zero File Uploads</span>
+        </div>
+        <h1>E-Commerce CSV to Excel (.xlsx) Cleaner</h1>
+        <p class="lead">
+          Fix broken UTF-8 Asian characters, prevent <code>1.23E+17</code> scientific-notation corruption on 18-digit
+          order IDs and leading-zero SKUs, and strip invalid XML control characters — completely locally in your browser.
+        </p>
+      </section>
+
+      <section class="card" aria-label="CSV Upload and Cleaner">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop a CSV or TSV file here">
+          <div class="dropzone-title">Drop a marketplace .csv or .tsv file here</div>
+          <div class="dropzone-sub">Processed locally via bundled JSZip. Zero bytes leave your browser.</div>
+          <div class="dropzone-actions">
+            <label for="file-input" class="btn btn-primary">Choose CSV / TSV File</label>
+            <input id="file-input" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" class="hidden" />
+            <button id="btn-load-sample" type="button" class="btn">Load Sample Order CSV</button>
+          </div>
+        </div>
+
+        <div id="cleaner-status" class="status-banner hidden" role="status"></div>
+
+        <!-- Inspection Report -->
+        <div id="report-panel" class="hidden" style="margin-top: 18px;">
+          <div class="spec-grid" style="margin-top: 0;">
+            <div class="spec-item">
+              <span class="spec-label">Data Rows</span>
+              <span id="rep-rows" class="spec-value mono tabular">0</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Columns &amp; Delimiter</span>
+              <span id="rep-cols" class="spec-value mono tabular">0 (comma)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">@ Text ID Columns</span>
+              <span id="rep-id-cols" class="spec-value mono tabular">0</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Control Chars Stripped</span>
+              <span id="rep-ctrl" class="spec-value mono tabular">0</span>
+            </div>
+          </div>
+
+          <div class="action-row" style="margin-top: 16px;">
+            <button id="btn-download-xlsx" type="button" class="btn btn-primary">Download Clean .xlsx</button>
+            <button id="btn-download-csv" type="button" class="btn">Download UTF-8 BOM .csv</button>
+          </div>
+
+          <div class="section-header" style="margin-top: 20px;">
+            <h2>Preview (First 10 Rows)</h2>
+            <span id="preview-meta" class="section-meta"></span>
+          </div>
+          <div class="table-wrap">
+            <table id="preview-table">
+              <thead id="preview-thead"></thead>
+              <tbody id="preview-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Funnel CTA Card -->
+      <aside class="funnel-card" aria-label="KLeafy Marketplace Exporters">
+        <div class="funnel-card-body">
+          <h3>Export clean .xlsx &amp; CSV directly from your marketplace tabs</h3>
+          <p>
+            Skip broken seller-center downloads altogether with <strong>Order &amp; Receipt Exporter for Shopee</strong>,
+            <strong>Tokopedia</strong>, <strong>Carousell</strong>, and <strong>Reverb</strong>.
+          </p>
+        </div>
+        <div class="funnel-card-actions">
+          <a class="btn btn-sm" href="../shopee-order-exporter.html">Shopee</a>
+          <a class="btn btn-sm" href="../tokopedia-order-exporter.html">Tokopedia</a>
+          <a class="btn btn-sm" href="../carousell-listing-exporter.html">Carousell</a>
+          <a class="btn btn-sm" href="../reverb-listing-exporter.html">Reverb</a>
+        </div>
+      </aside>
+
+      <!-- Static Explanation (SEO) -->
+      <section class="section" aria-labelledby="how-it-works-heading">
+        <h2 id="how-it-works-heading">How This Cleaner Fixes Marketplace Spreadsheets</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Stops 1.23E+17 ID Corruption</h3>
+            <p>
+              Excel automatically rounds numeric strings longer than 15 digits (such as 18-digit ShopTokopedia or Shopee
+              order IDs) into scientific notation. This tool detects long numeric IDs (&ge; 12 digits) and leading-zero
+              SKUs and locks them as plain text (<code>@</code> / <code>numFmtId="49"</code>).
+            </p>
+          </div>
+          <div class="card">
+            <h3>Fixes Garbled UTF-8 Text</h3>
+            <p>
+              Marketplace exports with Thai, Indonesian, Vietnamese, or Chinese item names often break in Excel without a
+              BOM. Both our native OOXML <code>.xlsx</code> workbook and our <code>\uFEFF</code> UTF-8 BOM CSV preserve
+              every character cleanly.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Strips Broken Control Chars</h3>
+            <p>
+              Hidden ASCII control characters (<code>\x00–\x1F</code>) inside product descriptions can trigger Excel
+              file-repair warnings. We strip invalid XML 1.0 control bytes automatically before packaging the
+              <code>.xlsx</code> sheet.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>How does this tool prevent 1.23E+17 scientific notation in Excel?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Columns containing 12+ digit numbers, leading-zero SKUs, or ID/barcode headers are written as
+              <code>inlineStr</code> cells with Excel's built-in text format (<code>@</code>, <code>numFmtId="49"</code>),
+              while real prices and quantities remain numeric <code>t="n"</code> cells for <code>SUM()</code> and
+              <code>AVERAGE()</code>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Which delimiters and file types are supported?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Standard comma-separated (<code>.csv</code>), tab-separated (<code>.tsv</code>), and semicolon-separated
+              exports are detected automatically, including quoted fields with embedded commas and line breaks.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Is my order data private?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. Parsing and <code>.xlsx</code> ZIP generation happen entirely inside your browser tab using a local
+              copy of JSZip. No file contents are ever transmitted over the network.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>KLeafy Tools &middot; fleafy.github.io</span>
+      <div class="footer-links">
+        <a href="../index.html">Products</a>
+        <a href="index.html">Free Tools</a>
+        <a href="../shopee-order-exporter.html">Shopee</a>
+        <a href="../tokopedia-order-exporter.html">Tokopedia</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./lib/jszip.min.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const CTRL_RE = /[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g;
+      const SAMPLE_CSV = [
+        "order_id,sku,product_name,qty,unit_price,total_paid,currency,marketplace",
+        "261227984512345678,004192,\"หูฟังไร้สาย ANC รุ่น Pro\x07 สีดำ\",1,1290,1290,THB,Shopee TH",
+        "581029384756102938,008821,\"Charger GaN 65W Fast Charging — Kabel USB-C\",2,185000,370000,IDR,Tokopedia",
+        "261227984512345679,000514,\"機械式鍵盤 75% 熱插拔 無線藍牙\",1,2480,2480,TWD,Shopee TW",
+        "581029384756102939,012300,\"Stand Laptop Aluminium Lipat Ergonomis\",1,145000,145000,IDR,ShopTokopedia",
+        "261227984512345680,009901,\"USB-C Hub 8-in-1 HDMI 4K PD 100W\",3,42.50,127.50,SGD,Shopee SG"
+      ].join("\r\n");
+
+      const els = {
+        dropzone: document.getElementById("dropzone"),
+        fileInput: document.getElementById("file-input"),
+        btnLoadSample: document.getElementById("btn-load-sample"),
+        status: document.getElementById("cleaner-status"),
+        reportPanel: document.getElementById("report-panel"),
+        repRows: document.getElementById("rep-rows"),
+        repCols: document.getElementById("rep-cols"),
+        repIdCols: document.getElementById("rep-id-cols"),
+        repCtrl: document.getElementById("rep-ctrl"),
+        btnDownloadXlsx: document.getElementById("btn-download-xlsx"),
+        btnDownloadCsv: document.getElementById("btn-download-csv"),
+        previewMeta: document.getElementById("preview-meta"),
+        previewThead: document.getElementById("preview-thead"),
+        previewTbody: document.getElementById("preview-tbody")
+      };
+
+      const state = {
+        filenameBase: "cleaned_orders",
+        headers: [],
+        rows: [],
+        colTypes: [], // "textId" | "number" | "text"
+        delimiter: ",",
+        strippedCtrlCount: 0
+      };
+
+      function showStatus(msg, type) {
+        els.status.textContent = msg;
+        els.status.className = `status-banner ${type === "error" ? "is-error" : "is-success"}`;
+        els.status.classList.remove("hidden");
+      }
+
+      function detectDelimiter(text) {
+        const firstLine = (text.split(/\r?\n/).find((l) => l.trim().length > 0) || "");
+        const counts = {
+          ",": (firstLine.match(/,/g) || []).length,
+          "\t": (firstLine.match(/\t/g) || []).length,
+          ";": (firstLine.match(/;/g) || []).length
+        };
+        if (counts["\t"] > counts[","] && counts["\t"] >= counts[";"]) return "\t";
+        if (counts[";"] > counts[","] && counts[";"] > counts["\t"]) return ";";
+        return ",";
+      }
+
+      function delimiterLabel(d) {
+        if (d === "\t") return "tab";
+        if (d === ";") return "semicolon";
+        return "comma";
+      }
+
+      function parseDelimited(text, delimiter) {
+        const cleanText = text.replace(/^\uFEFF/, "");
+        const rows = [];
+        let row = [];
+        let cell = "";
+        let inQuotes = false;
+
+        for (let i = 0; i < cleanText.length; i++) {
+          const ch = cleanText[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (cleanText[i + 1] === '"') {
+                cell += '"';
+                i += 1;
+              } else {
+                inQuotes = false;
+              }
+            } else {
+              cell += ch;
+            }
+          } else if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === delimiter) {
+            row.push(cell);
+            cell = "";
+          } else if (ch === "\r") {
+            if (cleanText[i + 1] === "\n") i += 1;
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = "";
+          } else if (ch === "\n") {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = "";
+          } else {
+            cell += ch;
+          }
+        }
+        if (cell.length > 0 || row.length > 0) {
+          row.push(cell);
+          rows.push(row);
+        }
+        return rows.filter((r) => r.some((v) => String(v).trim() !== ""));
+      }
+
+      function classifyColumns(headers, dataRows) {
+        const colCount = headers.length;
+        const types = [];
+
+        for (let c = 0; c < colCount; c++) {
+          const hName = String(headers[c] || "").toLowerCase();
+          const isIdHeader = /(^|_|\b)(id|order_id|listing_id|sku|barcode|ean|upc|tracking|phone|zip|postal)($|_|\b)/i.test(hName);
+          let hasLongOrZeroId = false;
+          let nonEmpty = 0;
+          let allCleanNumbers = true;
+
+          for (const r of dataRows) {
+            const val = String(r[c] ?? "").trim();
+            if (!val) continue;
+            nonEmpty += 1;
+            if (/^\d{12,}$/.test(val) || /^0\d+$/.test(val)) {
+              hasLongOrZeroId = true;
+            }
+            if (!/^-?\d+(?:\.\d+)?$/.test(val)) {
+              allCleanNumbers = false;
+            }
+          }
+
+          if (hasLongOrZeroId || isIdHeader) {
+            types.push("textId");
+          } else if (nonEmpty > 0 && allCleanNumbers) {
+            types.push("number");
+          } else {
+            types.push("text");
+          }
+        }
+        return types;
+      }
+
+      function processCsvText(rawText, filename) {
+        const ctrlMatches = rawText.match(CTRL_RE);
+        state.strippedCtrlCount = ctrlMatches ? ctrlMatches.length : 0;
+        const sanitized = rawText.replace(CTRL_RE, "");
+
+        const delim = detectDelimiter(sanitized);
+        const parsed = parseDelimited(sanitized, delim);
+        if (parsed.length < 2) {
+          showStatus("Could not find a header row and at least one data row.", "error");
+          return;
+        }
+
+        const headers = parsed[0].map((h) => String(h ?? "").trim());
+        const dataRows = parsed.slice(1).map((r) => {
+          const padded = r.slice(0, headers.length);
+          while (padded.length < headers.length) padded.push("");
+          return padded;
+        });
+
+        state.filenameBase = String(filename || "cleaned_orders")
+          .replace(/\.[^.]+$/, "")
+          .replace(/[^a-zA-Z0-9_-]+/g, "_")
+          .slice(0, 48) || "cleaned_orders";
+        state.headers = headers;
+        state.rows = dataRows;
+        state.delimiter = delim;
+        state.colTypes = classifyColumns(headers, dataRows);
+
+        const idColsCount = state.colTypes.filter((t) => t === "textId").length;
+        els.repRows.textContent = String(dataRows.length);
+        els.repCols.textContent = `${headers.length} (${delimiterLabel(delim)})`;
+        els.repIdCols.textContent = String(idColsCount);
+        els.repCtrl.textContent = String(state.strippedCtrlCount);
+        els.previewMeta.textContent = `Showing ${Math.min(10, dataRows.length)} of ${dataRows.length} rows`;
+
+        renderPreviewTable();
+        els.reportPanel.classList.remove("hidden");
+        showStatus(
+          `Parsed ${dataRows.length} rows across ${headers.length} columns locally. ${idColsCount} column(s) protected as @ text.`,
+          "success"
+        );
+      }
+
+      function renderPreviewTable() {
+        els.previewThead.textContent = "";
+        els.previewTbody.textContent = "";
+
+        const trHead = document.createElement("tr");
+        state.headers.forEach((h, idx) => {
+          const th = document.createElement("th");
+          const wrap = document.createElement("div");
+          wrap.style.display = "flex";
+          wrap.style.alignItems = "center";
+          wrap.style.gap = "6px";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "mono";
+          nameSpan.textContent = h || `col_${idx + 1}`;
+          wrap.appendChild(nameSpan);
+
+          const badge = document.createElement("span");
+          const t = state.colTypes[idx];
+          if (t === "textId") {
+            badge.className = "pill pill-success";
+            badge.textContent = "@ text";
+          } else if (t === "number") {
+            badge.className = "tag-mono";
+            badge.textContent = "num";
+          } else {
+            badge.className = "tag-mono";
+            badge.textContent = "text";
+          }
+          wrap.appendChild(badge);
+          th.appendChild(wrap);
+          trHead.appendChild(th);
+        });
+        els.previewThead.appendChild(trHead);
+
+        state.rows.slice(0, 10).forEach((r) => {
+          const tr = document.createElement("tr");
+          r.forEach((val, idx) => {
+            const td = document.createElement("td");
+            if (state.colTypes[idx] === "textId" || state.colTypes[idx] === "number") {
+              td.className = "mono tabular";
+            }
+            td.textContent = val;
+            tr.appendChild(td);
+          });
+          els.previewTbody.appendChild(tr);
+        });
+      }
+
+      function sanitizeXmlText(value) {
+        return String(value ?? "")
+          .replace(CTRL_RE, "")
+          .replace(/[\r\n]+/g, " ")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
+      function colIndexToLetter(index) {
+        let n = index + 1;
+        let out = "";
+        while (n > 0) {
+          const rem = (n - 1) % 26;
+          out = String.fromCharCode(65 + rem) + out;
+          n = Math.floor((n - 1) / 26);
+        }
+        return out;
+      }
+
+      async function buildCleanXlsxBlob() {
+        if (!window.JSZip) throw new Error("Local JSZip library failed to load.");
+        const colCount = state.headers.length;
+        const totalRows = state.rows.length + 1;
+        const lastCol = colIndexToLetter(colCount - 1);
+
+        const colsXml = state.headers
+          .map((h, i) => {
+            const w = state.colTypes[i] === "textId" ? 22 : state.colTypes[i] === "number" ? 14 : 26;
+            return `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`;
+          })
+          .join("");
+
+        const headerCells = state.headers
+          .map((h, i) => `<c r="${colIndexToLetter(i)}1" t="inlineStr" s="1"><is><t>${sanitizeXmlText(h)}</t></is></c>`)
+          .join("");
+
+        const rowParts = [`<row r="1" ht="22" customHeight="1">${headerCells}</row>`];
+
+        state.rows.forEach((r, rIdx) => {
+          const rowNum = rIdx + 2;
+          const cells = [];
+          for (let c = 0; c < colCount; c++) {
+            const raw = r[c];
+            if (raw === null || raw === undefined || raw === "") continue;
+            const ref = `${colIndexToLetter(c)}${rowNum}`;
+            const type = state.colTypes[c];
+            if (type === "number" && /^-?\d+(?:\.\d+)?$/.test(String(raw).trim())) {
+              cells.push(`<c r="${ref}" t="n" s="3"><v>${Number(String(raw).trim())}</v></c>`);
+            } else {
+              const s = type === "textId" ? 2 : 0;
+              cells.push(`<c r="${ref}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${sanitizeXmlText(raw)}</t></is></c>`);
+            }
+          }
+          rowParts.push(`<row r="${rowNum}">${cells.join("")}</row>`);
+        });
+
+        const zip = new window.JSZip();
+        zip.file(
+          "[Content_Types].xml",
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+          '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+          '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+          "</Types>"
+        );
+        zip.file(
+          "_rels/.rels",
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+          "</Relationships>"
+        );
+        zip.file(
+          "xl/workbook.xml",
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+          '<sheets><sheet name="Cleaned Data" sheetId="1" r:id="rId1"/></sheets>' +
+          "</workbook>"
+        );
+        zip.file(
+          "xl/_rels/workbook.xml.rels",
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+          '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+          "</Relationships>"
+        );
+        zip.file(
+          "xl/styles.xml",
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+          '<fonts count="2">' +
+          '<font><sz val="11"/><color rgb="FF111827"/><name val="Calibri"/></font>' +
+          '<font><b/><sz val="11"/><color rgb="FF111827"/><name val="Calibri"/></font>' +
+          "</fonts>" +
+          '<fills count="3">' +
+          '<fill><patternFill patternType="none"/></fill>' +
+          '<fill><patternFill patternType="gray125"/></fill>' +
+          '<fill><patternFill patternType="solid"><fgColor rgb="FFF8F9FA"/><bgColor indexed="64"/></patternFill></fill>' +
+          "</fills>" +
+          '<borders count="2">' +
+          "<border><left/><right/><top/><bottom/><diagonal/></border>" +
+          '<border><left/><right/><top/><bottom style="thin"><color rgb="FFD1D5DB"/></bottom><diagonal/></border>' +
+          "</borders>" +
+          '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+          '<cellXfs count="4">' +
+          '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+          '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>' +
+          '<xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+          '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+          "</cellXfs>" +
+          "</styleSheet>"
+        );
+        zip.file(
+          "xl/worksheets/sheet1.xml",
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+          `<dimension ref="A1:${lastCol}${totalRows}"/>` +
+          '<sheetViews><sheetView tabSelected="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+          `<cols>${colsXml}</cols>` +
+          `<sheetData>${rowParts.join("")}</sheetData>` +
+          `<autoFilter ref="A1:${lastCol}${totalRows}"/>` +
+          "</worksheet>"
+        );
+
+        return zip.generateAsync({
+          type: "blob",
+          mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          compression: "DEFLATE"
+        });
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+
+      function escapeCsvCell(val) {
+        const s = String(val ?? "").replace(/[\r\n]+/g, " ");
+        return /[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      }
+
+      function handleFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => processCsvText(String(reader.result || ""), file.name);
+        reader.onerror = () => showStatus("Unable to read the selected file.", "error");
+        reader.readAsText(file, "UTF-8");
+      }
+
+      els.fileInput.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleFile(e.target.files[0]);
+        }
+      });
+
+      els.dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        els.dropzone.classList.add("is-dragover");
+      });
+      els.dropzone.addEventListener("dragleave", () => {
+        els.dropzone.classList.remove("is-dragover");
+      });
+      els.dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        els.dropzone.classList.remove("is-dragover");
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      els.btnLoadSample.addEventListener("click", () => {
+        processCsvText(SAMPLE_CSV, "sample_marketplace_orders.csv");
+      });
+
+      els.btnDownloadXlsx.addEventListener("click", async () => {
+        try {
+          const blob = await buildCleanXlsxBlob();
+          const outName = `${state.filenameBase}_clean.xlsx`;
+          triggerDownload(blob, outName);
+          showStatus(`Generated ${outName} (${blob.size.toLocaleString("en-US")} bytes) locally.`, "success");
+        } catch (err) {
+          showStatus(err && err.message ? err.message : "Failed to generate .xlsx.", "error");
+        }
+      });
+
+      els.btnDownloadCsv.addEventListener("click", () => {
+        const lines = [state.headers.map(escapeCsvCell).join(",")];
+        state.rows.forEach((r) => lines.push(r.map(escapeCsvCell).join(",")));
+        const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const outName = `${state.filenameBase}_utf8_bom.csv`;
+        triggerDownload(blob, outName);
+        showStatus(`Generated ${outName} with UTF-8 BOM locally.`, "success");
+      });
+
+      // Expose local test hook for verification without touching network
+      window.__KLEAFY_CSV_CLEANER__ = { buildCleanXlsxBlob, state };
+    })();
+  </script>
+</body>
+
+</html>

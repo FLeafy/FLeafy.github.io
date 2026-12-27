@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopify Reorder Point &amp; Days-of-Stock Calculator | KLeafy Tools</title>
+  <meta name="description"
+    content="Free browser-local Shopify reorder point and days-of-stock calculator. Compute 30-day velocity, suggested order qty, PO cost, and multi-SKU CSV." />
+  <link rel="canonical" href="https://fleafy.github.io/tools/shopify-reorder-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KLeafy Tools" />
+  <meta property="og:title" content="Shopify Reorder Point &amp; Days-of-Stock Calculator | KLeafy Tools" />
+  <meta property="og:description"
+    content="Calculate daily sales velocity, days of stock left, reorder point, suggested order quantity, and estimated PO cost locally in your browser." />
+  <meta property="og:url" content="https://fleafy.github.io/tools/shopify-reorder-calculator.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Shopify Reorder Point & Days-of-Stock Calculator",
+        "url": "https://fleafy.github.io/tools/shopify-reorder-calculator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "KLeafy Tools",
+          "url": "https://fleafy.github.io/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is Shopify reorder point calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reorder Point equals Daily Sales Velocity (30-day units sold divided by 30) multiplied by Supplier Lead Time in days, rounded up to the nearest whole unit. When your on-hand stock drops to or below this number, it is time to place a purchase order."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the formula for Suggested Order Quantity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Suggested Order Quantity equals max(0, ceil(Daily Velocity * (Target Cover Days + Lead Time) * (1 + Safety Buffer %)) - Current Stock). This covers demand while the shipment is in transit plus your chosen target cover window."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this calculator upload my inventory data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All calculations, multi-SKU rows, and CSV exports run 100% locally inside your browser with zero network requests and zero tracking."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </span>
+        <span>KLeafy Tools</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Products</a>
+        <a href="../shopee-order-exporter.html">Shopee</a>
+        <a href="../tokopedia-order-exporter.html">Tokopedia</a>
+        <a href="../carousell-listing-exporter.html">Carousell</a>
+        <a href="../reverb-listing-exporter.html">Reverb</a>
+        <a href="../reordersheet.html">ReorderSheet</a>
+        <a href="index.html" aria-current="page">Free Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">KLeafy Tools</a>
+        <span aria-hidden="true">/</span>
+        <a href="index.html">Free Tools</a>
+        <span aria-hidden="true">/</span>
+        <span>Shopify Reorder Calculator</span>
+      </nav>
+
+      <section class="page-intro">
+        <div class="eyebrow-row">
+          <span class="pill">Free Browser Utility</span>
+          <span class="pill pill-success">100% Local &middot; Zero Network Calls</span>
+        </div>
+        <h1>Shopify Reorder Point &amp; Days-of-Stock Calculator</h1>
+        <p class="lead">
+          Calculate daily sales velocity, days of stock left, reorder point, suggested order quantity, and estimated
+          purchase order cost using a 30-day trailing sales window. A lightweight Stocky alternative for quick SKU checks.
+        </p>
+      </section>
+
+      <section class="tool-layout" aria-label="Reorder Point Calculator">
+        <div class="tool-panel">
+          <div class="tool-panel-header">
+            <h2>SKU Inputs</h2>
+            <span class="section-meta">Updates live</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="inp-stock">Current Stock (units)</label>
+              <input id="inp-stock" type="number" min="0" step="1" value="18" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="inp-sold">Units Sold (Last 30 Days)</label>
+              <input id="inp-sold" type="number" min="0" step="1" value="45" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="inp-cover">Target Cover Days</label>
+              <input id="inp-cover" type="number" min="1" step="1" value="30" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="inp-lead">Supplier Lead Time (days)</label>
+              <input id="inp-lead" type="number" min="0" step="1" value="7" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="inp-cost">Unit Cost</label>
+              <input id="inp-cost" type="number" min="0" step="0.01" value="24.00" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="inp-currency">Currency</label>
+              <select id="inp-currency" class="tool-select mono">
+                <option value="USD" selected>USD ($)</option>
+                <option value="IDR">IDR (Rp)</option>
+                <option value="SGD">SGD (S$)</option>
+                <option value="MYR">MYR (RM)</option>
+                <option value="GBP">GBP (&pound;)</option>
+                <option value="EUR">EUR (&euro;)</option>
+              </select>
+            </div>
+            <div class="form-field form-field-full">
+              <label for="inp-safety">Safety Buffer (%)</label>
+              <input id="inp-safety" type="number" min="0" max="200" step="1" value="0" class="tool-input mono" />
+              <span class="form-hint">Optional cushion added to demand during cover + lead time (e.g., 15% for seasonal spikes).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-panel" aria-live="polite">
+          <div class="tool-panel-header">
+            <h2>Reorder Calculation</h2>
+            <span id="out-status-pill" class="pill pill-warning">Low Stock</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Daily Sales Velocity</span>
+              <span id="out-velocity" class="kpi-value">1.50 / day</span>
+              <span class="kpi-sub">30-day trailing average</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Days of Stock Left</span>
+              <span id="out-days-left" class="kpi-value">12.0 days</span>
+              <span id="out-threshold-note" class="kpi-sub">Target + lead: 37 days</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Reorder Point</span>
+              <span id="out-reorder-point" class="kpi-value">11 units</span>
+              <span class="kpi-sub">Trigger level during lead time</span>
+            </div>
+            <div class="kpi-card kpi-card-emphasis">
+              <span class="kpi-label">Suggested Order Qty</span>
+              <span id="out-order-qty" class="kpi-value">38 units</span>
+              <span class="kpi-sub">Covers lead time + target days</span>
+            </div>
+          </div>
+
+          <div class="breakdown-list">
+            <div class="breakdown-row breakdown-total">
+              <span>Est. Purchase Order Cost</span>
+              <span id="out-po-cost" class="mono">$912.00</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Multi-SKU Quick List -->
+      <section class="section" aria-labelledby="multi-sku-heading">
+        <div class="section-header">
+          <h2 id="multi-sku-heading">Multi-SKU Quick List</h2>
+          <span class="section-meta">Uses active Cover Days, Lead Time &amp; Safety Buffer above</span>
+        </div>
+        <div class="card">
+          <div class="inline-sku-form">
+            <div class="form-field">
+              <label for="sku-code">SKU</label>
+              <input id="sku-code" type="text" placeholder="e.g. TEE-BLK-M" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="sku-stock">Stock</label>
+              <input id="sku-stock" type="number" min="0" step="1" placeholder="18" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="sku-sold">30d Sold</label>
+              <input id="sku-sold" type="number" min="0" step="1" placeholder="45" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="sku-cost">Unit Cost</label>
+              <input id="sku-cost" type="number" min="0" step="0.01" placeholder="24.00" class="tool-input mono" />
+            </div>
+            <button id="btn-add-sku" type="button" class="btn btn-primary">Add SKU</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Stock</th>
+                  <th>30d Sold</th>
+                  <th>Days Left</th>
+                  <th>Status</th>
+                  <th>Order Qty</th>
+                  <th>Est. Cost</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="sku-table-body">
+                <tr>
+                  <td class="mono">TEE-BLK-M</td>
+                  <td class="mono tabular">18</td>
+                  <td class="mono tabular">45</td>
+                  <td class="mono tabular">12.0 d</td>
+                  <td><span class="pill pill-warning">Low Stock</span></td>
+                  <td class="mono tabular">38</td>
+                  <td class="mono tabular">$912.00</td>
+                  <td><button type="button" class="btn btn-ghost btn-sm" data-remove-idx="0">Remove</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="action-row" style="margin-top: 14px;">
+            <button id="btn-copy-summary" type="button" class="btn">Copy Summary</button>
+            <button id="btn-export-sku-csv" type="button" class="btn btn-primary">Export CSV</button>
+            <span id="sku-feedback" class="section-meta" role="status"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Funnel CTA Card -->
+      <aside class="funnel-card" aria-label="ReorderSheet for Shopify">
+        <div class="funnel-card-body">
+          <h3>Doing this for 20+ Shopify SKUs?</h3>
+          <p>
+            <strong>ReorderSheet for Shopify</strong> calculates 30-day velocity, Days Left, and supplier-ready CSV
+            &amp; A4 PDF Purchase Orders automatically inside Shopify Admin (Free up to 10 SKUs/PO).
+          </p>
+        </div>
+        <div class="funnel-card-actions">
+          <a class="btn btn-primary" href="../reordersheet.html">Explore ReorderSheet</a>
+        </div>
+      </aside>
+
+      <!-- Static Formula & Worked Example (SEO) -->
+      <section class="section" aria-labelledby="formula-heading">
+        <h2 id="formula-heading">Inventory Reorder Quantity Formula</h2>
+        <div class="card">
+          <p>
+            This calculator uses standard trailing-demand inventory math suited for fast-moving Shopify stores and DTC
+            brands replacing Shopify Stocky spreadsheets:
+          </p>
+          <div class="code-block">Daily Sales Velocity = Units Sold (Last 30 Days) / 30
+Days of Stock Left   = Current Stock / Daily Sales Velocity
+Reorder Point        = ceil(Daily Sales Velocity * Supplier Lead Time)
+Suggested Order Qty  = max(0, ceil(Daily Velocity * (Target Cover Days + Lead Time) * (1 + Safety Buffer %)) - Current Stock)
+Est. PO Cost         = Suggested Order Qty * Unit Cost</div>
+          <p style="margin-top: 12px;">
+            <strong>Worked example:</strong> A SKU with <code>18</code> units on hand, <code>45</code> units sold in the
+            last 30 days (<code>1.50 units/day</code>), <code>30</code> target cover days, <code>7</code> days supplier
+            lead time, and <code>$24.00</code> unit cost has <code>12.0</code> days of stock left (Low Stock, since
+            <code>12.0 &lt;= 37</code>), a reorder point of <code>11</code> units, a suggested order quantity of
+            <code>38</code> units, and an estimated PO cost of <code>$912.00</code>.
+          </p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>How is Shopify reorder point calculated?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Reorder Point equals Daily Sales Velocity (30-day units sold divided by 30) multiplied by Supplier Lead
+              Time in days, rounded up. Placing a PO when stock reaches this threshold prevents stockouts while waiting
+              for supplier delivery.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>When does a SKU show Low Stock vs. Healthy?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              A SKU is marked <strong>Out of Stock</strong> when Current Stock is 0, <strong>Low Stock</strong> when
+              Days of Stock Left is less than or equal to Target Cover Days plus Supplier Lead Time, and
+              <strong>Healthy</strong> when on-hand stock exceeds that combined horizon.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Does this tool send my SKU or cost data to any server?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              No. Everything runs locally in your browser using vanilla JavaScript. No inventory counts, unit costs, or
+              exported CSV files ever leave your device.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>KLeafy Tools &middot; fleafy.github.io</span>
+      <div class="footer-links">
+        <a href="../index.html">Products</a>
+        <a href="index.html">Free Tools</a>
+        <a href="../reordersheet.html">ReorderSheet for Shopify</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const CURRENCY_META = {
+        USD: { symbol: "$", decimals: 2 },
+        IDR: { symbol: "Rp ", decimals: 0 },
+        SGD: { symbol: "S$", decimals: 2 },
+        MYR: { symbol: "RM ", decimals: 2 },
+        GBP: { symbol: "£", decimals: 2 },
+        EUR: { symbol: "€", decimals: 2 }
+      };
+
+      const els = {
+        stock: document.getElementById("inp-stock"),
+        sold: document.getElementById("inp-sold"),
+        cover: document.getElementById("inp-cover"),
+        lead: document.getElementById("inp-lead"),
+        cost: document.getElementById("inp-cost"),
+        currency: document.getElementById("inp-currency"),
+        safety: document.getElementById("inp-safety"),
+        outStatusPill: document.getElementById("out-status-pill"),
+        outVelocity: document.getElementById("out-velocity"),
+        outDaysLeft: document.getElementById("out-days-left"),
+        outThresholdNote: document.getElementById("out-threshold-note"),
+        outReorderPoint: document.getElementById("out-reorder-point"),
+        outOrderQty: document.getElementById("out-order-qty"),
+        outPoCost: document.getElementById("out-po-cost"),
+        skuCode: document.getElementById("sku-code"),
+        skuStock: document.getElementById("sku-stock"),
+        skuSold: document.getElementById("sku-sold"),
+        skuCost: document.getElementById("sku-cost"),
+        btnAddSku: document.getElementById("btn-add-sku"),
+        skuTableBody: document.getElementById("sku-table-body"),
+        btnCopySummary: document.getElementById("btn-copy-summary"),
+        btnExportSkuCsv: document.getElementById("btn-export-sku-csv"),
+        skuFeedback: document.getElementById("sku-feedback")
+      };
+
+      const skuRows = [
+        { sku: "TEE-BLK-M", stock: 18, sold30d: 45, unitCost: 24.0 }
+      ];
+
+      function numVal(el, fallback = 0) {
+        const v = Number(el.value);
+        return Number.isFinite(v) && v >= 0 ? v : fallback;
+      }
+
+      function formatMoney(amount, currencyCode) {
+        const meta = CURRENCY_META[currencyCode] || CURRENCY_META.USD;
+        const formatted = amount.toLocaleString("en-US", {
+          minimumFractionDigits: meta.decimals,
+          maximumFractionDigits: meta.decimals
+        });
+        return `${meta.symbol}${formatted}`;
+      }
+
+      function computeMetrics(stock, sold30d, coverDays, leadDays, unitCost, safetyPct) {
+        const velocity = sold30d / 30;
+        const daysLeft = velocity > 0 ? stock / velocity : null;
+        const horizon = coverDays + leadDays;
+        const reorderPoint = Math.ceil(velocity * leadDays);
+        const targetUnits = Math.ceil(velocity * horizon * (1 + safetyPct / 100));
+        const orderQty = Math.max(0, targetUnits - stock);
+        const poCost = orderQty * unitCost;
+
+        let status = "Healthy";
+        let statusClass = "pill pill-success";
+        if (stock <= 0) {
+          status = "Out of Stock";
+          statusClass = "pill pill-danger";
+        } else if (daysLeft !== null && daysLeft <= horizon) {
+          status = "Low Stock";
+          statusClass = "pill pill-warning";
+        }
+
+        return { velocity, daysLeft, horizon, reorderPoint, orderQty, poCost, status, statusClass };
+      }
+
+      function renderCalculator() {
+        const stock = numVal(els.stock, 0);
+        const sold = numVal(els.sold, 0);
+        const cover = numVal(els.cover, 30);
+        const lead = numVal(els.lead, 0);
+        const cost = numVal(els.cost, 0);
+        const safety = numVal(els.safety, 0);
+        const currency = els.currency.value;
+
+        const m = computeMetrics(stock, sold, cover, lead, cost, safety);
+
+        els.outVelocity.textContent = `${m.velocity.toFixed(2)} / day`;
+        els.outDaysLeft.textContent = m.daysLeft === null ? "No sales" : `${m.daysLeft.toFixed(1)} days`;
+        els.outThresholdNote.textContent = `Target + lead: ${m.horizon} days`;
+        els.outReorderPoint.textContent = `${m.reorderPoint} units`;
+        els.outOrderQty.textContent = `${m.orderQty} units`;
+        els.outPoCost.textContent = formatMoney(m.poCost, currency);
+        els.outStatusPill.textContent = m.status;
+        els.outStatusPill.className = m.statusClass;
+
+        renderSkuTable();
+      }
+
+      function renderSkuTable() {
+        const cover = numVal(els.cover, 30);
+        const lead = numVal(els.lead, 0);
+        const safety = numVal(els.safety, 0);
+        const currency = els.currency.value;
+
+        els.skuTableBody.textContent = "";
+        if (skuRows.length === 0) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 8;
+          td.className = "muted";
+          td.textContent = "No SKUs added yet. Add a SKU above to build a quick reorder list.";
+          tr.appendChild(td);
+          els.skuTableBody.appendChild(tr);
+          return;
+        }
+
+        skuRows.forEach((row, idx) => {
+          const m = computeMetrics(row.stock, row.sold30d, cover, lead, row.unitCost, safety);
+          const tr = document.createElement("tr");
+
+          const cells = [
+            { text: row.sku, cls: "mono" },
+            { text: String(row.stock), cls: "mono tabular" },
+            { text: String(row.sold30d), cls: "mono tabular" },
+            { text: m.daysLeft === null ? "—" : `${m.daysLeft.toFixed(1)} d`, cls: "mono tabular" }
+          ];
+          cells.forEach((c) => {
+            const td = document.createElement("td");
+            td.className = c.cls;
+            td.textContent = c.text;
+            tr.appendChild(td);
+          });
+
+          const tdStatus = document.createElement("td");
+          const span = document.createElement("span");
+          span.className = m.statusClass;
+          span.textContent = m.status;
+          tdStatus.appendChild(span);
+          tr.appendChild(tdStatus);
+
+          const tdQty = document.createElement("td");
+          tdQty.className = "mono tabular";
+          tdQty.textContent = String(m.orderQty);
+          tr.appendChild(tdQty);
+
+          const tdCost = document.createElement("td");
+          tdCost.className = "mono tabular";
+          tdCost.textContent = formatMoney(m.poCost, currency);
+          tr.appendChild(tdCost);
+
+          const tdAct = document.createElement("td");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-ghost btn-sm";
+          btn.textContent = "Remove";
+          btn.addEventListener("click", () => {
+            skuRows.splice(idx, 1);
+            renderSkuTable();
+          });
+          tdAct.appendChild(btn);
+          tr.appendChild(tdAct);
+
+          els.skuTableBody.appendChild(tr);
+        });
+      }
+
+      els.btnAddSku.addEventListener("click", () => {
+        const sku = String(els.skuCode.value || "").trim() || `SKU-${skuRows.length + 1}`;
+        const stock = numVal(els.skuStock, numVal(els.stock, 0));
+        const sold30d = numVal(els.skuSold, numVal(els.sold, 0));
+        const unitCost = numVal(els.skuCost, numVal(els.cost, 0));
+        skuRows.push({ sku, stock, sold30d, unitCost });
+        els.skuCode.value = "";
+        els.skuStock.value = "";
+        els.skuSold.value = "";
+        els.skuCost.value = "";
+        els.skuFeedback.textContent = "";
+        renderSkuTable();
+      });
+
+      els.btnCopySummary.addEventListener("click", async () => {
+        const cover = numVal(els.cover, 30);
+        const lead = numVal(els.lead, 0);
+        const safety = numVal(els.safety, 0);
+        const currency = els.currency.value;
+        const lines = skuRows.map((r) => {
+          const m = computeMetrics(r.stock, r.sold30d, cover, lead, r.unitCost, safety);
+          return `${r.sku}: Stock ${r.stock}, 30d Sold ${r.sold30d}, Days Left ${m.daysLeft === null ? "N/A" : m.daysLeft.toFixed(1)}, Order ${m.orderQty} (${formatMoney(m.poCost, currency)})`;
+        });
+        try {
+          await navigator.clipboard.writeText(lines.join("\n"));
+          els.skuFeedback.textContent = `Copied ${skuRows.length} SKU(s) to clipboard.`;
+        } catch (_) {
+          els.skuFeedback.textContent = "Clipboard unavailable in this browser context.";
+        }
+      });
+
+      els.btnExportSkuCsv.addEventListener("click", () => {
+        const cover = numVal(els.cover, 30);
+        const lead = numVal(els.lead, 0);
+        const safety = numVal(els.safety, 0);
+        const currency = els.currency.value;
+        const header = "sku,current_stock,units_sold_30d,daily_velocity,days_left,status,reorder_point,suggested_order_qty,unit_cost,est_po_cost,currency";
+        const rows = skuRows.map((r) => {
+          const m = computeMetrics(r.stock, r.sold30d, cover, lead, r.unitCost, safety);
+          const safeSku = /[",]/.test(r.sku) ? `"${r.sku.replace(/"/g, '""')}"` : r.sku;
+          return [
+            safeSku,
+            r.stock,
+            r.sold30d,
+            m.velocity.toFixed(2),
+            m.daysLeft === null ? "" : m.daysLeft.toFixed(1),
+            m.status,
+            m.reorderPoint,
+            m.orderQty,
+            r.unitCost.toFixed(2),
+            m.poCost.toFixed(2),
+            currency
+          ].join(",");
+        });
+        const csv = "\uFEFF" + [header].concat(rows).join("\r\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `shopify_reorder_plan_${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        els.skuFeedback.textContent = `Exported ${skuRows.length} SKU(s) to CSV.`;
+      });
+
+      [els.stock, els.sold, els.cover, els.lead, els.cost, els.safety].forEach((el) => {
+        el.addEventListener("input", renderCalculator);
+      });
+      els.currency.addEventListener("change", renderCalculator);
+
+      renderCalculator();
+    })();
+  </script>
+</body>
+
+</html>
