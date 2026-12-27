@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Export Shopee Orders &amp; PDF Receipts to Excel Across 8 Regions — KLeafy Tools</title>
+  <meta name="description" content="Export Shopee order history into a 12-column Excel-ready CSV and reconciled A4 PDF receipts across 8 regions (SG, MY, ID, PH, TH, VN, BR, TW). 100% local Chrome extension." />
+  <link rel="canonical" href="https://fleafy.github.io/shopee-order-exporter.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="KLeafy Tools" />
+  <meta property="og:title" content="How to Export Shopee Orders &amp; PDF Receipts to Excel Across 8 Regions" />
+  <meta property="og:description" content="Step-by-step guide and schema reference for exporting Shopee orders to 12-column UTF-8 CSV and reconciled A4 PDF receipts locally in Chrome." />
+  <meta property="og:url" content="https://fleafy.github.io/shopee-order-exporter.html" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Order & Receipt Exporter for Shopee",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Chrome",
+    "description": "Local-first Chrome extension to export Shopee orders into 12-column Excel-ready CSV files and reconciled A4 PDF receipts across 8 regions.",
+    "url": "https://fleafy.github.io/shopee-order-exporter.html",
+    "downloadUrl": "https://chromewebstore.google.com/detail/bofeleallehlphiekniijhildlikfggl",
+    "publisher": {
+      "@type": "Organization",
+      "name": "KLeafy Tools",
+      "url": "https://fleafy.github.io/"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free Tier",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Lifetime License",
+        "price": "9",
+        "priceCurrency": "USD",
+        "url": "https://leafys.gumroad.com/l/shopee-order-exporter"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </span>
+        <span>KLeafy Tools</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Products</a>
+        <a href="shopee-order-exporter.html" aria-current="page">Shopee</a>
+        <a href="tokopedia-order-exporter.html">Tokopedia</a>
+        <a href="carousell-listing-exporter.html">Carousell</a>
+        <a href="reordersheet.html">ReorderSheet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">KLeafy Tools</a>
+        <span aria-hidden="true">/</span>
+        <span>Order &amp; Receipt Exporter for Shopee</span>
+      </nav>
+
+      <section class="page-intro">
+        <div class="eyebrow-row">
+          <span class="pill">Chrome Extension (MV3)</span>
+          <span class="pill pill-success">100% Local Processing</span>
+        </div>
+        <h1>How to Export Shopee Orders &amp; PDF Receipts to Excel Across 8 Regions</h1>
+        <p class="lead">
+          Capture Shopee purchase history directly from your open browser tab and export a 12-column UTF-8 CSV alongside reconciled A4 PDF receipts, with automatic currency detection across 8 Shopee regional domains.
+        </p>
+
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/bofeleallehlphiekniijhildlikfggl" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Install on Chrome Web Store</span>
+          </a>
+          <a class="btn" href="https://leafys.gumroad.com/l/shopee-order-exporter" target="_blank" rel="noopener noreferrer">
+            <span>Get Pro License ($9 one-time)</span>
+          </a>
+          <a class="btn btn-ghost" href="https://fleafy.github.io/shopee-exporter-privacy/" target="_blank" rel="noopener noreferrer">
+            <span>Privacy Policy</span>
+          </a>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-item">
+            <span class="spec-label">CSV Columns</span>
+            <span class="spec-value tabular">12 columns (UTF-8 BOM)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Receipt Output</span>
+            <span class="spec-value">Reconciled A4 PDF + ZIP</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Supported Regions</span>
+            <span class="spec-value tabular">8 Shopee domains</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Free Tier</span>
+            <span class="spec-value tabular">5 orders / export</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="how-to-heading">
+        <h2 id="how-to-heading">Step-by-Step Export Workflow</h2>
+        <ol class="steps">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <h3>Open your Shopee purchase history</h3>
+              <p>Sign in to your regional Shopee site and navigate to <code>/user/purchase</code>. The extension passively reads Shopee's order list responses as the page loads, without forging API headers.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <h3>Load the orders you need</h3>
+              <p>Scroll through your order list or use the popup's auto-scroll control. Orders are deduplicated in memory by <code>order_id</code>, and Bundle Deals are expanded into individual line items.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <h3>Choose filters and filename format</h3>
+              <p>Filter by date range or status, then select a receipt filename pattern such as <code>{date}_{order_id}.pdf</code> or <code>{date}_{shop}_{order_id}.pdf</code> with a live preview.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-body">
+              <h3>Download CSV and A4 PDF receipts</h3>
+              <p>Export a single <code>summary.csv</code> for Excel or Google Sheets, individual A4 PDF receipts, or a bundled <code>.zip</code> archive generated locally via bundled <code>jsPDF</code> and <code>JSZip</code>.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="schema-heading">
+        <h2 id="schema-heading">12-Column Excel CSV &amp; Reconciled A4 PDF Output</h2>
+        <div class="card">
+          <p>
+            Every exported CSV includes a UTF-8 BOM (<code>\uFEFF</code>) so Microsoft Excel renders Southeast Asian, Traditional Chinese, and Portuguese characters accurately. Order IDs are written using Excel-safe text formatting (<code>="240519..."</code>) to prevent scientific notation truncation.
+          </p>
+          <ul class="schema-list" aria-label="CSV columns">
+            <li>order_id</li>
+            <li>date</li>
+            <li>status</li>
+            <li>shop_name</li>
+            <li>item_name</li>
+            <li>variant</li>
+            <li>quantity</li>
+            <li>unit_price</li>
+            <li>item_total</li>
+            <li>order_subtotal</li>
+            <li>order_final_total</li>
+            <li>currency</li>
+          </ul>
+          <div class="code-block">2026-12-18_241218A9K4M2P1.pdf
+2026-12-18_Official_Tech_Store_241218A9K4M2P1.pdf
+shopee_2026-12-18_241218A9K4M2P1.pdf</div>
+          <p style="margin-top: 12px;">
+            Multi-item orders place <code>order_subtotal</code> and <code>order_final_total</code> on the first line item only so pivot tables and <code>SUM()</code> formulas reconcile without double-counting. Reconciled A4 PDF receipts list each line item, subtotal, shipping/discount adjustments, and final total.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="regions-heading">
+        <div class="section-header">
+          <h2 id="regions-heading">All 8 Supported Shopee Regions</h2>
+          <span class="section-meta tabular">Auto-detected from active tab</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Region</th>
+                <th>Code</th>
+                <th>Shopee Domain</th>
+                <th>Currency</th>
+              </tr>
+            </thead>
+            <tbody class="tabular">
+              <tr>
+                <td>Singapore</td>
+                <td class="mono">SG</td>
+                <td class="mono">shopee.sg</td>
+                <td class="mono">SGD</td>
+              </tr>
+              <tr>
+                <td>Malaysia</td>
+                <td class="mono">MY</td>
+                <td class="mono">shopee.com.my</td>
+                <td class="mono">MYR</td>
+              </tr>
+              <tr>
+                <td>Indonesia</td>
+                <td class="mono">ID</td>
+                <td class="mono">shopee.co.id</td>
+                <td class="mono">IDR</td>
+              </tr>
+              <tr>
+                <td>Philippines</td>
+                <td class="mono">PH</td>
+                <td class="mono">shopee.ph</td>
+                <td class="mono">PHP</td>
+              </tr>
+              <tr>
+                <td>Thailand</td>
+                <td class="mono">TH</td>
+                <td class="mono">shopee.co.th</td>
+                <td class="mono">THB</td>
+              </tr>
+              <tr>
+                <td>Vietnam</td>
+                <td class="mono">VN</td>
+                <td class="mono">shopee.vn</td>
+                <td class="mono">VND</td>
+              </tr>
+              <tr>
+                <td>Brazil</td>
+                <td class="mono">BR</td>
+                <td class="mono">shopee.com.br</td>
+                <td class="mono">BRL</td>
+              </tr>
+              <tr>
+                <td>Taiwan</td>
+                <td class="mono">TW</td>
+                <td class="mono">shopee.tw</td>
+                <td class="mono">TWD</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="pricing-heading">
+        <h2 id="pricing-heading">Free vs. Pro</h2>
+        <div class="grid-2">
+          <div class="tier-card">
+            <div>
+              <h3>Free</h3>
+              <div class="tier-price tabular">$0 <span>forever</span></div>
+              <ul class="check-list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Export up to 5 orders per export (CSV + A4 PDF)</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>All 8 Shopee regions &amp; currency auto-detection</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Custom PDF filename patterns &amp; ZIP bundling</span>
+                </li>
+              </ul>
+            </div>
+            <a class="btn" href="https://chromewebstore.google.com/detail/bofeleallehlphiekniijhildlikfggl" target="_blank" rel="noopener noreferrer">Install Free on Chrome</a>
+          </div>
+
+          <div class="tier-card tier-card-pro">
+            <div>
+              <h3>Pro License</h3>
+              <div class="tier-price tabular">$9 <span>one-time via Gumroad</span></div>
+              <ul class="check-list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Unlimited orders per CSV &amp; A4 PDF export</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Batch ZIP download for full monthly or annual bookkeeping</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>No recurring subscription; verified locally via license key</span>
+                </li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://leafys.gumroad.com/l/shopee-order-exporter" target="_blank" rel="noopener noreferrer">Get Pro License Key</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>How does the extension read my Shopee orders without triggering anti-bot blocks?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              It passively reads the JSON responses that Shopee's own web app fetches when you browse or scroll your purchase history. It never sends forged API headers or background scraping requests.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Are Shopee Bundle Deals broken down into individual items?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. When an order contains a Bundle Deal, the parser extracts each sub-item's name, variant, quantity, and unit price into its own CSV row and PDF receipt line.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Why are order_subtotal and order_final_total blank on subsequent rows of multi-item orders?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              Order-level totals are written once on the first line item of each order so you can sum the <code>order_final_total</code> column directly in Excel or Google Sheets without inflating your expense totals.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Does my order data ever leave my computer?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              No. All parsing, CSV formatting, PDF rendering, and ZIP compression happen locally in Chrome. Read the full <a href="https://fleafy.github.io/shopee-exporter-privacy/" target="_blank" rel="noopener noreferrer">Shopee Exporter Privacy Policy</a>.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>KLeafy Tools &middot; Order &amp; Receipt Exporter for Shopee</span>
+      <div class="footer-links">
+        <a href="index.html">All Products</a>
+        <a href="https://chromewebstore.google.com/detail/bofeleallehlphiekniijhildlikfggl" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+        <a href="https://leafys.gumroad.com/l/shopee-order-exporter" target="_blank" rel="noopener noreferrer">Gumroad</a>
+        <a href="https://fleafy.github.io/shopee-exporter-privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

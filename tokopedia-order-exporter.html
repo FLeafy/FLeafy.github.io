@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Export Tokopedia &amp; ShopTokopedia Orders &amp; PDF Invoices to Excel — KLeafy Tools</title>
+  <meta name="description" content="Export Tokopedia and ShopTokopedia order history to a 13-column Excel-ready CSV and reconciled A4 PDF invoices locally in Chrome. Includes invoice numbers and invoice URLs." />
+  <link rel="canonical" href="https://fleafy.github.io/tokopedia-order-exporter.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="KLeafy Tools" />
+  <meta property="og:title" content="How to Export Tokopedia &amp; ShopTokopedia Orders &amp; PDF Invoices to Excel" />
+  <meta property="og:description" content="Step-by-step guide to exporting Tokopedia and ShopTokopedia orders to 13-column UTF-8 CSV and reconciled A4 PDF invoices in Chrome." />
+  <meta property="og:url" content="https://fleafy.github.io/tokopedia-order-exporter.html" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Order & Invoice Exporter for Tokopedia",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Chrome",
+    "description": "Local-first Chrome extension to export Tokopedia and ShopTokopedia orders into 13-column Excel-ready CSV files and reconciled A4 PDF invoices.",
+    "url": "https://fleafy.github.io/tokopedia-order-exporter.html",
+    "downloadUrl": "https://chromewebstore.google.com/detail/lahcidplokblikpomcpdlgkofonldkjf",
+    "publisher": {
+      "@type": "Organization",
+      "name": "KLeafy Tools",
+      "url": "https://fleafy.github.io/"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free Tier",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Lifetime License",
+        "price": "9",
+        "priceCurrency": "USD",
+        "url": "https://leafys.gumroad.com/l/tokopedia-order-exporter"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </span>
+        <span>KLeafy Tools</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Products</a>
+        <a href="shopee-order-exporter.html">Shopee</a>
+        <a href="tokopedia-order-exporter.html" aria-current="page">Tokopedia</a>
+        <a href="carousell-listing-exporter.html">Carousell</a>
+        <a href="reordersheet.html">ReorderSheet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">KLeafy Tools</a>
+        <span aria-hidden="true">/</span>
+        <span>Order &amp; Invoice Exporter for Tokopedia</span>
+      </nav>
+
+      <section class="page-intro">
+        <div class="eyebrow-row">
+          <span class="pill">Chrome Extension (MV3)</span>
+          <span class="pill pill-success">100% Local Processing</span>
+        </div>
+        <h1>How to Export Tokopedia &amp; ShopTokopedia Orders &amp; PDF Invoices to Excel</h1>
+        <p class="lead">
+          Export your Tokopedia and ShopTokopedia transaction history into a 13-column UTF-8 CSV and reconciled A4 PDF invoices—complete with invoice numbers, categories, and direct <code>invoice_url</code> links.
+        </p>
+
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/lahcidplokblikpomcpdlgkofonldkjf" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Install on Chrome Web Store</span>
+          </a>
+          <a class="btn" href="https://leafys.gumroad.com/l/tokopedia-order-exporter" target="_blank" rel="noopener noreferrer">
+            <span>Get Pro License ($9 one-time)</span>
+          </a>
+          <a class="btn btn-ghost" href="https://fleafy.github.io/privacy/tokopedia.html" target="_blank" rel="noopener noreferrer">
+            <span>Privacy Policy</span>
+          </a>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-item">
+            <span class="spec-label">CSV Columns</span>
+            <span class="spec-value tabular">13 columns (UTF-8 BOM)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Invoice Output</span>
+            <span class="spec-value">Reconciled A4 PDF + ZIP</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Currency</span>
+            <span class="spec-value mono">IDR (Rp)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Free Tier</span>
+            <span class="spec-value tabular">5 orders / export</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="how-to-heading">
+        <h2 id="how-to-heading">Step-by-Step Export Workflow</h2>
+        <ol class="steps">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <h3>Open your Tokopedia order list</h3>
+              <p>Sign in to <code>tokopedia.com</code> and open your transaction history (<code>/order-list</code>), covering both Tokopedia and ShopTokopedia orders.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <h3>Capture orders as you scroll</h3>
+              <p>Scroll through your order list or click the popup's load control. The extension passively captures transaction payloads in browser memory and deduplicates by <code>order_id</code>.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <h3>Filter by date or status and pick filenames</h3>
+              <p>Filter orders by date range or status (such as Completed or On Process), and choose an invoice filename format with a live monospace preview.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-body">
+              <h3>Download CSV and A4 PDF invoices</h3>
+              <p>Generate an Excel-ready CSV plus reconciled A4 PDF invoices—individually or bundled inside a single <code>.zip</code> archive—processed locally in Chrome.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="schema-heading">
+        <h2 id="schema-heading">13-Column CSV Schema &amp; PDF Invoice Filenames</h2>
+        <div class="card">
+          <p>
+            Both <code>order_id</code> and <code>invoice</code> (e.g., <code>INV/20261215/MPL/...</code>) are formatted as Excel-safe text strings, and the file includes a UTF-8 BOM (<code>\uFEFF</code>). Each row also retains the original <code>invoice_url</code> for quick audit verification.
+          </p>
+          <ul class="schema-list" aria-label="CSV columns">
+            <li>order_id</li>
+            <li>invoice</li>
+            <li>date</li>
+            <li>status</li>
+            <li>category</li>
+            <li>shop_name</li>
+            <li>item_name</li>
+            <li>quantity</li>
+            <li>unit_price</li>
+            <li>item_total</li>
+            <li>order_final_total</li>
+            <li>currency</li>
+            <li>invoice_url</li>
+          </ul>
+          <div class="code-block">2026-12-18_1984220194.pdf
+2026-12-18_Anker_Official_1984220194.pdf
+tokopedia_2026-12-18_1984220194.pdf
+1984220194_Completed.pdf</div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="pricing-heading">
+        <h2 id="pricing-heading">Free vs. Pro</h2>
+        <div class="grid-2">
+          <div class="tier-card">
+            <div>
+              <h3>Free</h3>
+              <div class="tier-price tabular">$0 <span>forever</span></div>
+              <ul class="check-list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Export up to 5 orders per export (CSV + A4 PDF)</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Supports Tokopedia and ShopTokopedia orders</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Includes invoice numbers, categories, and invoice URLs</span>
+                </li>
+              </ul>
+            </div>
+            <a class="btn" href="https://chromewebstore.google.com/detail/lahcidplokblikpomcpdlgkofonldkjf" target="_blank" rel="noopener noreferrer">Install Free on Chrome</a>
+          </div>
+
+          <div class="tier-card tier-card-pro">
+            <div>
+              <h3>Pro License</h3>
+              <div class="tier-price tabular">$9 <span>one-time via Gumroad</span></div>
+              <ul class="check-list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Unlimited orders per CSV &amp; A4 PDF invoice export</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Bulk ZIP archiving for tax and reimbursement filing</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>One-time lifetime key with zero monthly fees</span>
+                </li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://leafys.gumroad.com/l/tokopedia-order-exporter" target="_blank" rel="noopener noreferrer">Get Pro License Key</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Does this work with both Tokopedia and ShopTokopedia orders?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. Orders displayed in your Tokopedia transaction list—including standard marketplace purchases, digital bills/top-ups, and ShopTokopedia orders—are parsed into the same 13-column CSV and A4 PDF format.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How are IDR prices formatted in the CSV vs. the PDF invoices?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              In the CSV, <code>unit_price</code>, <code>item_total</code>, and <code>order_final_total</code> are exported as clean numeric values so Excel formulas work immediately without stripping currency text. In A4 PDF invoices, amounts are formatted as <code>Rp</code> with thousand separators.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Is any of my Tokopedia account or invoice data sent to a server?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              No. Everything runs locally in your browser. See the full <a href="https://fleafy.github.io/privacy/tokopedia.html" target="_blank" rel="noopener noreferrer">Tokopedia Exporter Privacy Policy</a>.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>KLeafy Tools &middot; Order &amp; Invoice Exporter for Tokopedia</span>
+      <div class="footer-links">
+        <a href="index.html">All Products</a>
+        <a href="https://chromewebstore.google.com/detail/lahcidplokblikpomcpdlgkofonldkjf" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+        <a href="https://leafys.gumroad.com/l/tokopedia-order-exporter" target="_blank" rel="noopener noreferrer">Gumroad</a>
+        <a href="https://fleafy.github.io/privacy/tokopedia.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

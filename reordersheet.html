@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReorderSheet for Shopify — Inventory Velocity &amp; Supplier PO Generator — KLeafy Tools</title>
+  <meta name="description" content="Read-only Shopify app for 30-day SKU sales velocity, configurable supplier lead times and cover days, and CSV &amp; A4 PDF Purchase Order exports with zero customer PII." />
+  <link rel="canonical" href="https://fleafy.github.io/reordersheet.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KLeafy Tools" />
+  <meta property="og:title" content="ReorderSheet for Shopify — Inventory Velocity &amp; Supplier PO Generator" />
+  <meta property="og:description" content="Read-only Shopify inventory planning utility: 30-day SKU velocity, inline reorder edits, and supplier Purchase Orders in CSV and A4 PDF." />
+  <meta property="og:url" content="https://fleafy.github.io/reordersheet.html" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ReorderSheet for Shopify",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Read-only Shopify app for calculating 30-day SKU sales velocity and generating supplier Purchase Orders in CSV and A4 PDF formats with zero customer PII.",
+    "url": "https://fleafy.github.io/reordersheet.html",
+    "installUrl": "https://reordersheet.onrender.com",
+    "publisher": {
+      "@type": "Organization",
+      "name": "KLeafy Tools",
+      "url": "https://fleafy.github.io/"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free Plan",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Plan",
+        "price": "12",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </span>
+        <span>KLeafy Tools</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Products</a>
+        <a href="shopee-order-exporter.html">Shopee</a>
+        <a href="tokopedia-order-exporter.html">Tokopedia</a>
+        <a href="carousell-listing-exporter.html">Carousell</a>
+        <a href="reordersheet.html" aria-current="page">ReorderSheet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">KLeafy Tools</a>
+        <span aria-hidden="true">/</span>
+        <span>ReorderSheet for Shopify</span>
+      </nav>
+
+      <section class="page-intro">
+        <div class="eyebrow-row">
+          <span class="pill">Shopify Embedded App</span>
+          <span class="pill pill-success">Read-Only &middot; Zero Customer PII</span>
+        </div>
+        <h1>ReorderSheet for Shopify — Inventory Velocity &amp; Supplier PO Generator</h1>
+        <p class="lead">
+          Turn 30-day Shopify sales velocity and on-hand stock levels into ready-to-send supplier Purchase Orders in CSV and A4 PDF formats—without granting write access or exposing customer personal data.
+        </p>
+
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://reordersheet.onrender.com" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span>Open ReorderSheet App</span>
+          </a>
+          <a class="btn btn-ghost" href="https://fleafy.github.io/privacy/reordersheet.html" target="_blank" rel="noopener noreferrer">
+            <span>Privacy Policy</span>
+          </a>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-item">
+            <span class="spec-label">Velocity Window</span>
+            <span class="spec-value tabular">30-day trailing orders</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">PO Formats</span>
+            <span class="spec-value">CSV &amp; A4 PDF</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Shopify Scopes</span>
+            <span class="spec-value">3 read-only scopes</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Customer PII</span>
+            <span class="spec-value">None accessed</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="how-it-works-heading">
+        <h2 id="how-it-works-heading">How ReorderSheet Works</h2>
+        <ol class="steps">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <h3>Read product stock and 30-day unit velocity</h3>
+              <p>ReorderSheet reads tracked inventory quantities, SKU/vendor metadata, unit cost, and non-cancelled order line-item quantities from the trailing 30 days.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <h3>Configure supplier lead time and target cover days</h3>
+              <p>Set your supplier lead time and desired days of stock cover to calculate daily sales velocity, days remaining, and suggested reorder quantities per SKU.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <h3>Review and adjust quantities inline</h3>
+              <p>Filter low-stock items by vendor/supplier and edit reorder quantities directly in the table before generating a Purchase Order.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-body">
+              <h3>Export supplier Purchase Orders (CSV &amp; A4 PDF)</h3>
+              <p>Download clean CSV spreadsheets for ERP/accounting import or A4 PDF Purchase Orders ready to email directly to your suppliers.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="scopes-heading">
+        <h2 id="scopes-heading">Read-Only Shopify API Scopes &amp; Zero PII</h2>
+        <div class="card">
+          <p>
+            ReorderSheet requests only minimal read-only scopes and never writes to your store, inventory, orders, or theme. It does not request <code>read_customers</code> and stores zero customer personal information.
+          </p>
+          <ul class="schema-list" aria-label="Shopify API scopes">
+            <li>read_products</li>
+            <li>read_inventory</li>
+            <li>read_orders</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="pricing-heading">
+        <h2 id="pricing-heading">Plans</h2>
+        <div class="grid-2">
+          <div class="tier-card">
+            <div>
+              <h3>Free</h3>
+              <div class="tier-price tabular">$0 <span>/ month</span></div>
+              <ul class="check-list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Full inventory &amp; 30-day sales velocity dashboard</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Configurable cover days, supplier lead time &amp; inline edits</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Supplier Purchase Order export (CSV &amp; PDF) up to free SKU limit</span>
+                </li>
+              </ul>
+            </div>
+            <a class="btn" href="https://reordersheet.onrender.com" target="_blank" rel="noopener noreferrer">Launch Free Plan</a>
+          </div>
+
+          <div class="tier-card tier-card-pro">
+            <div>
+              <h3>Pro</h3>
+              <div class="tier-price tabular">$12 <span>/ month &middot; 7-day free trial</span></div>
+              <ul class="check-list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Everything in Free</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Unlimited SKUs per Purchase Order export</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Unlimited Supplier PO CSV &amp; A4 PDF downloads, billed via Shopify</span>
+                </li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://reordersheet.onrender.com" target="_blank" rel="noopener noreferrer">Start 7-Day Free Trial</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Can ReorderSheet modify my Shopify inventory levels or storefront theme?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              No. ReorderSheet only requests read-only scopes (<code>read_products</code>, <code>read_inventory</code>, and <code>read_orders</code>). It cannot alter inventory counts, products, orders, or theme files.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Does ReorderSheet access or store customer names, emails, or addresses?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              No. Order line-item variant IDs and quantities from the trailing 30 days are computed transiently in memory for sales velocity. Zero customer PII is collected or stored. See the <a href="https://fleafy.github.io/privacy/reordersheet.html" target="_blank" rel="noopener noreferrer">ReorderSheet Privacy Policy</a>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How is billing handled if I upgrade to Pro?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              Subscriptions ($12/month with a 7-day free trial) are managed and billed natively through Shopify App Pricing, so you can upgrade or cancel directly inside your Shopify Admin.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>KLeafy Tools &middot; ReorderSheet for Shopify</span>
+      <div class="footer-links">
+        <a href="index.html">All Products</a>
+        <a href="https://reordersheet.onrender.com" target="_blank" rel="noopener noreferrer">Open App</a>
+        <a href="https://fleafy.github.io/privacy/reordersheet.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

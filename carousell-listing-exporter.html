@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Export Carousell Listings &amp; Live Median Price Comps to CSV — KLeafy Tools</title>
+  <meta name="description" content="Capture Carousell search listings, inspect live median and average price comps, filter sellers and $0 items, and export a 14-column CSV locally in Chrome across 6 regions." />
+  <link rel="canonical" href="https://fleafy.github.io/carousell-listing-exporter.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="KLeafy Tools" />
+  <meta property="og:title" content="How to Export Carousell Listings &amp; Live Median Price Comps to CSV" />
+  <meta property="og:description" content="Guide and 14-column CSV schema for capturing Carousell search results and live median/average market price comps in Chrome." />
+  <meta property="og:url" content="https://fleafy.github.io/carousell-listing-exporter.html" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Listing & Price Exporter for Carousell",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Chrome",
+    "description": "Local-first Chrome extension to capture Carousell search listings, compute live median and average price comps, and export 14-column CSVs across 6 regions.",
+    "url": "https://fleafy.github.io/carousell-listing-exporter.html",
+    "downloadUrl": "https://chromewebstore.google.com/detail/jpjjlmpiehdalgecbpmgbkjhjammjkbf",
+    "publisher": {
+      "@type": "Organization",
+      "name": "KLeafy Tools",
+      "url": "https://fleafy.github.io/"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free Tier",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Lifetime License",
+        "price": "12",
+        "priceCurrency": "USD",
+        "url": "https://leafys.gumroad.com/l/carousell-listing-exporter"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </span>
+        <span>KLeafy Tools</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Products</a>
+        <a href="shopee-order-exporter.html">Shopee</a>
+        <a href="tokopedia-order-exporter.html">Tokopedia</a>
+        <a href="carousell-listing-exporter.html" aria-current="page">Carousell</a>
+        <a href="reordersheet.html">ReorderSheet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">KLeafy Tools</a>
+        <span aria-hidden="true">/</span>
+        <span>Listing &amp; Price Exporter for Carousell</span>
+      </nav>
+
+      <section class="page-intro">
+        <div class="eyebrow-row">
+          <span class="pill">Chrome Extension (MV3)</span>
+          <span class="pill pill-success">Live Comps Always Free</span>
+        </div>
+        <h1>How to Export Carousell Listings &amp; Live Median Price Comps to CSV</h1>
+        <p class="lead">
+          Inspect live market median, average, and min-max price comps directly on Carousell search and category pages, filter out <code>$0</code> / Free listings or seller types, and export clean 14-column CSVs across 6 Carousell regions.
+        </p>
+
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/jpjjlmpiehdalgecbpmgbkjhjammjkbf" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Install on Chrome Web Store</span>
+          </a>
+          <a class="btn" href="https://leafys.gumroad.com/l/carousell-listing-exporter" target="_blank" rel="noopener noreferrer">
+            <span>Get Pro License ($12 one-time)</span>
+          </a>
+          <a class="btn btn-ghost" href="https://fleafy.github.io/privacy/carousell.html" target="_blank" rel="noopener noreferrer">
+            <span>Privacy Policy</span>
+          </a>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-item">
+            <span class="spec-label">CSV Columns</span>
+            <span class="spec-value tabular">14 columns (UTF-8 BOM)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Live Price Comps</span>
+            <span class="spec-value">Median, Avg &amp; Range</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Supported Regions</span>
+            <span class="spec-value tabular">6 Carousell domains</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Free Tier</span>
+            <span class="spec-value tabular">Comps + 10 rows / CSV</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="how-to-heading">
+        <h2 id="how-to-heading">Step-by-Step Research &amp; Export Workflow</h2>
+        <ol class="steps">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <h3>Open any Carousell search or category page</h3>
+              <p>Run a search such as <code>www.carousell.sg/search/iphone</code> on any of the 6 supported regional Carousell domains.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <h3>Inspect live median and average price comps</h3>
+              <p>Click the extension icon to view live median price, average price, and min-max range calculated immediately from the captured listings. Load more results to widen the sample size.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <h3>Apply noise filters before export</h3>
+              <p>Exclude <code>$0</code> / Free placeholder listings, filter by seller type (Individual vs. Pro Sellers), or filter by item condition so skewed listings do not distort your comps.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-body">
+              <h3>Export a 14-column Excel-ready CSV</h3>
+              <p>Download <code>carousell_{query}_{date}.csv</code> locally in your browser with numeric prices, condition, seller metadata, likes, bumped status, and direct listing URLs.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="schema-heading">
+        <h2 id="schema-heading">14-Column CSV Schema</h2>
+        <div class="card">
+          <p>
+            Each CSV includes a UTF-8 BOM (<code>\uFEFF</code>), strips stray line breaks inside descriptions, and outputs clean numeric values for <code>price</code>, <code>original_price</code>, and <code>likes</code>.
+          </p>
+          <ul class="schema-list" aria-label="CSV columns">
+            <li>listing_id</li>
+            <li>title</li>
+            <li>price</li>
+            <li>original_price</li>
+            <li>currency</li>
+            <li>condition</li>
+            <li>seller_username</li>
+            <li>seller_type</li>
+            <li>likes</li>
+            <li>deal_badge</li>
+            <li>is_bumped</li>
+            <li>posted_date</li>
+            <li>description</li>
+            <li>listing_url</li>
+          </ul>
+          <div class="code-block">carousell_iphone_15_pro_2026-12-27.csv</div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="regions-heading">
+        <div class="section-header">
+          <h2 id="regions-heading">Supported Carousell Regions</h2>
+          <span class="section-meta tabular">6 domains</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Region</th>
+                <th>Domain</th>
+                <th>Currency</th>
+              </tr>
+            </thead>
+            <tbody class="tabular">
+              <tr>
+                <td>Singapore</td>
+                <td class="mono">www.carousell.sg</td>
+                <td class="mono">SGD (S$)</td>
+              </tr>
+              <tr>
+                <td>Hong Kong</td>
+                <td class="mono">www.carousell.com.hk</td>
+                <td class="mono">HKD (HK$)</td>
+              </tr>
+              <tr>
+                <td>Malaysia</td>
+                <td class="mono">www.carousell.com.my</td>
+                <td class="mono">MYR (RM)</td>
+              </tr>
+              <tr>
+                <td>Taiwan</td>
+                <td class="mono">tw.carousell.com</td>
+                <td class="mono">TWD (NT$)</td>
+              </tr>
+              <tr>
+                <td>Philippines</td>
+                <td class="mono">www.carousell.ph</td>
+                <td class="mono">PHP</td>
+              </tr>
+              <tr>
+                <td>Indonesia</td>
+                <td class="mono">id.carousell.com</td>
+                <td class="mono">IDR (Rp)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="pricing-heading">
+        <h2 id="pricing-heading">Free vs. Pro</h2>
+        <div class="grid-2">
+          <div class="tier-card">
+            <div>
+              <h3>Free</h3>
+              <div class="tier-price tabular">$0 <span>forever</span></div>
+              <ul class="check-list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Live median, average, and min-max price comps (unlimited)</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Seller type, condition, and exclude $0 / Free filters</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Export up to 10 listings per CSV download</span>
+                </li>
+              </ul>
+            </div>
+            <a class="btn" href="https://chromewebstore.google.com/detail/jpjjlmpiehdalgecbpmgbkjhjammjkbf" target="_blank" rel="noopener noreferrer">Install Free on Chrome</a>
+          </div>
+
+          <div class="tier-card tier-card-pro">
+            <div>
+              <h3>Pro License</h3>
+              <div class="tier-price tabular">$12 <span>one-time via Gumroad</span></div>
+              <ul class="check-list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Unlimited listing rows per CSV export</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>All 14 columns across all 6 Carousell regions</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>No recurring subscription; 100% local CSV generation</span>
+                </li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://leafys.gumroad.com/l/carousell-listing-exporter" target="_blank" rel="noopener noreferrer">Get Pro License Key</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Why is median price shown alongside average price?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              Secondhand marketplaces often contain placeholder prices (like <code>$1</code> or <code>$99,999</code>) that skew simple averages. The median gives resellers and buyers a more reliable center of the current asking-price distribution.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Are live market price comps free to use?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. Live median, average, and min-max price comps in the popup are always free with no limit. The Free tier also includes up to 10 listings per CSV export; Pro unlocks unlimited CSV rows.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Does the extension transmit browsing history or scraped listings?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              No. All listing capture, filtering, comp math, and CSV creation happen locally in Chrome. Read the <a href="https://fleafy.github.io/privacy/carousell.html" target="_blank" rel="noopener noreferrer">Carousell Exporter Privacy Policy</a>.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>KLeafy Tools &middot; Listing &amp; Price Exporter for Carousell</span>
+      <div class="footer-links">
+        <a href="index.html">All Products</a>
+        <a href="https://chromewebstore.google.com/detail/jpjjlmpiehdalgecbpmgbkjhjammjkbf" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+        <a href="https://leafys.gumroad.com/l/carousell-listing-exporter" target="_blank" rel="noopener noreferrer">Gumroad</a>
+        <a href="https://fleafy.github.io/privacy/carousell.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
