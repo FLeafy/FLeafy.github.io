@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopee &amp; Tokopedia Seller Fee Calculator (2027) | KLeafy Tools</title>
+  <meta name="description"
+    content="Free 2027 Shopee &amp; Tokopedia seller fee calculator. Estimate admin, Gratis Ongkir XTRA, dynamic commission, net payout, and break-even price locally." />
+  <link rel="canonical" href="https://fleafy.github.io/tools/shopee-tokopedia-fee-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KLeafy Tools" />
+  <meta property="og:title" content="Shopee &amp; Tokopedia Seller Fee Calculator (2027) | KLeafy Tools" />
+  <meta property="og:description"
+    content="Calculate 2027 Shopee ID and Tokopedia / ShopTokopedia admin fees, capped program fees, net seller payout, profit margin, and break-even price." />
+  <meta property="og:url" content="https://fleafy.github.io/tools/shopee-tokopedia-fee-calculator.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Shopee & Tokopedia Seller Fee & Net Payout Calculator (2027)",
+        "url": "https://fleafy.github.io/tools/shopee-tokopedia-fee-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "KLeafy Tools",
+          "url": "https://fleafy.github.io/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How are 2027 Shopee Indonesia seller fees calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shopee calculates category admin fees and optional program fees (Gratis Ongkir XTRA, Promo XTRA, Mall Payment Fee, Pre-Order) on the net selling price after seller vouchers, applies per-order Rupiah caps where applicable (such as Rp 60.000 for Gratis Ongkir XTRA and Promo XTRA or Rp 50.000 for Mall payment fees), and adds the fixed Rp 1.250 order processing fee."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Tokopedia and ShopTokopedia 2027 seller fees work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tokopedia and ShopTokopedia combine a base Platform Commission percentage with an optional Dynamic Commission percentage, optional Mall Service Fee (capped at Rp 50.000), optional Pre-Order fee, and the fixed Rp 1.250 order processing fee."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my product costs or selling prices uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This calculator runs 100% locally inside your browser using vanilla JavaScript with zero network requests and zero analytics."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </span>
+        <span>KLeafy Tools</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Products</a>
+        <a href="../shopee-order-exporter.html">Shopee</a>
+        <a href="../tokopedia-order-exporter.html">Tokopedia</a>
+        <a href="../carousell-listing-exporter.html">Carousell</a>
+        <a href="../reverb-listing-exporter.html">Reverb</a>
+        <a href="../reordersheet.html">ReorderSheet</a>
+        <a href="index.html" aria-current="page">Free Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">KLeafy Tools</a>
+        <span aria-hidden="true">/</span>
+        <a href="index.html">Free Tools</a>
+        <span aria-hidden="true">/</span>
+        <span>Shopee &amp; Tokopedia Fee Calculator</span>
+      </nav>
+
+      <section class="page-intro">
+        <div class="eyebrow-row">
+          <span class="pill">Free Browser Utility</span>
+          <span class="pill pill-success">2027 Schedules &middot; 100% Local</span>
+        </div>
+        <h1>Shopee &amp; Tokopedia Seller Fee &amp; Net Payout Calculator (2027)</h1>
+        <p class="lead">
+          Kalkulator biaya admin Shopee &amp; Tokopedia / ShopTokopedia 2027. Estimate category admin fees, Gratis Ongkir
+          XTRA caps, dynamic commissions, net seller payout, break-even price, and recommended selling price locally.
+        </p>
+      </section>
+
+      <section class="tool-layout" aria-label="Shopee and Tokopedia Fee Calculator">
+        <!-- Left Panel: Inputs -->
+        <div class="tool-panel">
+          <div class="tool-panel-header">
+            <h2>Marketplace &amp; Fee Inputs</h2>
+            <span class="section-meta">IDR (Rp)</span>
+          </div>
+
+          <div class="mode-tabs" role="tablist" aria-label="Marketplace Mode">
+            <button id="tab-shopee" type="button" role="tab" class="mode-tab" aria-selected="true">
+              Shopee (ID &mdash; 2027 Rules)
+            </button>
+            <button id="tab-tokopedia" type="button" role="tab" class="mode-tab" aria-selected="false">
+              Tokopedia / ShopTokopedia (2027 Rules)
+            </button>
+          </div>
+
+          <div class="note-box">
+            Rates reflect Dec 2026 / Jan 2027 Indonesia seller schedules; all % and cap fields are editable for any
+            category or store tier.
+          </div>
+
+          <div id="preset-container" class="preset-row" role="group" aria-label="Category presets"></div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="inp-price">Selling Price (Rp)</label>
+              <input id="inp-price" type="number" min="0" step="1000" value="120000" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="inp-voucher">Seller Voucher / Discount (Rp)</label>
+              <input id="inp-voucher" type="number" min="0" step="1000" value="0" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="inp-cogs">Product Cost / COGS (Rp)</label>
+              <input id="inp-cogs" type="number" min="0" step="1000" value="65000" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="inp-ads">Packing &amp; Ad Cost / Order (Rp)</label>
+              <input id="inp-ads" type="number" min="0" step="500" value="5000" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label id="lbl-base-fee" for="inp-base-pct">Base Admin Fee (%)</label>
+              <input id="inp-base-pct" type="number" min="0" max="50" step="0.05" value="10.0" class="tool-input mono" />
+            </div>
+            <div class="form-field">
+              <label for="inp-proc-fee">Fixed Order Processing Fee (Rp)</label>
+              <input id="inp-proc-fee" type="number" min="0" step="50" value="1250" class="tool-input mono" />
+            </div>
+          </div>
+
+          <!-- Shopee Program Toggles -->
+          <div id="programs-shopee" class="program-list">
+            <div class="program-row">
+              <label class="program-check">
+                <input id="sh-gox-on" type="checkbox" checked />
+                <span>Gratis Ongkir XTRA</span>
+              </label>
+              <div class="program-mini-field">
+                <span>Rate (%)</span>
+                <input id="sh-gox-pct" type="number" min="0" max="50" step="0.1" value="9.5" class="tool-input mono" />
+              </div>
+              <div class="program-mini-field">
+                <span>Cap (Rp)</span>
+                <input id="sh-gox-cap" type="number" min="0" step="1000" value="60000" class="tool-input mono" />
+              </div>
+            </div>
+
+            <div class="program-row">
+              <label class="program-check">
+                <input id="sh-promo-on" type="checkbox" />
+                <span>Promo XTRA</span>
+              </label>
+              <div class="program-mini-field">
+                <span>Rate (%)</span>
+                <input id="sh-promo-pct" type="number" min="0" max="50" step="0.1" value="4.5" class="tool-input mono" />
+              </div>
+              <div class="program-mini-field">
+                <span>Cap (Rp)</span>
+                <input id="sh-promo-cap" type="number" min="0" step="1000" value="60000" class="tool-input mono" />
+              </div>
+            </div>
+
+            <div class="program-row">
+              <label class="program-check">
+                <input id="sh-mall-on" type="checkbox" />
+                <span>Shopee Mall Payment Fee</span>
+              </label>
+              <div class="program-mini-field">
+                <span>Rate (%)</span>
+                <input id="sh-mall-pct" type="number" min="0" max="50" step="0.1" value="1.8" class="tool-input mono" />
+              </div>
+              <div class="program-mini-field">
+                <span>Cap (Rp)</span>
+                <input id="sh-mall-cap" type="number" min="0" step="1000" value="50000" class="tool-input mono" />
+              </div>
+            </div>
+
+            <div class="program-row program-row-2col">
+              <label class="program-check">
+                <input id="sh-po-on" type="checkbox" />
+                <span>Pre-Order Fee</span>
+              </label>
+              <div class="program-mini-field">
+                <span>Rate (%)</span>
+                <input id="sh-po-pct" type="number" min="0" max="50" step="0.1" value="3.0" class="tool-input mono" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Tokopedia / ShopTokopedia Program Toggles -->
+          <div id="programs-tokopedia" class="program-list hidden">
+            <div class="program-row program-row-2col">
+              <label class="program-check">
+                <input id="tk-dyn-on" type="checkbox" checked />
+                <span>Dynamic Commission</span>
+              </label>
+              <div class="program-mini-field">
+                <span>Rate (%)</span>
+                <input id="tk-dyn-pct" type="number" min="0" max="50" step="0.1" value="8.0" class="tool-input mono" />
+              </div>
+            </div>
+
+            <div class="program-row">
+              <label class="program-check">
+                <input id="tk-mall-on" type="checkbox" />
+                <span>Mall Service Fee</span>
+              </label>
+              <div class="program-mini-field">
+                <span>Rate (%)</span>
+                <input id="tk-mall-pct" type="number" min="0" max="50" step="0.1" value="1.8" class="tool-input mono" />
+              </div>
+              <div class="program-mini-field">
+                <span>Cap (Rp)</span>
+                <input id="tk-mall-cap" type="number" min="0" step="1000" value="50000" class="tool-input mono" />
+              </div>
+            </div>
+
+            <div class="program-row program-row-2col">
+              <label class="program-check">
+                <input id="tk-po-on" type="checkbox" />
+                <span>Pre-Order Fee</span>
+              </label>
+              <div class="program-mini-field">
+                <span>Rate (%)</span>
+                <input id="tk-po-pct" type="number" min="0" max="50" step="0.1" value="3.0" class="tool-input mono" />
+              </div>
+            </div>
+
+            <div class="form-field" style="margin-top: 4px;">
+              <label for="tk-ship-sub">Logistics / Free-Shipping Subsidy (Rp)</label>
+              <input id="tk-ship-sub" type="number" min="0" step="500" value="0" class="tool-input mono" />
+            </div>
+          </div>
+
+          <div class="form-field" style="margin-top: 12px;">
+            <label for="inp-target-margin">Target Net Margin (%)</label>
+            <input id="inp-target-margin" type="number" min="0" max="80" step="1" value="20" class="tool-input mono" />
+            <span class="form-hint">Used to calculate the Recommended Selling Price below.</span>
+          </div>
+        </div>
+
+        <!-- Right Panel: Live Outputs -->
+        <div class="tool-panel" aria-live="polite">
+          <div class="tool-panel-header">
+            <h2>Payout &amp; Profit Summary</h2>
+            <span id="out-margin-pill" class="pill pill-success">21.1% Margin</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-card-emphasis">
+              <span class="kpi-label">Net Payout to Seller Balance</span>
+              <span id="out-payout" class="kpi-value">Rp 95.350</span>
+              <span class="kpi-sub">After all marketplace deductions</span>
+            </div>
+            <div class="kpi-card kpi-card-emphasis">
+              <span class="kpi-label">Net Profit per Order</span>
+              <span id="out-profit" class="kpi-value">Rp 25.350</span>
+              <span id="out-margin-sub" class="kpi-sub">21.13% of net selling price</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Total Marketplace Fees</span>
+              <span id="out-total-fees" class="kpi-value">Rp 24.650</span>
+              <span id="out-eff-fee" class="kpi-sub">20.54% effective fee rate</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Break-Even Selling Price</span>
+              <span id="out-breakeven" class="kpi-value">Rp 88.509</span>
+              <span class="kpi-sub">Exact price for Rp 0 profit</span>
+            </div>
+          </div>
+
+          <div class="kpi-card" style="margin-top: 10px;">
+            <span class="kpi-label">Recommended Selling Price</span>
+            <span id="out-recommended" class="kpi-value">Rp 117.769</span>
+            <span id="out-recommended-sub" class="kpi-sub">Minimum selling price for 20% net margin</span>
+          </div>
+
+          <div id="breakdown-list" class="breakdown-list">
+            <div class="breakdown-row">
+              <span>Net Price Base (Price &minus; Voucher)</span>
+              <span class="mono">Rp 120.000</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Base Admin Fee (10.0%)</span>
+              <span class="mono">-Rp 12.000</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Gratis Ongkir XTRA (9.5%)</span>
+              <span class="mono">-Rp 11.400</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Fixed Order Processing Fee</span>
+              <span class="mono">-Rp 1.250</span>
+            </div>
+            <div class="breakdown-row breakdown-total">
+              <span>COGS + Packing &amp; Ad Cost</span>
+              <span class="mono">-Rp 70.000</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dual-Link Funnel CTA Card -->
+      <aside class="funnel-card" aria-label="Shopee and Tokopedia Order Exporters">
+        <div class="funnel-card-body">
+          <h3>Need clean order history &amp; reconciled PDFs for bookkeeping?</h3>
+          <p>
+            Export Shopee or Tokopedia orders to Native <code>.xlsx</code>, CSV, and A4 PDFs locally in Chrome.
+          </p>
+        </div>
+        <div class="funnel-card-actions">
+          <a class="btn btn-primary" href="../shopee-order-exporter.html">Order &amp; Receipt Exporter for Shopee</a>
+          <a class="btn" href="../tokopedia-order-exporter.html">Order &amp; Invoice Exporter for Tokopedia</a>
+        </div>
+      </aside>
+
+      <!-- Static 2027 Fee Formula & Worked Example (SEO) -->
+      <section class="section" aria-labelledby="formula-heading">
+        <h2 id="formula-heading">2027 Shopee &amp; Tokopedia Fee Formulas</h2>
+        <div class="card">
+          <p>
+            Both Shopee Indonesia and Tokopedia / ShopTokopedia calculate percentage deductions on the net item price
+            after seller-funded vouchers, apply per-order Rupiah caps on eligible program fees, and deduct a fixed
+            order processing fee:
+          </p>
+          <div class="code-block">Net Price Base         = max(0, Selling Price - Seller Voucher)
+Capped Program Fee     = min(Net Price Base * Program %, Program Cap Rp)
+Total Marketplace Fees = Base Admin Fee + Sum(Active Program Fees) + Fixed Processing Fee + Logistics Subsidy
+Net Payout             = Net Price Base - Total Marketplace Fees
+Net Profit             = Net Payout - COGS - Packing &amp; Ad Cost
+Net Margin %           = (Net Profit / Net Price Base) * 100</div>
+          <p style="margin-top: 12px;">
+            <strong>Worked example (Shopee Fashion / General 2027):</strong> A product sold at <code>Rp 120.000</code>
+            with <code>Rp 0</code> seller voucher, <code>10.0%</code> base admin (<code>Rp 12.000</code>),
+            <code>9.5%</code> Gratis Ongkir XTRA capped at <code>Rp 60.000</code> (<code>Rp 11.400</code>), and
+            <code>Rp 1.250</code> order processing incurs <code>Rp 24.650</code> in total fees (<code>20.54%</code>
+            effective). Net payout is <code>Rp 95.350</code>. After <code>Rp 65.000</code> COGS and
+            <code>Rp 5.000</code> packing/ads, net profit is <code>Rp 25.350</code> (<code>21.13%</code> margin).
+          </p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>How do Rupiah fee caps work on high-ticket items?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Program fees such as Gratis Ongkir XTRA (<code>Rp 60.000</code> cap), Promo XTRA (<code>Rp 60.000</code>
+              cap), and Mall Payment / Service Fees (<code>Rp 50.000</code> cap) stop increasing once the calculated
+              percentage reaches the cap. For example, on a <code>Rp 1.000.000</code> item, <code>9.5%</code> Gratis
+              Ongkir XTRA is capped at <code>Rp 60.000</code> instead of <code>Rp 95.000</code>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Can I customize the percentages for Star Seller, Mall, or specific categories?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. Click any category preset as a starting point, then edit any percentage, Rupiah cap, or fixed fee
+              input directly. The payout, profit, break-even price, and recommended selling price update immediately.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Does this calculator store or transmit my supplier COGS?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              No. Everything runs 100% locally inside your browser with zero external requests, zero analytics, and zero
+              cookies.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>KLeafy Tools &middot; fleafy.github.io</span>
+      <div class="footer-links">
+        <a href="../index.html">Products</a>
+        <a href="index.html">Free Tools</a>
+        <a href="../shopee-order-exporter.html">Shopee Exporter</a>
+        <a href="../tokopedia-order-exporter.html">Tokopedia Exporter</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const PRESETS = {
+        shopee: [
+          {
+            id: "sh-fashion",
+            label: "Fashion / General (10.0% admin)",
+            basePct: 10.0,
+            procFee: 1250,
+            goxOn: true, goxPct: 9.5, goxCap: 60000,
+            promoOn: false, promoPct: 4.5, promoCap: 60000,
+            mallOn: false, mallPct: 1.8, mallCap: 50000,
+            poOn: false, poPct: 3.0
+          },
+          {
+            id: "sh-elec",
+            label: "Electronics / Gadgets (9.5% admin)",
+            basePct: 9.5,
+            procFee: 1250,
+            goxOn: true, goxPct: 5.0, goxCap: 60000,
+            promoOn: false, promoPct: 4.5, promoCap: 60000,
+            mallOn: false, mallPct: 1.8, mallCap: 50000,
+            poOn: false, poPct: 3.0
+          },
+          {
+            id: "sh-fmcg",
+            label: "FMCG / Beauty (8.25% admin)",
+            basePct: 8.25,
+            procFee: 1250,
+            goxOn: true, goxPct: 9.0, goxCap: 60000,
+            promoOn: false, promoPct: 4.5, promoCap: 60000,
+            mallOn: false, mallPct: 1.8, mallCap: 50000,
+            poOn: false, poPct: 3.0
+          },
+          {
+            id: "sh-mall",
+            label: "Shopee Mall (+1.8% payment fee)",
+            basePct: 10.45,
+            procFee: 1250,
+            goxOn: true, goxPct: 9.5, goxCap: 60000,
+            promoOn: false, promoPct: 4.5, promoCap: 60000,
+            mallOn: true, mallPct: 1.8, mallCap: 50000,
+            poOn: false, poPct: 3.0
+          }
+        ],
+        tokopedia: [
+          {
+            id: "tk-fashion",
+            label: "Fashion / Lifestyle (8.0% + 8.0% dyn)",
+            basePct: 8.0,
+            procFee: 1250,
+            dynOn: true, dynPct: 8.0,
+            mallOn: false, mallPct: 1.8, mallCap: 50000,
+            poOn: false, poPct: 3.0,
+            shipSub: 0
+          },
+          {
+            id: "tk-elec",
+            label: "Electronics (4.25% + 3.0% dyn)",
+            basePct: 4.25,
+            procFee: 1250,
+            dynOn: true, dynPct: 3.0,
+            mallOn: false, mallPct: 1.8, mallCap: 50000,
+            poOn: false, poPct: 3.0,
+            shipSub: 0
+          },
+          {
+            id: "tk-fmcg",
+            label: "FMCG / Beauty (6.5% + 7.0% dyn)",
+            basePct: 6.5,
+            procFee: 1250,
+            dynOn: true, dynPct: 7.0,
+            mallOn: false, mallPct: 1.8, mallCap: 50000,
+            poOn: false, poPct: 3.0,
+            shipSub: 0
+          },
+          {
+            id: "tk-mall",
+            label: "Mall Store (+1.8% Mall fee)",
+            basePct: 10.2,
+            procFee: 1250,
+            dynOn: false, dynPct: 8.0,
+            mallOn: true, mallPct: 1.8, mallCap: 50000,
+            poOn: false, poPct: 3.0,
+            shipSub: 0
+          }
+        ]
+      };
+
+      const els = {
+        tabShopee: document.getElementById("tab-shopee"),
+        tabTokopedia: document.getElementById("tab-tokopedia"),
+        presetContainer: document.getElementById("preset-container"),
+        lblBaseFee: document.getElementById("lbl-base-fee"),
+        price: document.getElementById("inp-price"),
+        voucher: document.getElementById("inp-voucher"),
+        cogs: document.getElementById("inp-cogs"),
+        ads: document.getElementById("inp-ads"),
+        basePct: document.getElementById("inp-base-pct"),
+        procFee: document.getElementById("inp-proc-fee"),
+        targetMargin: document.getElementById("inp-target-margin"),
+        programsShopee: document.getElementById("programs-shopee"),
+        programsTokopedia: document.getElementById("programs-tokopedia"),
+        shGoxOn: document.getElementById("sh-gox-on"),
+        shGoxPct: document.getElementById("sh-gox-pct"),
+        shGoxCap: document.getElementById("sh-gox-cap"),
+        shPromoOn: document.getElementById("sh-promo-on"),
+        shPromoPct: document.getElementById("sh-promo-pct"),
+        shPromoCap: document.getElementById("sh-promo-cap"),
+        shMallOn: document.getElementById("sh-mall-on"),
+        shMallPct: document.getElementById("sh-mall-pct"),
+        shMallCap: document.getElementById("sh-mall-cap"),
+        shPoOn: document.getElementById("sh-po-on"),
+        shPoPct: document.getElementById("sh-po-pct"),
+        tkDynOn: document.getElementById("tk-dyn-on"),
+        tkDynPct: document.getElementById("tk-dyn-pct"),
+        tkMallOn: document.getElementById("tk-mall-on"),
+        tkMallPct: document.getElementById("tk-mall-pct"),
+        tkMallCap: document.getElementById("tk-mall-cap"),
+        tkPoOn: document.getElementById("tk-po-on"),
+        tkPoPct: document.getElementById("tk-po-pct"),
+        tkShipSub: document.getElementById("tk-ship-sub"),
+        outMarginPill: document.getElementById("out-margin-pill"),
+        outPayout: document.getElementById("out-payout"),
+        outProfit: document.getElementById("out-profit"),
+        outMarginSub: document.getElementById("out-margin-sub"),
+        outTotalFees: document.getElementById("out-total-fees"),
+        outEffFee: document.getElementById("out-eff-fee"),
+        outBreakeven: document.getElementById("out-breakeven"),
+        outRecommended: document.getElementById("out-recommended"),
+        outRecommendedSub: document.getElementById("out-recommended-sub"),
+        breakdownList: document.getElementById("breakdown-list")
+      };
+
+      let activeMode = "shopee";
+      let activePresetId = "sh-fashion";
+
+      function n(el) {
+        const v = Number(el.value);
+        return Number.isFinite(v) && v >= 0 ? v : 0;
+      }
+
+      function fmtRp(val) {
+        const rounded = Math.round(val);
+        const sign = rounded < 0 ? "-" : "";
+        const abs = Math.abs(rounded).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        return `${sign}Rp ${abs}`;
+      }
+
+      function computeFeesForNetPrice(netPrice) {
+        const lines = [];
+        const basePct = n(els.basePct);
+        const procFee = netPrice > 0 ? n(els.procFee) : 0;
+
+        const baseAmt = netPrice * (basePct / 100);
+        lines.push({
+          label: `${activeMode === "shopee" ? "Base Admin Fee" : "Platform Commission"} (${basePct}%)`,
+          amount: baseAmt,
+          capped: false
+        });
+
+        if (activeMode === "shopee") {
+          if (els.shGoxOn.checked) {
+            const pct = n(els.shGoxPct);
+            const cap = n(els.shGoxCap);
+            const raw = netPrice * (pct / 100);
+            const capped = cap > 0 && raw > cap;
+            lines.push({
+              label: `Gratis Ongkir XTRA (${pct}%)`,
+              amount: capped ? cap : raw,
+              capped
+            });
+          }
+          if (els.shPromoOn.checked) {
+            const pct = n(els.shPromoPct);
+            const cap = n(els.shPromoCap);
+            const raw = netPrice * (pct / 100);
+            const capped = cap > 0 && raw > cap;
+            lines.push({
+              label: `Promo XTRA (${pct}%)`,
+              amount: capped ? cap : raw,
+              capped
+            });
+          }
+          if (els.shMallOn.checked) {
+            const pct = n(els.shMallPct);
+            const cap = n(els.shMallCap);
+            const raw = netPrice * (pct / 100);
+            const capped = cap > 0 && raw > cap;
+            lines.push({
+              label: `Shopee Mall Payment Fee (${pct}%)`,
+              amount: capped ? cap : raw,
+              capped
+            });
+          }
+          if (els.shPoOn.checked) {
+            const pct = n(els.shPoPct);
+            lines.push({
+              label: `Pre-Order Fee (${pct}%)`,
+              amount: netPrice * (pct / 100),
+              capped: false
+            });
+          }
+        } else {
+          if (els.tkDynOn.checked) {
+            const pct = n(els.tkDynPct);
+            lines.push({
+              label: `Dynamic Commission (${pct}%)`,
+              amount: netPrice * (pct / 100),
+              capped: false
+            });
+          }
+          if (els.tkMallOn.checked) {
+            const pct = n(els.tkMallPct);
+            const cap = n(els.tkMallCap);
+            const raw = netPrice * (pct / 100);
+            const capped = cap > 0 && raw > cap;
+            lines.push({
+              label: `Mall Service Fee (${pct}%)`,
+              amount: capped ? cap : raw,
+              capped
+            });
+          }
+          if (els.tkPoOn.checked) {
+            const pct = n(els.tkPoPct);
+            lines.push({
+              label: `Pre-Order Fee (${pct}%)`,
+              amount: netPrice * (pct / 100),
+              capped: false
+            });
+          }
+          const shipSub = n(els.tkShipSub);
+          if (shipSub > 0) {
+            lines.push({
+              label: "Logistics / Free-Shipping Subsidy",
+              amount: shipSub,
+              capped: false
+            });
+          }
+        }
+
+        if (procFee > 0) {
+          lines.push({
+            label: "Fixed Order Processing Fee",
+            amount: procFee,
+            capped: false
+          });
+        }
+
+        const totalFees = lines.reduce((acc, l) => acc + l.amount, 0);
+        return { totalFees, lines };
+      }
+
+      // Exact monotonic solver accounting for per-order Rp fee caps
+      function solveNetPriceForMargin(targetMarginFraction, totalDirectCosts) {
+        const profitAt = (p) => {
+          const { totalFees } = computeFeesForNetPrice(p);
+          return p - totalFees - totalDirectCosts - p * targetMarginFraction;
+        };
+
+        let low = 0;
+        let high = Math.max(100000, totalDirectCosts * 4 + 50000);
+        let guard = 0;
+        while (profitAt(high) < 0 && guard < 24) {
+          high *= 2;
+          guard += 1;
+          if (high > 1e12) return null;
+        }
+        if (profitAt(high) < 0) return null;
+
+        for (let i = 0; i < 42; i++) {
+          const mid = (low + high) / 2;
+          if (profitAt(mid) >= 0) {
+            high = mid;
+          } else {
+            low = mid;
+          }
+        }
+        return Math.ceil(high);
+      }
+
+      function renderBreakdown(netPrice, lines, directCosts) {
+        els.breakdownList.textContent = "";
+
+        const addRow = (labelText, valueText, isTotal) => {
+          const row = document.createElement("div");
+          row.className = isTotal ? "breakdown-row breakdown-total" : "breakdown-row";
+          const left = document.createElement("span");
+          left.textContent = labelText;
+          const right = document.createElement("span");
+          right.className = "mono";
+          right.textContent = valueText;
+          row.appendChild(left);
+          row.appendChild(right);
+          els.breakdownList.appendChild(row);
+        };
+
+        addRow("Net Price Base (Price - Voucher)", fmtRp(netPrice), false);
+        for (const line of lines) {
+          const capNote = line.capped ? " (capped)" : "";
+          addRow(`${line.label}${capNote}`, `-${fmtRp(line.amount)}`, false);
+        }
+        addRow("COGS + Packing & Ad Cost", `-${fmtRp(directCosts)}`, true);
+      }
+
+      function calculate() {
+        const sellingPrice = n(els.price);
+        const voucher = n(els.voucher);
+        const netPrice = Math.max(0, sellingPrice - voucher);
+        const cogs = n(els.cogs);
+        const ads = n(els.ads);
+        const directCosts = cogs + ads;
+        const targetMarginPct = n(els.targetMargin);
+
+        const { totalFees, lines } = computeFeesForNetPrice(netPrice);
+        const effFeePct = netPrice > 0 ? (totalFees / netPrice) * 100 : 0;
+        const netPayout = netPrice - totalFees;
+        const netProfit = netPayout - directCosts;
+        const netMarginPct = netPrice > 0 ? (netProfit / netPrice) * 100 : 0;
+
+        const breakEvenNet = solveNetPriceForMargin(0, directCosts);
+        const recNet = solveNetPriceForMargin(targetMarginPct / 100, directCosts);
+
+        els.outTotalFees.textContent = fmtRp(totalFees);
+        els.outEffFee.textContent = `${effFeePct.toFixed(2)}% effective fee rate`;
+        els.outPayout.textContent = fmtRp(netPayout);
+        els.outProfit.textContent = fmtRp(netProfit);
+        els.outMarginSub.textContent = `${netMarginPct.toFixed(2)}% of net selling price`;
+
+        els.outBreakeven.textContent = breakEvenNet === null ? "Unreachable" : fmtRp(breakEvenNet + voucher);
+        els.outRecommended.textContent = recNet === null ? "Unreachable" : fmtRp(recNet + voucher);
+        els.outRecommendedSub.textContent = `Minimum selling price for ${targetMarginPct}% net margin`;
+
+        els.outMarginPill.textContent = `${netMarginPct.toFixed(1)}% Margin`;
+        if (netProfit <= 0) {
+          els.outMarginPill.className = "pill pill-danger";
+        } else if (netMarginPct < targetMarginPct) {
+          els.outMarginPill.className = "pill pill-warning";
+        } else {
+          els.outMarginPill.className = "pill pill-success";
+        }
+
+        renderBreakdown(netPrice, lines, directCosts);
+      }
+
+      function applyPreset(preset) {
+        activePresetId = preset.id;
+        els.basePct.value = String(preset.basePct);
+        els.procFee.value = String(preset.procFee);
+
+        if (activeMode === "shopee") {
+          els.shGoxOn.checked = preset.goxOn;
+          els.shGoxPct.value = String(preset.goxPct);
+          els.shGoxCap.value = String(preset.goxCap);
+          els.shPromoOn.checked = preset.promoOn;
+          els.shPromoPct.value = String(preset.promoPct);
+          els.shPromoCap.value = String(preset.promoCap);
+          els.shMallOn.checked = preset.mallOn;
+          els.shMallPct.value = String(preset.mallPct);
+          els.shMallCap.value = String(preset.mallCap);
+          els.shPoOn.checked = preset.poOn;
+          els.shPoPct.value = String(preset.poPct);
+        } else {
+          els.tkDynOn.checked = preset.dynOn;
+          els.tkDynPct.value = String(preset.dynPct);
+          els.tkMallOn.checked = preset.mallOn;
+          els.tkMallPct.value = String(preset.mallPct);
+          els.tkMallCap.value = String(preset.mallCap);
+          els.tkPoOn.checked = preset.poOn;
+          els.tkPoPct.value = String(preset.poPct);
+          els.tkShipSub.value = String(preset.shipSub);
+        }
+
+        renderPresetButtons();
+        calculate();
+      }
+
+      function renderPresetButtons() {
+        els.presetContainer.textContent = "";
+        for (const p of PRESETS[activeMode]) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "preset-btn";
+          btn.setAttribute("aria-pressed", String(p.id === activePresetId));
+          btn.textContent = p.label;
+          btn.addEventListener("click", () => applyPreset(p));
+          els.presetContainer.appendChild(btn);
+        }
+      }
+
+      function setMode(mode) {
+        activeMode = mode;
+        const isShopee = mode === "shopee";
+        els.tabShopee.setAttribute("aria-selected", String(isShopee));
+        els.tabTokopedia.setAttribute("aria-selected", String(!isShopee));
+        els.programsShopee.classList.toggle("hidden", !isShopee);
+        els.programsTokopedia.classList.toggle("hidden", isShopee);
+        els.lblBaseFee.textContent = isShopee ? "Base Admin Fee (%)" : "Platform Commission (%)";
+        applyPreset(PRESETS[mode][0]);
+      }
+
+      els.tabShopee.addEventListener("click", () => setMode("shopee"));
+      els.tabTokopedia.addEventListener("click", () => setMode("tokopedia"));
+
+      const watchedInputs = [
+        els.price, els.voucher, els.cogs, els.ads, els.basePct, els.procFee, els.targetMargin,
+        els.shGoxPct, els.shGoxCap, els.shPromoPct, els.shPromoCap, els.shMallPct, els.shMallCap, els.shPoPct,
+        els.tkDynPct, els.tkMallPct, els.tkMallCap, els.tkPoPct, els.tkShipSub
+      ];
+      watchedInputs.forEach((el) => el.addEventListener("input", calculate));
+
+      const watchedChecks = [
+        els.shGoxOn, els.shPromoOn, els.shMallOn, els.shPoOn,
+        els.tkDynOn, els.tkMallOn, els.tkPoOn
+      ];
+      watchedChecks.forEach((el) => el.addEventListener("change", calculate));
+
+      setMode("shopee");
+    })();
+  </script>
+</body>
+
+</html>
