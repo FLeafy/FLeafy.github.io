@@ -2,79 +2,97 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://fleafy.github.io/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://fleafy.github.io/shopee-order-exporter.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://fleafy.github.io/tokopedia-order-exporter.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://fleafy.github.io/carousell-listing-exporter.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://fleafy.github.io/reverb-listing-exporter.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fleafy.github.io/sheetguard-id.html</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://fleafy.github.io/reordersheet.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fleafy.github.io/printsheet.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fleafy.github.io/boxline.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://fleafy.github.io/tools/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://fleafy.github.io/tools/shopify-reorder-calculator.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://fleafy.github.io/tools/reverb-fee-calculator.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://fleafy.github.io/tools/csv-to-xlsx-cleaner.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://fleafy.github.io/tools/shopee-tokopedia-fee-calculator.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://fleafy.github.io/tools/carousell-fee-calculator.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://fleafy.github.io/guides/migrate-from-stocky.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

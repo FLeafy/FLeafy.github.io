@@ -21,6 +21,7 @@
     "operatingSystem": "Chrome",
     "description": "Local-first Chrome extension to capture public Reverb search, brand, category, and sold listings, calculate live median and average price comps, and export native Excel (.xlsx) and 16-column UTF-8 BOM CSV spreadsheets.",
     "url": "https://fleafy.github.io/reverb-listing-exporter.html",
+    "downloadUrl": "https://chromewebstore.google.com/detail/ofonglkolkdfhohfapophgjimediigci",
     "publisher": {
       "@type": "Organization",
       "name": "KLeafy Tools",
@@ -59,13 +60,10 @@
         <span>KLeafy Tools</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="index.html">Products</a>
-        <a href="shopee-order-exporter.html">Shopee</a>
-        <a href="tokopedia-order-exporter.html">Tokopedia</a>
-        <a href="carousell-listing-exporter.html">Carousell</a>
-        <a href="reverb-listing-exporter.html" aria-current="page">Reverb</a>
-        <a href="reordersheet.html">ReorderSheet</a>
+        <a href="index.html#products" aria-current="page">Products</a>
         <a href="tools/index.html">Free Tools</a>
+        <a href="index.html#why-kleafy">About</a>
+        <a href="index.html#faq">FAQ</a>
       </nav>
     </div>
   </header>
@@ -80,8 +78,8 @@
 
       <section class="page-intro">
         <div class="eyebrow-row">
+          <span class="status-badge status-live">Live</span>
           <span class="pill">Chrome Extension (MV3)</span>
-          <span class="pill">Chrome Web Store: Pending review</span>
           <span class="pill pill-success">Live &amp; Sold Comps Always Free</span>
         </div>
         <h1>How to Export Reverb Listings &amp; Sold Price Comps to Excel (.xlsx) &amp; CSV</h1>
@@ -90,9 +88,15 @@
         </p>
 
         <div class="action-row">
-          <!-- TODO: replace with live Reverb CWS URL once approved -->
-          <span class="btn" aria-disabled="true">Chrome Web Store (Pending review)</span>
-          <a class="btn btn-primary" href="https://leafys.gumroad.com/l/reverb-listing-exporter" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ofonglkolkdfhohfapophgjimediigci" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Install Free on Chrome</span>
+          </a>
+          <a class="btn" href="https://leafys.gumroad.com/l/reverb-listing-exporter" target="_blank" rel="noopener noreferrer">
             <span>Get Pro License ($9 one-time)</span>
           </a>
           <a class="btn btn-ghost" href="https://fleafy.github.io/privacy/reverb.html" target="_blank" rel="noopener noreferrer">
@@ -116,6 +120,24 @@
           <div class="spec-item">
             <span class="spec-label">Free Tier</span>
             <span class="spec-value tabular">Comps + 10 rows / export</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="who-heading">
+        <h2 id="who-heading">Who It Is For</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Gear Shops &amp; Resellers</h3>
+            <p>Price guitars, synths, and pedals accurately using live Active and Sold comps with an optional shipping cost toggle.</p>
+          </div>
+          <div class="card">
+            <h3>Collectors &amp; Buyers</h3>
+            <p>Compare total landed costs across conditions and offer types before submitting an offer on Reverb.</p>
+          </div>
+          <div class="card">
+            <h3>Spreadsheet Analysts</h3>
+            <p>Export clean 16-column native Excel (<code>.xlsx</code>) and CSV workbooks with numeric pricing ready for formulas.</p>
           </div>
         </div>
       </section>
@@ -225,7 +247,7 @@ reverb_fender_stratocaster_2026-12-27.csv</div>
                 </li>
               </ul>
             </div>
-            <span class="btn" aria-disabled="true">Chrome Web Store (Pending review)</span>
+            <a class="btn" href="https://chromewebstore.google.com/detail/ofonglkolkdfhohfapophgjimediigci" target="_blank" rel="noopener noreferrer">Install Free on Chrome</a>
           </div>
 
           <div class="tier-card tier-card-pro">
@@ -286,6 +308,15 @@ reverb_fender_stratocaster_2026-12-27.csv</div>
           </details>
         </div>
       </section>
+      <aside class="funnel-card" aria-label="Related free utility">
+        <div class="funnel-card-body">
+          <h3>Calculating Reverb selling fees and net payout?</h3>
+          <p>Use the free Reverb Seller Fee &amp; Net Payout Calculator to check processing fees, bump fees, and your minimum counter-offer floor.</p>
+        </div>
+        <div class="funnel-card-actions">
+          <a class="btn" href="tools/reverb-fee-calculator.html">Open Fee Calculator</a>
+        </div>
+      </aside>
     </div>
   </main>
 
@@ -294,6 +325,7 @@ reverb_fender_stratocaster_2026-12-27.csv</div>
       <span>KLeafy Tools &middot; Listing &amp; Price Exporter for Reverb</span>
       <div class="footer-links">
         <a href="index.html">All Products</a>
+        <a href="https://chromewebstore.google.com/detail/ofonglkolkdfhohfapophgjimediigci" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
         <a href="https://leafys.gumroad.com/l/reverb-listing-exporter" target="_blank" rel="noopener noreferrer">Gumroad</a>
         <a href="https://fleafy.github.io/privacy/reverb.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
       </div>

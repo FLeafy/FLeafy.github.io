@@ -4,21 +4,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KLeafy Tools — Local-First E-Commerce Utilities</title>
+  <title>KLeafy Tools — Small, Practical, Privacy-First Software</title>
   <meta name="description"
-    content="KLeafy Tools builds local-first Chrome extensions and Shopify utilities for exporting orders, PDF receipts, marketplace price comps, native Excel (.xlsx) spreadsheets, and supplier purchase orders." />
+    content="KLeafy Tools builds lightweight, privacy-first utilities for e-commerce operators, business owners, and designers: Chrome extensions for Shopee, Tokopedia, Carousell, and Reverb, SheetGuard ID, Shopify tools, and Figma plugins." />
   <link rel="canonical" href="https://fleafy.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="KLeafy Tools" />
-  <meta property="og:title" content="KLeafy Tools — Local-First E-Commerce Utilities" />
+  <meta property="og:title" content="KLeafy Tools — Small, Practical, Privacy-First Software" />
   <meta property="og:description"
-    content="Five focused utilities for Shopee, Tokopedia, Carousell, Reverb, and Shopify: native Excel (.xlsx) and UTF-8 CSV exports, reconciled A4 PDFs, live price comps, and supplier POs." />
+    content="Lightweight, privacy-first utilities for e-commerce operations, business productivity, and design workflows. Free tiers and simple one-time Pro licenses." />
   <meta property="og:url" content="https://fleafy.github.io/" />
   <meta property="og:image" content="https://fleafy.github.io/assets/og-home.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="google-site-verification" content="eIs0Q6v_Jzcjp599bqLocuqaSdT1khDjIsxSors9q-Q" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="products.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -26,7 +27,8 @@
       {
         "@type": "Organization",
         "name": "KLeafy Tools",
-        "url": "https://fleafy.github.io/"
+        "url": "https://fleafy.github.io/",
+        "description": "Independent software brand creating lightweight, practical, privacy-first utilities for e-commerce operators, business owners, and designers."
       },
       {
         "@type": "SoftwareApplication",
@@ -34,6 +36,7 @@
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Chrome",
         "url": "https://fleafy.github.io/shopee-order-exporter.html",
+        "downloadUrl": "https://chromewebstore.google.com/detail/bofeleallehlphiekniijhildlikfggl",
         "offers": [
           {
             "@type": "Offer",
@@ -56,6 +59,7 @@
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Chrome",
         "url": "https://fleafy.github.io/tokopedia-order-exporter.html",
+        "downloadUrl": "https://chromewebstore.google.com/detail/lahcidplokblikpomcpdlgkofonldkjf",
         "offers": [
           {
             "@type": "Offer",
@@ -78,6 +82,7 @@
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Chrome",
         "url": "https://fleafy.github.io/carousell-listing-exporter.html",
+        "downloadUrl": "https://chromewebstore.google.com/detail/jpjjlmpiehdalgecbpmgbkjhjammjkbf",
         "offers": [
           {
             "@type": "Offer",
@@ -100,6 +105,7 @@
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Chrome",
         "url": "https://fleafy.github.io/reverb-listing-exporter.html",
+        "downloadUrl": "https://chromewebstore.google.com/detail/ofonglkolkdfhohfapophgjimediigci",
         "offers": [
           {
             "@type": "Offer",
@@ -113,6 +119,28 @@
             "price": "9",
             "priceCurrency": "USD",
             "url": "https://leafys.gumroad.com/l/reverb-listing-exporter"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SheetGuard ID",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://fleafy.github.io/sheetguard-id.html",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Web App",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Lifetime Edition",
+            "price": "7",
+            "priceCurrency": "USD",
+            "url": "https://leafys.gumroad.com/l/sheetguard-id-pro"
           }
         ]
       },
@@ -134,6 +162,50 @@
             "name": "Pro Plan",
             "price": "12",
             "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "PrintSheet for Figma",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Figma",
+        "url": "https://fleafy.github.io/printsheet.html",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Tier",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Lifetime License",
+            "price": "15",
+            "priceCurrency": "USD",
+            "url": "https://leafys.gumroad.com/l/printsheet-figma"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "BoxLine for Figma",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Figma",
+        "url": "https://fleafy.github.io/boxline.html",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Tier",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Lifetime License",
+            "price": "15",
+            "priceCurrency": "USD",
+            "url": "https://leafys.gumroad.com/l/boxline-figma"
           }
         ]
       }
@@ -158,213 +230,276 @@
         <span>KLeafy Tools</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="index.html" aria-current="page">Products</a>
-        <a href="shopee-order-exporter.html">Shopee</a>
-        <a href="tokopedia-order-exporter.html">Tokopedia</a>
-        <a href="carousell-listing-exporter.html">Carousell</a>
-        <a href="reverb-listing-exporter.html">Reverb</a>
-        <a href="reordersheet.html">ReorderSheet</a>
+        <a href="#products" aria-current="page">Products</a>
         <a href="tools/index.html">Free Tools</a>
+        <a href="#why-kleafy">About</a>
+        <a href="#faq">FAQ</a>
       </nav>
     </div>
   </header>
 
   <main>
     <div class="container">
-      <section class="page-intro hero-split">
+      <!-- Section 2: Hero -->
+      <section class="page-intro hero-split" aria-labelledby="hero-heading">
         <div class="hero-copy">
           <div class="eyebrow-row">
-            <span class="pill">5 Shipped Tools</span>
-            <span class="pill pill-success">Local-First &amp; Read-Only</span>
+            <span class="pill pill-success">Privacy-First</span>
+            <span class="pill tabular">5 Live Tools &middot; 3 Upcoming</span>
           </div>
-          <h1>Compact data utilities for e-commerce operators</h1>
+          <h1 id="hero-heading">Small, practical software that gets the job done.</h1>
           <p class="lead">
-            KLeafy Tools builds small, deterministic Chrome extensions and Shopify apps for bookkeeping exports,
-            reconciled PDF receipts, marketplace price comps, and supplier purchase orders.
+            KLeafy Tools builds lightweight, privacy-first utilities for e-commerce operators, business owners, and
+            designers. No unnecessary complexity, no bloated subscriptions, just tools that get the job done.
           </p>
+          <div class="action-row">
+            <a class="btn btn-primary" href="#featured-products">Explore Products</a>
+            <a class="btn" href="tools/index.html">Browse Free Tools</a>
+          </div>
         </div>
         <div class="hero-visual">
           <img src="assets/previews/hero-stack.webp" width="960" height="620" loading="eager" fetchpriority="high"
-            alt="Composite preview of ReorderSheet inventory dashboard, Reverb native Excel (.xlsx) export, and Shopee A4 PDF receipt" />
+            alt="Preview of KLeafy Tools utilities: ReorderSheet inventory table, Reverb native Excel (.xlsx) export, and Shopee A4 PDF receipt" />
         </div>
       </section>
 
-      <section class="section" aria-labelledby="products-heading">
+      <!-- Section 3: Product Categories -->
+      <section class="section" id="products" aria-labelledby="categories-heading">
         <div class="section-header">
-          <h2 id="products-heading">Shipped Products</h2>
-          <span class="section-meta tabular">3 live, 2 in review</span>
+          <h2 id="categories-heading">Product Categories</h2>
+          <span class="section-meta tabular">8 products across 3 workflows</span>
+        </div>
+
+        <div class="category-grid">
+          <a class="category-card" href="#featured-products">
+            <div>
+              <div class="category-card-top">
+                <h3>E-commerce Extensions</h3>
+                <span class="tag-mono tabular">5 live</span>
+              </div>
+              <p>Export marketplace orders, receipts, and live price comps, and validate HR/payroll spreadsheets locally.</p>
+            </div>
+            <span class="category-card-link">View live tools &rarr;</span>
+          </a>
+
+          <a class="category-card" href="#business-tools">
+            <div>
+              <div class="category-card-top">
+                <h3>Business Tools</h3>
+                <span class="tag-mono tabular">1 in review</span>
+              </div>
+              <p>Read-only inventory velocity and supplier purchase order generation built for Shopify merchants.</p>
+            </div>
+            <span class="category-card-link">View business tools &rarr;</span>
+          </a>
+
+          <a class="category-card" href="#design-tools">
+            <div>
+              <div class="category-card-top">
+                <h3>Design Tools</h3>
+                <span class="tag-mono tabular">2 upcoming</span>
+              </div>
+              <p>Print imposition, bleed/crop marks, and parametric packaging dielines with 3D fold previews for Figma.</p>
+            </div>
+            <span class="category-card-link">View design tools &rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 4: Featured Products -->
+      <section class="section" id="featured-products" aria-labelledby="featured-heading">
+        <div class="section-header">
+          <h2 id="featured-heading">Featured Products</h2>
+          <span class="section-meta tabular">5 live &middot; free to try</span>
         </div>
 
         <div class="grid-2">
-          <article class="product-card">
-            <div>
-              <div class="product-preview">
-                <img src="assets/previews/shopee.webp" width="960" height="600" loading="lazy"
-                  alt="Order &amp; Receipt Exporter for Shopee extension popup alongside a reconciled A4 PDF order receipt" />
-              </div>
-              <div class="product-card-top">
-                <span class="pill">Chrome MV3</span>
-                <span class="tag-mono">8 regions</span>
-              </div>
-              <h3>Order &amp; Receipt Exporter for Shopee</h3>
-              <p class="product-card-desc">
-                Export Shopee order history to native Excel (.xlsx), 12-column UTF-8 BOM CSV, and reconciled A4 PDF
-                receipts in ZIP across 8 regions.
-              </p>
-              <div class="product-card-meta">
-                <span class="tag-mono">.xlsx &amp; CSV</span>
-                <span class="tag-mono">A4 PDF + ZIP</span>
-                <span class="tag-mono">Free / $9 Pro</span>
-              </div>
-            </div>
-            <div class="product-card-footer">
-              <a class="card-link" href="shopee-order-exporter.html">
-                <span>View guide &amp; specs</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </a>
-              <a href="https://chromewebstore.google.com/detail/bofeleallehlphiekniijhildlikfggl" target="_blank"
-                rel="noopener noreferrer">Chrome Web Store</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div>
-              <div class="product-preview">
-                <img src="assets/previews/tokopedia.webp" width="960" height="600" loading="lazy"
-                  alt="Order &amp; Invoice Exporter for Tokopedia extension popup alongside a reconciled A4 PDF invoice summary" />
-              </div>
-              <div class="product-card-top">
-                <span class="pill">Chrome MV3</span>
-                <span class="tag-mono">IDR / Rp</span>
-              </div>
-              <h3>Order &amp; Invoice Exporter for Tokopedia</h3>
-              <p class="product-card-desc">
-                Export Tokopedia and ShopTokopedia orders to native Excel (.xlsx), 13-column UTF-8 BOM CSV
-                (<code>category</code>, official <code>invoice_url</code>), and reconciled A4 PDF invoices.
-              </p>
-              <div class="product-card-meta">
-                <span class="tag-mono">.xlsx &amp; CSV</span>
-                <span class="tag-mono">A4 PDF + ZIP</span>
-                <span class="tag-mono">Free / $9 Pro</span>
-              </div>
-            </div>
-            <div class="product-card-footer">
-              <a class="card-link" href="tokopedia-order-exporter.html">
-                <span>View guide &amp; specs</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </a>
-              <a href="https://chromewebstore.google.com/detail/lahcidplokblikpomcpdlgkofonldkjf" target="_blank"
-                rel="noopener noreferrer">Chrome Web Store</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div>
-              <div class="product-preview">
-                <img src="assets/previews/carousell.webp" width="960" height="600" loading="lazy"
-                  alt="Listing &amp; Price Exporter for Carousell live median, average, and range price comps popup alongside exported CSV columns" />
-              </div>
-              <div class="product-card-top">
-                <span class="pill">Chrome MV3</span>
-                <span class="tag-mono">6 regions</span>
-              </div>
-              <h3>Listing &amp; Price Exporter for Carousell</h3>
-              <p class="product-card-desc">
-                Capture Carousell search listings, view live Market Price Comps (Median, Average, Range), and export
-                native Excel (.xlsx) and 14-column UTF-8 BOM CSVs.
-              </p>
-              <div class="product-card-meta">
-                <span class="tag-mono">Median Comps</span>
-                <span class="tag-mono">.xlsx &amp; CSV</span>
-                <span class="tag-mono">Free / $9 Pro</span>
-              </div>
-            </div>
-            <div class="product-card-footer">
-              <a class="card-link" href="carousell-listing-exporter.html">
-                <span>View guide &amp; specs</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </a>
-              <a href="https://chromewebstore.google.com/detail/jpjjlmpiehdalgecbpmgbkjhjammjkbf" target="_blank"
-                rel="noopener noreferrer">Chrome Web Store</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div>
-              <div class="product-preview">
-                <img src="assets/previews/reverb.webp" width="960" height="600" loading="lazy"
-                  alt="Listing &amp; Price Exporter for Reverb Sold Comps popup with shipping toggle alongside native Excel (.xlsx) spreadsheet output" />
-              </div>
-              <div class="product-card-top">
-                <span class="pill">Chrome MV3</span>
-                <span class="tag-mono">Active &amp; Sold</span>
-              </div>
-              <h3>Listing &amp; Price Exporter for Reverb</h3>
-              <p class="product-card-desc">
-                Capture Reverb search, brand, and sold listings, view live median/average price comps, and export
-                native .xlsx and 16-column CSVs.
-              </p>
-              <div class="product-card-meta">
-                <span class="tag-mono">Sold Comps</span>
-                <span class="tag-mono">.xlsx &amp; CSV</span>
-                <span class="tag-mono">Free / $9 Pro</span>
-              </div>
-            </div>
-            <div class="product-card-footer">
-              <a class="card-link" href="reverb-listing-exporter.html">
-                <span>View guide &amp; specs</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </a>
-              <!-- TODO: replace with live Reverb CWS URL once approved -->
-              <span class="status-muted">CWS in review</span>
-            </div>
-          </article>
-
-          <article class="product-card product-card-full product-card-featured">
+          <!-- 1. Shopee Exporter (Lead commercial prominence) -->
+          <article class="product-card product-card-full product-card-featured" data-product-id="shopee-exporter">
             <div class="product-card-featured-body">
               <div>
                 <div class="product-card-top">
-                  <span class="pill">Shopify App</span>
-                  <span class="tag-mono">Read-Only</span>
+                  <span class="status-badge status-live" data-product-status>Live</span>
+                  <span class="product-platform">Chrome Web Store</span>
                 </div>
-                <h3>ReorderSheet for Shopify</h3>
+                <h3>Order &amp; Receipt Exporter for Shopee</h3>
                 <p class="product-card-desc">
-                  Calculate 30-day SKU sales velocity and generate supplier Purchase Orders as CSV and A4 PDF with zero
-                  customer PII.
+                  Turn Shopee purchase history into clean Excel (<code>.xlsx</code>) spreadsheets, 12-column CSVs, and
+                  reconciled A4 PDF receipts in ZIP across 8 regional domains—processed 100% locally in Chrome.
                 </p>
                 <div class="product-card-meta">
-                  <span class="tag-mono">30-day velocity</span>
-                  <span class="tag-mono">PO CSV &amp; PDF</span>
-                  <span class="tag-mono">Free / $12 mo</span>
+                  <span class="tag-mono">Free (5 orders) / $9 Pro</span>
+                  <span class="tag-mono">8 regions</span>
+                  <span class="tag-mono">.xlsx, CSV &amp; A4 PDF</span>
                 </div>
               </div>
-              <div class="product-card-footer">
-                <a class="card-link" href="reordersheet.html">
-                  <span>View overview &amp; specs</span>
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14"></path>
-                    <path d="m12 5 7 7-7 7"></path>
-                  </svg>
-                </a>
-                <!-- TODO: replace with live Shopify App Store URL once approved -->
-                <span class="status-muted">App Store in review</span>
+              <div class="product-card-actions">
+                <a class="btn btn-primary" data-product-install
+                  href="https://chromewebstore.google.com/detail/bofeleallehlphiekniijhildlikfggl" target="_blank"
+                  rel="noopener noreferrer">Install Free</a>
+                <a class="btn" href="shopee-order-exporter.html">View Details</a>
+              </div>
+            </div>
+            <div class="product-card-featured-visual">
+              <div class="product-preview">
+                <img src="assets/previews/shopee.webp" width="960" height="600" loading="lazy"
+                  alt="Order &amp; Receipt Exporter for Shopee Chrome extension popup alongside a reconciled A4 PDF order receipt" />
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Tokopedia Exporter -->
+          <article class="product-card" data-product-id="tokopedia-exporter">
+            <div>
+              <div class="product-preview">
+                <img src="assets/previews/tokopedia.webp" width="960" height="600" loading="lazy"
+                  alt="Order &amp; Invoice Exporter for Tokopedia extension popup alongside a reconciled A4 PDF invoice" />
+              </div>
+              <div class="product-card-top">
+                <span class="status-badge status-live" data-product-status>Live</span>
+                <span class="product-platform">Chrome Web Store + Gumroad</span>
+              </div>
+              <h3>Order &amp; Invoice Exporter for Tokopedia</h3>
+              <p class="product-card-desc">
+                Export Tokopedia and ShopTokopedia orders to native Excel (<code>.xlsx</code>), 13-column CSV with
+                invoice numbers and official invoice URLs, and reconciled A4 PDF invoices.
+              </p>
+              <div class="product-card-meta">
+                <span class="tag-mono">Free (5 orders) / $9 Pro</span>
+                <span class="tag-mono">IDR / Rp</span>
+                <span class="tag-mono">A4 PDF + ZIP</span>
+              </div>
+            </div>
+            <div class="product-card-actions">
+              <a class="btn btn-primary" data-product-install
+                href="https://chromewebstore.google.com/detail/lahcidplokblikpomcpdlgkofonldkjf" target="_blank"
+                rel="noopener noreferrer">Install Free</a>
+              <a class="btn" href="tokopedia-order-exporter.html">View Details</a>
+            </div>
+          </article>
+
+          <!-- 3. Carousell Exporter -->
+          <article class="product-card" data-product-id="carousell-exporter">
+            <div>
+              <div class="product-preview">
+                <img src="assets/previews/carousell.webp" width="960" height="600" loading="lazy"
+                  alt="Listing &amp; Price Exporter for Carousell popup showing live median, average, and range price comps" />
+              </div>
+              <div class="product-card-top">
+                <span class="status-badge status-live" data-product-status>Live</span>
+                <span class="product-platform">Chrome Web Store + Gumroad</span>
+              </div>
+              <h3>Listing &amp; Price Exporter for Carousell</h3>
+              <p class="product-card-desc">
+                Check live median, average, and range market prices while browsing Carousell across 6 regions, filter
+                out <code>$0</code> noise, and export clean <code>.xlsx</code> and 14-column CSV spreadsheets.
+              </p>
+              <div class="product-card-meta">
+                <span class="tag-mono">Freemium / $9 Pro</span>
+                <span class="tag-mono">6 regions</span>
+                <span class="tag-mono">Live Comps</span>
+              </div>
+            </div>
+            <div class="product-card-actions">
+              <a class="btn btn-primary" data-product-install
+                href="https://chromewebstore.google.com/detail/jpjjlmpiehdalgecbpmgbkjhjammjkbf" target="_blank"
+                rel="noopener noreferrer">Install Free</a>
+              <a class="btn" href="carousell-listing-exporter.html">View Details</a>
+            </div>
+          </article>
+
+          <!-- 4. Reverb Exporter -->
+          <article class="product-card" data-product-id="reverb-exporter">
+            <div>
+              <div class="product-preview">
+                <img src="assets/previews/reverb.webp" width="960" height="600" loading="lazy"
+                  alt="Listing &amp; Price Exporter for Reverb Sold Comps popup with shipping toggle alongside native Excel (.xlsx) export" />
+              </div>
+              <div class="product-card-top">
+                <span class="status-badge status-live" data-product-status>Live</span>
+                <span class="product-platform">Chrome Web Store + Gumroad</span>
+              </div>
+              <h3>Listing &amp; Price Exporter for Reverb</h3>
+              <p class="product-card-desc">
+                Capture active and Sold Reverb listings, inspect live median and average comps with an optional
+                shipping toggle, and export native <code>.xlsx</code> and 16-column CSV files.
+              </p>
+              <div class="product-card-meta">
+                <span class="tag-mono">Freemium / $9 Pro</span>
+                <span class="tag-mono">Active &amp; Sold</span>
+                <span class="tag-mono">6 locales</span>
+              </div>
+            </div>
+            <div class="product-card-actions">
+              <a class="btn btn-primary" data-product-install
+                href="https://chromewebstore.google.com/detail/ofonglkolkdfhohfapophgjimediigci" target="_blank"
+                rel="noopener noreferrer">Install Free</a>
+              <a class="btn" href="reverb-listing-exporter.html">View Details</a>
+            </div>
+          </article>
+
+          <!-- 5. SheetGuard ID -->
+          <article class="product-card" data-product-id="sheetguard-id">
+            <div>
+              <div class="product-card-top">
+                <span class="status-badge status-live" data-product-status>Live</span>
+                <span class="product-platform">Web App + Gumroad</span>
+              </div>
+              <h3>SheetGuard ID</h3>
+              <p class="product-card-desc">
+                Pre-upload Excel and CSV validator for Indonesian HR, payroll, and finance teams—catches BPJS SIPP,
+                e-Dabu (34 &amp; 37 columns), and KlikBCA Multi Payroll errors and prevents <code>NIK E+15</code>
+                corruption 100% locally in your browser.
+              </p>
+              <div class="product-card-meta">
+                <span class="tag-mono">Freemium / $7 Lifetime</span>
+                <span class="tag-mono">0 bytes uploaded</span>
+                <span class="tag-mono">.xlsx &amp; CSV</span>
+              </div>
+            </div>
+            <div class="product-card-actions">
+              <a class="btn btn-primary" data-product-install href="https://sheetguard-id.kleafy-tools.workers.dev/"
+                target="_blank" rel="noopener noreferrer">Open Free App</a>
+              <a class="btn" href="sheetguard-id.html">View Details</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 5: Other Products (Business Tools & Design Tools) -->
+      <section class="section" id="other-products" aria-labelledby="other-products-heading">
+        <div class="section-header">
+          <h2 id="other-products-heading">Upcoming &amp; In-Review Products</h2>
+          <span class="section-meta tabular">Business &amp; Design Tools</span>
+        </div>
+
+        <div class="category-subhead" id="business-tools">
+          <h3>Business Tools</h3>
+          <span class="section-meta">Shopify App Store</span>
+        </div>
+
+        <div class="grid-2">
+          <article class="product-card product-card-full product-card-featured" data-product-id="reordersheet">
+            <div class="product-card-featured-body">
+              <div>
+                <div class="product-card-top">
+                  <span class="status-badge status-review" data-product-status>In Review</span>
+                  <span class="product-platform">Shopify App Store</span>
+                </div>
+                <h3>ReorderSheet</h3>
+                <p class="product-card-desc">
+                  Calculate 30-day SKU sales velocity and generate supplier Purchase Orders as CSV and A4 PDF using
+                  read-only Shopify scopes and zero customer PII.
+                </p>
+                <div class="product-card-meta">
+                  <span class="tag-mono">Free / $12/month</span>
+                  <span class="tag-mono">Read-Only</span>
+                  <span class="tag-mono">PO CSV &amp; A4 PDF</span>
+                </div>
+              </div>
+              <div class="product-card-actions">
+                <a class="btn" href="reordersheet.html">View Details</a>
+                <span class="status-muted">Coming Soon &middot; Shopify App Store</span>
               </div>
             </div>
             <div class="product-card-featured-visual">
@@ -375,12 +510,66 @@
             </div>
           </article>
         </div>
+
+        <div class="category-subhead" id="design-tools">
+          <h3>Design Tools</h3>
+          <span class="section-meta">Figma Community</span>
+        </div>
+
+        <div class="grid-2">
+          <article class="product-card" data-product-id="printsheet">
+            <div>
+              <div class="product-card-top">
+                <span class="status-badge status-review" data-product-status>In Review</span>
+                <span class="product-platform">Figma Community</span>
+              </div>
+              <h3>PrintSheet</h3>
+              <p class="product-card-desc">
+                Add bleed, crop marks, DPI preflight checks, and N-up sheet imposition directly inside Figma for
+                print-ready layouts without leaving your design file.
+              </p>
+              <div class="product-card-meta">
+                <span class="tag-mono">Free / $15 Lifetime</span>
+                <span class="tag-mono">Bleed &amp; Crop Marks</span>
+                <span class="tag-mono">N-Up Imposition</span>
+              </div>
+            </div>
+            <div class="product-card-actions">
+              <a class="btn" href="printsheet.html">View Details</a>
+              <span class="status-muted">Coming Soon &middot; Figma Community</span>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-id="boxline">
+            <div>
+              <div class="product-card-top">
+                <span class="status-badge status-ready" data-product-status>Ready to Submit</span>
+                <span class="product-platform">Figma Community</span>
+              </div>
+              <h3>BoxLine</h3>
+              <p class="product-card-desc">
+                Generate parametric packaging dielines with artwork guides, interactive 3D fold previews, and 1:1
+                millimeter CAD SVG &amp; DXF exports inside Figma.
+              </p>
+              <div class="product-card-meta">
+                <span class="tag-mono">Free / $15 Lifetime</span>
+                <span class="tag-mono">7 Box Structures</span>
+                <span class="tag-mono">3D Fold &amp; DXF</span>
+              </div>
+            </div>
+            <div class="product-card-actions">
+              <a class="btn" href="boxline.html">View Details</a>
+              <span class="status-muted">Coming Soon &middot; Figma Community</span>
+            </div>
+          </article>
+        </div>
       </section>
 
-      <section class="section" aria-labelledby="free-tools-heading">
+      <!-- Section 6: Free Utilities -->
+      <section class="section" id="free-tools" aria-labelledby="free-tools-heading">
         <div class="section-header">
           <h2 id="free-tools-heading">Free Browser Utilities &amp; Guides</h2>
-          <a class="section-meta" href="tools/index.html">View all 5 tools &rarr;</a>
+          <a class="section-meta" href="tools/index.html">View all free tools &rarr;</a>
         </div>
 
         <div class="grid-2">
@@ -393,7 +582,8 @@
                     <line x1="12" y1="14" x2="28" y2="14" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
                     <rect x="12" y="19" width="16" height="3.5" rx="1" fill="#2563EB" />
                     <rect x="12" y="25" width="10" height="3.5" rx="1" stroke="#111827" stroke-width="1.2" />
-                    <line x1="25" y1="26.75" x2="28" y2="26.75" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
+                    <line x1="25" y1="26.75" x2="28" y2="26.75" stroke="#111827" stroke-width="1.4"
+                      stroke-linecap="round" />
                   </svg>
                 </span>
                 <div class="utility-card-head-main">
@@ -408,6 +598,13 @@
                 Calculate 2027 admin fees, Gratis Ongkir XTRA caps, dynamic commissions, net payout, and break-even
                 selling price locally.
               </p>
+              <div class="utility-related">
+                <span>Need order exports too?</span>
+                <span>
+                  <a href="shopee-order-exporter.html">Shopee Exporter</a> &middot;
+                  <a href="tokopedia-order-exporter.html">Tokopedia Exporter</a>
+                </span>
+              </div>
             </div>
             <div class="product-card-footer">
               <a class="card-link" href="tools/shopee-tokopedia-fee-calculator.html">
@@ -429,7 +626,8 @@
                     <line x1="7" y1="31" x2="33" y2="31" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
                     <line x1="7" y1="9" x2="7" y2="31" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
                     <line x1="7" y1="23" x2="33" y2="23" stroke="#15803D" stroke-width="1.2" stroke-dasharray="3 2.5" />
-                    <polyline points="10,12 18,17 24,23 31,28" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <polyline points="10,12 18,17 24,23 31,28" stroke="#111827" stroke-width="1.6" stroke-linecap="round"
+                      stroke-linejoin="round" />
                     <circle cx="24" cy="23" r="3" fill="#15803D" />
                   </svg>
                 </span>
@@ -444,6 +642,10 @@
               <p class="product-card-desc">
                 Compute 30-day velocity, Days Left, reorder point, suggested order qty, and multi-SKU PO CSVs locally.
               </p>
+              <div class="utility-related">
+                <span>Automate directly from Shopify?</span>
+                <a href="reordersheet.html">See ReorderSheet</a>
+              </div>
             </div>
             <div class="product-card-footer">
               <a class="card-link" href="tools/shopify-reorder-calculator.html">
@@ -482,6 +684,10 @@
               <p class="product-card-desc">
                 Calculate Reverb selling fees, payment processing, net profit margin, and minimum offer floor.
               </p>
+              <div class="utility-related">
+                <span>Researching sold comps?</span>
+                <a href="reverb-listing-exporter.html">Reverb Exporter</a>
+              </div>
             </div>
             <div class="product-card-footer">
               <a class="card-link" href="tools/reverb-fee-calculator.html">
@@ -504,8 +710,10 @@
                     <line x1="7" y1="15" x2="33" y2="15" stroke="#111827" stroke-width="1.3" />
                     <line x1="7" y1="23" x2="33" y2="23" stroke="#111827" stroke-width="1.2" />
                     <line x1="17" y1="8" x2="17" y2="32" stroke="#111827" stroke-width="1.2" />
-                    <rect x="17.7" y="15.7" width="14.6" height="6.6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.3" />
-                    <line x1="20.5" y1="19" x2="29.5" y2="19" stroke="#15803D" stroke-width="1.5" stroke-linecap="round" />
+                    <rect x="17.7" y="15.7" width="14.6" height="6.6" fill="#F0FDF4" stroke="#15803D"
+                      stroke-width="1.3" />
+                    <line x1="20.5" y1="19" x2="29.5" y2="19" stroke="#15803D" stroke-width="1.5"
+                      stroke-linecap="round" />
                   </svg>
                 </span>
                 <div class="utility-card-head-main">
@@ -520,6 +728,10 @@
                 Fix broken UTF-8 Asian text and prevent <code>1.23E+17</code> order ID corruption locally in your
                 browser.
               </p>
+              <div class="utility-related">
+                <span>Validating BPJS or KlikBCA sheets?</span>
+                <a href="sheetguard-id.html">SheetGuard ID</a>
+              </div>
             </div>
             <div class="product-card-footer">
               <a class="card-link" href="tools/csv-to-xlsx-cleaner.html">
@@ -541,7 +753,8 @@
                     <path d="M8 10h11l11 11-9 9-11-11V10Z" stroke="#111827" stroke-width="1.4" stroke-linejoin="round" />
                     <circle cx="13.5" cy="15.5" r="1.75" fill="#2563EB" />
                     <line x1="18" y1="31" x2="32" y2="31" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
-                    <line x1="25" y1="28.5" x2="25" y2="33.5" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" />
+                    <line x1="25" y1="28.5" x2="25" y2="33.5" stroke="#2563EB" stroke-width="1.6"
+                      stroke-linecap="round" />
                   </svg>
                 </span>
                 <div class="utility-card-head-main">
@@ -556,6 +769,10 @@
                 Compute Carousell Singapore &amp; Malaysia 2.5% chat fees, caps, CarouBiz offsets, and the SG S$10
                 waiver locally.
               </p>
+              <div class="utility-related">
+                <span>Checking Carousell market prices?</span>
+                <a href="carousell-listing-exporter.html">Carousell Exporter</a>
+              </div>
             </div>
             <div class="product-card-footer">
               <a class="card-link" href="tools/carousell-fee-calculator.html">
@@ -574,9 +791,11 @@
               <div class="utility-card-head">
                 <span class="utility-icon-tile" aria-hidden="true">
                   <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <polyline points="8,13 10.5,15.5 14.5,11" stroke="#15803D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <polyline points="8,13 10.5,15.5 14.5,11" stroke="#15803D" stroke-width="1.6" stroke-linecap="round"
+                      stroke-linejoin="round" />
                     <line x1="18" y1="13" x2="32" y2="13" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
-                    <polyline points="8,21 10.5,23.5 14.5,19" stroke="#15803D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <polyline points="8,21 10.5,23.5 14.5,19" stroke="#15803D" stroke-width="1.6" stroke-linecap="round"
+                      stroke-linejoin="round" />
                     <line x1="18" y1="21" x2="32" y2="21" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
                     <circle cx="11" cy="29" r="2.25" stroke="#B45309" stroke-width="1.5" />
                     <line x1="18" y1="29" x2="29" y2="29" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
@@ -594,6 +813,10 @@
                 Step-by-step checklist to export Stocky POs, suppliers, and inventory CSVs before shutdown and compare
                 lightweight replacements.
               </p>
+              <div class="utility-related">
+                <span>Looking for a lightweight replacement?</span>
+                <a href="reordersheet.html">See ReorderSheet</a>
+              </div>
             </div>
             <div class="product-card-footer">
               <a class="card-link" href="guides/migrate-from-stocky.html">
@@ -609,82 +832,122 @@
         </div>
       </section>
 
-      <section class="section" aria-labelledby="principles-heading">
-        <h2 id="principles-heading">Engineering Standards</h2>
-        <div class="grid-3">
+      <!-- Section 7: Why KLeafy Tools? -->
+      <section class="section" id="why-kleafy" aria-labelledby="why-heading">
+        <div class="section-header">
+          <h2 id="why-heading">Why KLeafy Tools?</h2>
+          <span class="section-meta">Built for everyday reliability</span>
+        </div>
+        <div class="grid-4">
           <div class="card">
-            <h3>100% Local Extension Processing</h3>
+            <h3>Privacy First</h3>
             <p>
-              All four Chrome extensions process data locally in the browser and generate <code>.xlsx</code>, CSV, and
-              (for order exporters) PDF/ZIP files with zero backend servers.
+              Data is processed locally whenever possible. No account sign-ups, no background tracking, and minimal
+              platform permissions.
             </p>
           </div>
           <div class="card">
-            <h3>Excel-Safe Output Schemas</h3>
+            <h3>No Unnecessary Uploads</h3>
             <p>
-              Native Excel (<code>.xlsx</code>) exports use OOXML with bold frozen headers, AutoFilter, plain-text
-              <code>@</code> formatting for IDs, numeric <code>t="n"</code> cells for prices and quantities, and XML
-              1.0 control-char stripping, alongside UTF-8 BOM CSV (<code>\uFEFF</code>) for Asian characters.
+              Your order histories, payroll sheets, and design files stay on your device instead of being routed
+              through third-party servers.
             </p>
           </div>
           <div class="card">
-            <h3>Minimal Permissions</h3>
+            <h3>Reliable Exports</h3>
             <p>
-              All four Chrome extensions read only the active marketplace tab you open. ReorderSheet requests read-only
-              Shopify scopes (Level 1 Protected Customer Data only) with zero customer PII.
+              Spreadsheets are formatted to preserve long IDs, leading zeros, Asian characters, and clean numeric
+              columns so Excel formulas work immediately.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Lightweight</h3>
+            <p>
+              Focused utilities built to do one job well without bloated dashboards, steep learning curves, or
+              unnecessary monthly subscriptions.
             </p>
           </div>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="faq-heading">
+      <!-- Section 8: FAQ -->
+      <section class="section" id="faq" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Frequently Asked Questions</h2>
         <div class="faq-list">
           <details class="faq-item">
             <summary>
-              <span>Do the Chrome extensions upload my order history or account cookies?</span>
+              <span>Are KLeafy Tools products free?</span>
               <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m6 9 6 6 6-6"></path>
               </svg>
             </summary>
             <div class="faq-answer">
-              No. Order parsing, CSV creation, PDF generation (<code>jsPDF</code>), and ZIP archiving
-              (<code>JSZip</code>) all run locally inside your browser. The only outbound network request occurs if you
-              voluntarily enter a Gumroad license key to verify Pro status.
+              Every product includes a usable free tier, and all calculators in <a href="tools/index.html">Free
+                Tools</a> are completely free. You can test exports, live price comps, spreadsheet validation, or
+              plugin previews before deciding whether you need unlimited Pro features.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>Are the Chrome extension Pro licenses subscriptions or one-time purchases?</span>
+              <span>How do lifetime licenses work?</span>
               <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m6 9 6 6 6-6"></path>
               </svg>
             </summary>
             <div class="faq-answer">
-              All four Chrome extensions offer a free tier plus an optional one-time lifetime Pro license via Gumroad
-              (Shopee $9, Tokopedia $9, Carousell $9, Reverb $9). ReorderSheet for Shopify has a Free tier and a
-              $12/month Pro plan with a 7-day free trial billed through Shopify App Pricing.
+              Our Chrome extensions ($9), SheetGuard ID ($7), and Figma plugins ($15) use one-time lifetime Pro
+              licenses sold via Gumroad—no recurring subscriptions. After purchase, you enter your license key inside
+              the extension or plugin (or download the standalone offline Pro HTML for SheetGuard ID). ReorderSheet
+              for Shopify is the only subscription product ($12/month via Shopify App Pricing once live).
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>Where can I review the privacy policy for each tool?</span>
+              <span>Is customer data uploaded?</span>
               <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m6 9 6 6 6-6"></path>
               </svg>
             </summary>
             <div class="faq-answer">
-              Each product maintains a dedicated privacy policy linked in its page header and footer:
-              <a href="https://fleafy.github.io/shopee-exporter-privacy/">Shopee</a>,
-              <a href="https://fleafy.github.io/privacy/tokopedia.html">Tokopedia</a>,
-              <a href="https://fleafy.github.io/privacy/carousell.html">Carousell</a>,
-              <a href="https://fleafy.github.io/privacy/reverb.html">Reverb</a>, and
-              <a href="https://fleafy.github.io/privacy/reordersheet.html">ReorderSheet</a>.
+              No. Our Chrome extensions, SheetGuard ID, and free browser calculators process files and page data
+              locally inside your browser with zero backend uploads. The only outbound request in licensed tools is an
+              optional Gumroad license key check when you activate Pro. ReorderSheet requests read-only Shopify scopes
+              with zero customer PII.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Which platforms are supported?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Live products support Google Chrome (and Chromium browsers like Edge and Brave) via the Chrome Web Store,
+              plus any modern desktop browser for SheetGuard ID and Free Tools. Upcoming products target the Shopify
+              App Store (ReorderSheet) and Figma Community (PrintSheet and BoxLine).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How do I get support?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              For help with installation, exports, or license keys, use the support contact listed on each product's
+              Chrome Web Store listing or reply directly to your Gumroad purchase receipt. Each product detail page
+              also includes step-by-step usage guides and output schemas.
             </div>
           </details>
         </div>
@@ -692,15 +955,72 @@
     </div>
   </main>
 
+  <!-- Section 9: Footer -->
   <footer class="site-footer">
-    <div class="container site-footer-inner">
-      <span>KLeafy Tools &middot; fleafy.github.io</span>
-      <div class="footer-links">
-        <a href="https://fleafy.github.io/shopee-exporter-privacy/">Shopee Privacy</a>
-        <a href="https://fleafy.github.io/privacy/tokopedia.html">Tokopedia Privacy</a>
-        <a href="https://fleafy.github.io/privacy/carousell.html">Carousell Privacy</a>
-        <a href="https://fleafy.github.io/privacy/reverb.html">Reverb Privacy</a>
-        <a href="https://fleafy.github.io/privacy/reordersheet.html">ReorderSheet Privacy</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+            </span>
+            <span>KLeafy Tools</span>
+          </a>
+          <p class="footer-brand-desc">
+            Independent, privacy-first software utilities for e-commerce, business operations, and design workflows.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Products</h3>
+          <ul class="footer-col-list">
+            <li><a href="shopee-order-exporter.html">Shopee Exporter</a></li>
+            <li><a href="tokopedia-order-exporter.html">Tokopedia Exporter</a></li>
+            <li><a href="carousell-listing-exporter.html">Carousell Exporter</a></li>
+            <li><a href="reverb-listing-exporter.html">Reverb Exporter</a></li>
+            <li><a href="sheetguard-id.html">SheetGuard ID</a></li>
+            <li><a href="reordersheet.html">ReorderSheet</a></li>
+            <li><a href="printsheet.html">PrintSheet</a></li>
+            <li><a href="boxline.html">BoxLine</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Free Tools &amp; Guides</h3>
+          <ul class="footer-col-list">
+            <li><a href="tools/index.html">All Free Tools</a></li>
+            <li><a href="tools/shopee-tokopedia-fee-calculator.html">Shopee &amp; Tokopedia Fees</a></li>
+            <li><a href="tools/carousell-fee-calculator.html">Carousell Fee Calculator</a></li>
+            <li><a href="tools/reverb-fee-calculator.html">Reverb Fee Calculator</a></li>
+            <li><a href="tools/shopify-reorder-calculator.html">Shopify Reorder Calculator</a></li>
+            <li><a href="tools/csv-to-xlsx-cleaner.html">CSV to Excel Cleaner</a></li>
+            <li><a href="guides/migrate-from-stocky.html">Stocky Migration Guide</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Privacy &amp; Storefronts</h3>
+          <ul class="footer-col-list">
+            <li><a href="https://leafys.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Storefront</a></li>
+            <li><a href="https://fleafy.github.io/shopee-exporter-privacy/" target="_blank" rel="noopener noreferrer">Shopee Privacy</a></li>
+            <li><a href="https://fleafy.github.io/privacy/tokopedia.html" target="_blank" rel="noopener noreferrer">Tokopedia Privacy</a></li>
+            <li><a href="https://fleafy.github.io/privacy/carousell.html" target="_blank" rel="noopener noreferrer">Carousell Privacy</a></li>
+            <li><a href="https://fleafy.github.io/privacy/reverb.html" target="_blank" rel="noopener noreferrer">Reverb Privacy</a></li>
+            <li><a href="https://fleafy.github.io/privacy/reordersheet.html" target="_blank" rel="noopener noreferrer">ReorderSheet Privacy</a></li>
+            <li><a href="#faq">Support &amp; FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>KLeafy Tools &middot; fleafy.github.io</span>
+        <span>Support available via each Chrome Web Store listing or Gumroad receipt.</span>
       </div>
     </div>
   </footer>
